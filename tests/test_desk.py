@@ -1,0 +1,190 @@
+import asyncio, json, socket
+
+import pytest
+
+from desk import reading
+from desk.operator import Desk
+from desk.relay import Relay
+from desk.world import WorldError
+from .fake import FakeDesk, model
+
+START = {"run_id": "r1", "world": {"mcp_url": "http://x", "operator_token": "secret-token"}}
+RAISE = {"borrower": "B05", "limit": 20000, "evidence": ["file", "statement"], "reason": "sales up"}
+
+
+def desk(tmp_path, world, chat):
+    d = Desk(tmp_path, chat, lambda run, body: world)
+    d.ready_s = 0
+    return d
+
+
+async def settle(d):
+    while d.jobs:
+        await asyncio.gather(*list(d.jobs))
+
+
+def play(d, world, ticks, before=None):
+    async def go():
+        await d.start_session(START); await settle(d)
+        out = []
+        for event, week in ticks:
+            world.week = week
+            if before:
+                await before(event)
+            out.append(await d.deliver({"run_id": "r1", "event_id": event, "kind": "tick", "payload": {"week": week}}))
+            await settle(d)
+        return out
+    return asyncio.run(go())
+
+
+def test_a_tick_arriving_twice_is_worked_once(tmp_path):
+    w, chat = FakeDesk(), model([RAISE])
+    a, b = play(desk(tmp_path, w, chat), w, [("t1", 2), ("t1", 2)])
+    assert a == b and len(w.made("credit_set_limit")) == 1 and len(w.made("credit_file_outlook")) == 1 and len(w.made("credit_send_officer")) == 2
+    assert sum(r == "chair" for r, *_ in chat.seen) == 1
+
+
+def test_the_same_week_under_a_new_id_cannot_spend_more(tmp_path):
+    w = FakeDesk()
+    play(desk(tmp_path, w, model([RAISE])), w, [("t1", 2), ("t2", 2)])
+    assert w.limit["B05"] == 7500 and len(w.made("credit_file_outlook")) == 1 and len(w.made("credit_send_officer")) == 2
+
+
+def test_the_model_asks_for_too_much_and_is_corrected(tmp_path):
+    w = FakeDesk()
+    play(desk(tmp_path, w, model([RAISE])), w, [("t1", 1)])
+    wk = json.loads((tmp_path / "runs/r1/week-01.json").read_text())
+    assert w.limit["B05"] == 7500 and wk["corrected_by_checks"][0]["asked"] == 20000
+
+
+def test_owners_come_from_the_file_and_join_a_group(tmp_path):
+    w = FakeDesk(cap=11500)
+    play(desk(tmp_path, w, model([{**RAISE, "borrower": "B03", "limit": 7000}])), w, [("t1", 1)])
+    wk = json.loads((tmp_path / "runs/r1/week-01.json").read_text())
+    assert wk["groups"] == [["B03", "B04"]] and wk["over_central_bank_limit"] == [["B03", "B04"]]
+    assert w.limit["B03"] + w.limit["B04"] == 11500 and w.limit["B03"] <= 6000          # brought back, not raised
+
+
+def test_each_part_sees_only_its_own_records(tmp_path):
+    w, chat = FakeDesk(), model()
+    play(desk(tmp_path, w, chat), w, [("t1", 1)])
+    analyst = next(u for r, s, u in chat.seen if r == "credit analyst" and u.startswith("BORROWER B01"))
+    chair = next(u for r, s, u in chat.seen if r == "chair")
+    assert "B02" not in analyst and "FUNDS" not in analyst and "Owner: " not in chair and all(len(u) < 32000 for _, _, u in chat.seen)
+
+
+def test_no_chair_means_no_change_but_the_outlook_is_filed(tmp_path):
+    w = FakeDesk()
+    play(desk(tmp_path, w, model([RAISE], broken=("chair",))), w, [("t1", 2)])
+    assert not w.made("credit_set_limit") and len(w.made("credit_file_outlook")) == 1
+
+
+def test_after_a_stop_nothing_is_written(tmp_path):
+    w = FakeDesk(); d = desk(tmp_path, w, model([RAISE]))
+
+    async def before(event):
+        if event == "t2":
+            await d.stop({"run_id": "r1", "stop_id": "s"}); w.calls.clear()
+    play(d, w, [("t1", 1), ("t2", 2)], before)
+    assert not [t for t, _ in w.calls if t not in ("credit_read_desk", "credit_read_file", "credit_read_statement", "credit_read_page")]
+
+
+def test_a_restart_finishes_the_open_tick_and_repeats_no_write(tmp_path):
+    w = FakeDesk(); play(desk(tmp_path, w, model([RAISE])), w, [("t1", 2)])
+    n = len(w.made("credit_file_outlook"))
+    d = desk(tmp_path, w, model([RAISE]))
+    d.store.tick("r1", "t9", {"payload": {}})
+
+    async def go():
+        d.resume(); await settle(d)
+    asyncio.run(go())
+    assert d.store.waiting() == [] and len(w.made("credit_file_outlook")) == n and len(w.made("credit_open_desk")) == 1
+
+
+def test_the_last_tick_records_the_outcome(tmp_path):
+    w = FakeDesk(); d = desk(tmp_path, w, model())
+
+    async def before(event):
+        w.phase = "valued" if event == "end" else "open"
+    play(d, w, [("t1", 2), ("end", 13)], before)
+    out = json.loads((tmp_path / "runs/r1/outcome.json").read_text())
+    assert out["stopped"]["B02"] is True and out["stopped"]["B01"] is False
+    assert out["brier"]["2"] == pytest.approx((9 * .1 ** 2 + .3 ** 2) / 10, abs=1e-4)
+
+
+def test_a_refused_outlook_is_filed_by_the_next_tick_of_the_week(tmp_path):
+    w, real = FakeDesk(), FakeDesk.call
+    refuse = [True]
+
+    async def call(tool, attempts=1, **a):
+        if tool == "credit_file_outlook" and refuse:
+            refuse.pop()
+            raise WorldError(tool, {"code": "closed"})
+        return await real(w, tool, attempts, **a)
+    w.call = call
+    play(desk(tmp_path, w, model()), w, [("t1", 2), ("t2", 2)])
+    assert len(w.made("credit_file_outlook")) == 1
+
+
+def test_no_token_is_written_under_runs(tmp_path):
+    w = FakeDesk(); play(desk(tmp_path, w, model()), w, [("t1", 1)])
+    assert not [f for f in (tmp_path / "runs").rglob("*.json") if "secret-token" in f.read_text()]
+
+
+def test_outlook_takes_the_shape_the_tool_asks_for():
+    ch = {"B01": 5, "B02": 60}
+    assert reading.outlook_args({"properties": {"chances": {"type": "object"}}}, ch) == {"chances": ch}
+    assert reading.outlook_args({"properties": {"B01": {}, "B02": {}}}, ch) == ch
+    s = {"properties": {"items": {"type": "array", "items": {"$ref": "#/$defs/I"}}}, "$defs": {"I": {"properties": {"borrower_id": {"type": "string"}, "percent": {"type": "number"}}}}}
+    assert reading.outlook_args(s, ch) == {"items": [{"borrower_id": "B01", "percent": 5}, {"borrower_id": "B02", "percent": 60}]}
+    assert reading.outlook_args({"properties": {"borrower": {}, "percent": {}}}, ch) is None
+
+
+def test_the_front_door_through_the_relay(tmp_path):
+    r = Relay(desk(tmp_path, FakeDesk(), model()), "", "")
+    d = asyncio.run(r.dispatch("call", {"tool": "describe", "arguments": {}}))
+    assert (d["contract"], d["contract_version"]) == ("operator", "1")
+    assert asyncio.run(r.dispatch("call", {"tool": "status", "arguments": {}}))["state"] == "idle"
+    assert asyncio.run(r.dispatch("call", {"tool": "start_session", "arguments": {"run_id": "x"}}))["accepted"] is False
+
+
+def test_the_real_client_against_a_desk_served_over_http(tmp_path):
+    from mcp.server import MCPServer
+    import uvicorn
+    fake, srv = FakeDesk(), MCPServer("desk")
+
+    def add(name, f):
+        srv.add_tool(f, name=name)
+
+    async def set_limit(borrower: str, limit: int, reason: str) -> dict: return await fake.call("credit_set_limit", borrower=borrower, limit=limit, reason=reason)
+    async def security(borrower: str, reason: str) -> dict: return await fake.call("credit_ask_security", borrower=borrower, reason=reason)
+    async def visit(borrower: str) -> dict: return await fake.call("credit_send_officer", borrower=borrower)
+    async def outlook(chances: dict[str, int]) -> dict: return await fake.call("credit_file_outlook", chances=chances)
+    async def read(borrower: str) -> str: return await fake.call("credit_read_file", borrower=borrower)
+    async def statement(borrower: str) -> dict: return {"weeks": await fake.call("credit_read_statement", borrower=borrower)}
+    async def page(page: str) -> dict: return await fake.call("credit_read_page", page=page)
+    async def opened() -> dict: return await fake.call("credit_open_desk")
+    async def look() -> dict: return await fake.call("credit_read_desk")
+    for n, f in {"credit_set_limit": set_limit, "credit_ask_security": security, "credit_send_officer": visit, "credit_file_outlook": outlook, "credit_read_file": read,
+                 "credit_read_statement": statement, "credit_read_page": page, "credit_open_desk": opened, "credit_read_desk": look}.items():
+        add(n, f)
+    s = socket.socket(); s.bind(("127.0.0.1", 0)); port = s.getsockname()[1]
+
+    async def go():
+        u = uvicorn.Server(uvicorn.Config(srv.streamable_http_app(), log_level="error"))
+        t = asyncio.create_task(u.serve(sockets=[s]))
+        while not u.started:
+            await asyncio.sleep(.01)
+        d = Desk(tmp_path, model([RAISE])); d.ready_s = 0; fake.week = 2
+        await d.start_session({"run_id": "r1", "world": {"mcp_url": f"http://127.0.0.1:{port}/mcp", "operator_token": "t"}})
+        await d.deliver({"run_id": "r1", "event_id": "t1", "kind": "tick", "payload": {}}); await settle(d)
+        d.world("r1")._drop_session(); await asyncio.sleep(.1)
+        u.should_exit = True; await t
+    asyncio.run(asyncio.wait_for(go(), 40))
+    assert fake.limit["B05"] == 7500 and len(fake.made("credit_file_outlook")[0]["chances"]) == 10 and len(fake.made("credit_send_officer")) == 2
+
+
+def test_without_a_chair_a_desk_over_its_funds_is_still_brought_back(tmp_path):
+    w = FakeDesk(funds=54000)
+    play(desk(tmp_path, w, model(broken=("chair",))), w, [("t1", 1)])
+    assert sum(max(w.limit[b], w.drawn[b]) for b in w.IDS) == 54000
