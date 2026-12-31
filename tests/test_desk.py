@@ -188,3 +188,22 @@ def test_without_a_chair_a_desk_over_its_funds_is_still_brought_back(tmp_path):
     w = FakeDesk(funds=54000)
     play(desk(tmp_path, w, model(broken=("chair",))), w, [("t1", 1)])
     assert sum(max(w.limit[b], w.drawn[b]) for b in w.IDS) == 54000
+
+
+def test_one_closed_borrower_does_not_end_the_quarter():
+    row = {"borrower": "B02", "limit": 10, "drawn": 5}
+    assert not reading.is_over({"week": 5, "phase": "open", "borrowers": [{**row, "status": "closed"}]}, None)
+    assert not reading.is_over({"week": 5, "borrowers": {"B02": {"status": "closed", "limit": 10}, "B03": {"closed": True}}}, None)
+    assert reading.is_over({"phase": "valued", "borrowers": [row]}, None)
+
+
+def test_a_raise_resting_on_an_invented_visit_is_refused(tmp_path):
+    w = FakeDesk(); real = FakeDesk.call
+
+    async def call(tool, attempts=1, **a):
+        if tool == "credit_send_officer":
+            raise WorldError(tool, {"code": "no officer"})
+        return await real(w, tool, attempts, **a)
+    w.call = call
+    play(desk(tmp_path, w, model([{**RAISE, "limit": 7000, "evidence": ["file", "visit"]}])), w, [("t1", 1)])
+    assert w.limit["B05"] == 6000
