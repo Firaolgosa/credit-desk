@@ -2,7 +2,7 @@
 import asyncio, json, logging, os, pathlib, time
 
 from . import parts, reading, rules
-from .llm import chat_json
+from .llm import chat_json, services
 from .relay import scrub
 from .store import Store
 from .world import World, WorldError
@@ -27,7 +27,7 @@ class Desk:
     # ---------------------------------------------------------------- front door
     async def describe(self, a):
         return {"contract": "operator", "contract_version": "1", "name": "credit-desk", "version": VERSION,
-                "models": [m for m in (os.environ.get("LLM_MODEL"), os.environ.get("LLM_FALLBACK_MODEL")) if m]}
+                "models": [m for m, _, _ in services()]}
 
     async def start_session(self, a):
         run, world = str(a.get("run_id") or ""), a.get("world") or {}
@@ -40,11 +40,11 @@ class Desk:
 
     async def deliver(self, a, wait_s=None):
         run, event = str(a.get("run_id") or self.only_run() or ""), str(a.get("event_id") or "")
-        answer = {"event_id": event, "status": "accepted", "ack": "received"}
+        answer = {"event_id": event, "status": "accepted"}      # Sim Hours refuses any other field here (contract check, 30 Dec)
         if not event or not self.store.q("SELECT 1 FROM sessions WHERE run=?", run):
-            return {**answer, "status": "ignored", "ack": "no such session"}
+            return {**answer, "status": "ignored"}      # no such session
         if a.get("kind") not in (None, "tick"):
-            return {**answer, "status": "ignored", "ack": "this desk works on ticks"}
+            return {**answer, "status": "ignored"}      # this desk works on ticks
         if self.store.tick(run, event, a):          # a repeat gets the same answer and starts nothing
             self.spawn(self.work(run))
         return answer

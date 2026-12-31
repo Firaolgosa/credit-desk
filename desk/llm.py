@@ -42,22 +42,33 @@ async def _pace():
     return waited
 
 
+def services():
+    """(model, address, key) in the order to ask: the main model, its fallback on the same service, then the backup service."""
+    e = os.environ.get
+    seats = [(e("LLM_MODEL"), e("LLM_BASE_URL"), e("LLM_API_KEY")), (e("LLM_FALLBACK_MODEL"), e("LLM_BASE_URL"), e("LLM_API_KEY")),
+             (e("LLM_BACKUP_MODEL"), e("LLM_BACKUP_BASE_URL"), e("LLM_BACKUP_API_KEY"))]
+    return [(m, b.rstrip("/"), k) for m, b, k in seats if m and b and k]
+
+
 async def chat_json(system, user, budget_s=60):
-    base, key = os.environ.get("LLM_BASE_URL", "").rstrip("/"), os.environ.get("LLM_API_KEY")
-    models = [m for m in (os.environ.get("LLM_MODEL"), os.environ.get("LLM_FALLBACK_MODEL")) if m]
-    if not (base and key and models):
+    models = services()
+    if not models:
         raise RuntimeError("model settings are missing in .env")
-    rested = [m for m in models if _resting.get(m, 0) <= time.time()]
+    rested = [m for m in models if _resting.get(m[0], 0) <= time.time()]
     end, i, tries, last = time.time() + budget_s, 0, 0, "" if not rested or rested == models else "daily limit"
     models = rested or models
     async with _shared() as c:
         while time.time() < end:
             end += await _pace()                    # waiting for our turn is not the service being slow
-            model, t0 = models[i % len(models)], time.time()
+            (model, base, key), t0 = models[i % len(models)], time.time()
             try:
                 r = await c.post(f"{base}/chat/completions", headers={"Authorization": f"Bearer {key}"}, json={
                     "model": model, "temperature": 0, "max_tokens": 4000, "response_format": {"type": "json_object"},
                     "messages": [{"role": "system", "content": system}, {"role": "user", "content": user}]})
+                others = [m for m in models if m[2] != key]
+                if r.status_code in (401, 402, 403) and others:      # this service won't answer: go on with the other one
+                    models, last = others, f"HTTPStatusError {r.status_code}"
+                    continue
                 if r.status_code == 402:
                     raise RuntimeError("the model budget is used up (HTTP 402); waiting for more")
                 if r.status_code in (401, 403):
