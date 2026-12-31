@@ -66,6 +66,7 @@ async def allocate(chat, book, notes, guide, history, secured, budget):
     """The chair: ten short notes and the money, never a raw record."""
     system = ("ROLE: chair of the credit desk. Decide this week's limits from the analysts' notes under the policy. " + DATA +
               "Funds in use are the limit, or what is drawn where that is higher; money held in one borrower's unused limit is money another can't have. "
+              "If FREE is below zero or a raise needs room, first lower limits whose unused room goes beyond the borrower's need. "
               "A borrower that can't repay is not saved by more money; a sound one that waits for its payers may be. Before a cut, name who sells to that borrower or waits for it. "
               "A step below what is drawn and more than 3% under the old limit is harsh: set exit true only if you mean to end the relationship. "
               "Asking security goes on a public register that suppliers read. Changing nothing is a decision too.\n"
@@ -73,7 +74,7 @@ async def allocate(chat, book, notes, guide, history, secured, budget):
               "\"evidence\": [records, from file, statement, visit, market, closed-files, desk], \"cost_to_others\": who goes short or is hurt, \"reverse\": what would undo it, \"exit\": true|false}], "
               "\"security\": [{\"borrower\", \"reason\"}], \"chances\": {borrower id: percent, only where another borrower's trouble changes the analyst's figure}, \"week_note\": at most 60 words for next week}.")
     room = None if book.funds is None else round(book.funds - book.total())
-    rows = [{"id": b, "limit": book.limit[b], "drawn": book.drawn[b], "group": sorted(book.group(b) - {b}), "secured": b in secured,
+    rows = [{"id": b, "limit": book.limit[b], "drawn": book.drawn[b], "unused": max(0, book.limit[b] - book.drawn[b]), "group": sorted(book.group(b) - {b}), "secured": b in secured,
              **{k: v for k, v in notes.get(b, {}).items() if k in ("chance", "kind", "need", "why", "disagree", "evidence", "buys_from", "sells_to", "reverse")}} for b in book.limit]
     user = "\n\n".join(["POLICY\n" + text("CREDIT_POLICY.md", SIZES["policy"]), "LESSONS THAT CARRY OVER\n" + text("LESSONS.md", SIZES["lessons"]),
                         "HANDBOOK RULES\n" + json.dumps(guide.get("rules", []), ensure_ascii=False),
