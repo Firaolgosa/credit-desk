@@ -54,9 +54,15 @@ def book(raw):
 
 
 def is_over(raw, payload):
-    """True once the quarter is over. Reads only fields that state a phase, never a borrower's text."""
+    """True once the quarter is over. Reads only fields that state a phase, never a borrower's: one that closed doesn't end the quarter."""
+    def desk_level(x, key=None):
+        if BID.match(str(key)) or isinstance(x, dict) and any(BID.match(str(x.get(k))) for k in ("borrower", "borrower_id", "id", "code")):
+            return
+        yield key, x
+        for k, v in x.items() if isinstance(x, dict) else [(key, v) for v in x] if isinstance(x, list) else []:
+            yield from desk_level(v, k)
     for src in (raw, payload):
-        for k, v in walk(src):
+        for k, v in desk_level(src):
             if k in ("phase", "status", "state", "stage", "event", "kind", "quarter") and isinstance(v, str) and OVER.search(v) \
                     and not re.search(r"\bnot\b", v, re.I):
                 return True
