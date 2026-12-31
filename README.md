@@ -30,7 +30,7 @@ It connects out to Sim Hours through the relay, so it needs no public address. K
 
 ## Models and frameworks
 
-Any OpenAI-compatible chat service, set in `.env`. Each week's file lists the model behind every call, and `session.json` the version and models. The MCP Python SDK and httpx carry the calls; there is no agent framework.
+Any OpenAI-compatible chat service, set in `.env`. A second service can be set as a backup; it is asked when the main one is busy or refuses the key. Each week's file lists the model behind every call, and `session.json` the version and models. The MCP Python SDK and httpx carry the calls; there is no agent framework.
 
 Which program answered the graded runs and which parts took part: *to fill after the runs.*
 
