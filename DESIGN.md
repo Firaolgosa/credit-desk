@@ -34,7 +34,8 @@ Between quarters: only `LESSONS.md`, edited by a person. A lesson enters when it
 | Size of one move | Raise: 25% of the limit the week opened with. Harsh step: 25% below what is drawn |
 | Harsh step | Needs an exit decision, two records and a 60% chance; otherwise corrected to the nearest mild step |
 | Raise | Needs two records and a chance under 40%; none if funds or the central bank's limit is unknown |
-| Desk opens over its limits | Unused room is taken back, never below what is drawn |
+| Desk opens over its limits | Unused room is taken back, never below what is drawn: first the room beyond what the analyst says the trade needs |
+| Evidence | A visit counts as a record only if an officer went |
 | Visits, outlooks, security | Two a week; once each for weeks 2, 6 and 10; once per borrower |
 
 Cuts go first. The desk is then read again and the raises are checked against that fresh reading.
