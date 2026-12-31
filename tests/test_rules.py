@@ -1,5 +1,6 @@
 import random
 
+from desk import rules
 from desk.rules import Book, HARSH, RESERVE, check, groups_from_owners, is_harsh, trim
 
 TWO = ["file", "statement"]
@@ -93,3 +94,14 @@ def test_the_quarter_in_the_brief_opens_over_its_funds():
     b = Book(limit, drawn, 54655, 20000)
     out = trim(b, limit, {})
     assert b.total() == 58144 and b.total({**limit, **out}) == 54655 and all(v >= drawn[x] for x, v in out.items())
+
+
+def test_room_nobody_needs_is_taken_back_before_room_that_is_needed():
+    b = rules.Book({"B03": 5500, "B04": 4200}, {"B03": 1200, "B04": 2800}, funds=8000, cap=9000)
+    assert rules.trim(b, b.limit, {"B03": 5, "B04": 10}, {"B03": 1500, "B04": 7000}) == {"B03": 3800}
+    assert rules.trim(b, b.limit, {"B03": 5, "B04": 10}) == {"B04": 2800, "B03": 5200}      # no need known: the likeliest to stop first
+
+
+def test_a_visit_that_was_never_made_is_no_evidence():
+    assert rules.held(["file", "visit", "rumour"], None) == ["file"]
+    assert rules.held(["file", "visit"], [{"week": 1}]) == ["file", "visit"]
