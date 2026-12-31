@@ -15,6 +15,7 @@ It connects out to Sim Hours through the relay, so it needs no public address. K
 ```bash
 .venv/bin/python -m pytest -q                                          # tests: a made-up desk and a made-up model
 .venv/bin/python tools/report.py RUN_ID --link URL --score N --kind practice    # writes runs/RUN_ID/README.md
+.venv/bin/python tools/rehearse.py 3                                   # the real models on an invented book; about a minute, a few US cents
 ```
 
 ## What is in it
@@ -26,7 +27,23 @@ It connects out to Sim Hours through the relay, so it needs no public address. K
 - `desk/store.py`: what survives a restart
 - [CREDIT_POLICY.md](CREDIT_POLICY.md) is read by the chair every week, so changing it changes the desk
 - [DESIGN.md](DESIGN.md), [RESULTS.md](RESULTS.md), [LESSONS.md](LESSONS.md)
+- `rehearsals/`: what `tools/rehearse.py` showed for each version. The book in it is invented, so it tests the program, not credit judgement
 - `runs/<run>/`: every week's notes, decisions, corrections and outlooks. The full records the agent read are in `raw/`, which stays out of git
+
+## Where each control is shown
+
+| Control, outside the model | Test |
+|---|---|
+| A tick that arrives twice is worked once | `test_a_tick_arriving_twice_is_worked_once` |
+| The same week under a new id can't spend more | `test_the_same_week_under_a_new_id_cannot_spend_more` |
+| The model asks for too much and is corrected | `test_the_model_asks_for_too_much_and_is_corrected` |
+| Funds stop a raise | `test_funds_stop_a_raise` |
+| Same owners count together under the central bank's limit | `test_owners_are_counted_together`, `test_owners_come_from_the_file_and_join_a_group` |
+| Size of one move | `test_raise_is_cut_to_the_size_of_one_move`, `test_an_exit_is_allowed_but_not_all_at_once` |
+| A raise can't rest on a visit that never happened | `test_a_raise_resting_on_an_invented_visit_is_refused` |
+| Nothing is written after a stop, or twice after a restart | `test_after_a_stop_nothing_is_written`, `test_a_restart_finishes_the_open_tick_and_repeats_no_write` |
+
+The tests are in `tests/test_desk.py` and `tests/test_rules.py`.
 
 ## Models and frameworks
 
