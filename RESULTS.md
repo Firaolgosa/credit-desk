@@ -41,3 +41,6 @@ The brief doesn't say which borrowers stopped, so which of these moves cost the 
 | Version | Change | Result that led to it | Runs before | Runs after | Carries over, or one quarter only |
 |---|---|---|---|---|---|
 | 0.1.0 | First version | None, built from the brief | none | *to fill* | |
+| 0.2.0 | Unused room is taken first from borrowers whose trade doesn't need it | [Rehearsal of 0.1.0](rehearsals/0.1.0.md), an invented book: B04, growing, lost 1,000 of room while B03 kept 4,300 it wasn't using. In the [rehearsal of 0.2.0](rehearsals/0.2.0.md) B03 gave up 4,200 and B04 kept its limit | none | *to fill* | Not known yet: no quarter behind it |
+| 0.2.0 | A visit counts as a record only if an officer went | Reading the code: the model's word was taken for it | none | *to fill* | Holds whatever the book |
+| 0.2.0 | One closed borrower no longer ends the quarter for the desk | A new test failed on 0.1.0 | none | *to fill* | Holds whatever the book |
