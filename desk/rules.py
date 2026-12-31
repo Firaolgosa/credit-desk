@@ -122,23 +122,31 @@ def check(book, wanted, chances, week_open=None):
     return {b: v for b, v in new.items() if v != book.limit[b]}, notes
 
 
-def trim(book, limits, chances):
-    """What the chair left above the funds or the central bank's limit is taken from unused room, the likeliest to stop first.
-    Never below what is drawn, so never a harsh step."""
-    out, order = {}, sorted(limits, key=lambda b: chances.get(b, 50), reverse=True)
+def trim(book, limits, chances, needs=None):
+    """What the chair left above the funds or the central bank's limit is taken from unused room: first room beyond what the analyst says
+    the trade needs, the largest first; then the rest, the likeliest to stop first. Never below what is drawn, so never a harsh step."""
+    out, needs = {}, needs or {}
+    now = lambda b: out.get(b, limits[b])
+    spare = lambda b: 0 if needs.get(b) is None else max(0, now(b) - max(book.drawn[b], _up(needs[b])))
+    unused = lambda b: max(0, now(b) - book.drawn[b])
 
     def take(ids, over):
-        for b in ids:
-            now = out.get(b, limits[b])
-            cut = min(max(0, now - book.drawn[b]), max(0, _up(over)))
-            if cut:
-                out[b] = now - cut; over -= cut
+        for room, order in ((spare, sorted(ids, key=spare, reverse=True)), (unused, sorted(ids, key=lambda b: chances.get(b, 50), reverse=True))):
+            for b in order:
+                cut = min(room(b), max(0, _up(over)))
+                if cut:
+                    out[b] = now(b) - cut; over -= cut
     if book.cap is not None:
         for g in {frozenset(book.group(b)) for b in limits}:
-            take([b for b in order if b in g], sum(book.use(b, out.get(b, limits[b])) for b in g) - book.cap)
+            take([b for b in limits if b in g], sum(book.use(b, now(b)) for b in g) - book.cap)
     if book.funds is not None:
-        take(order, book.total({**limits, **out}) - book.funds)
+        take(list(limits), book.total({**limits, **out}) - book.funds)
     return out
+
+
+def held(evidence, visited):
+    """The records a decision may lean on. A visit counts only if an officer went."""
+    return [e for e in evidence or [] if isinstance(e, str) and e in RECORDS and (e != "visit" or visited)]
 
 
 def over_cap(book):
