@@ -8,7 +8,7 @@ from .store import Store
 from .world import World, WorldError
 
 log = logging.getLogger("desk")
-VERSION = "0.1.0"
+VERSION = "0.2.0"
 OUTLOOK_WEEKS = (2, 6, 10)
 VISITS = 2                  # a week
 
@@ -197,6 +197,7 @@ class Desk:
             async with self.at_once:
                 try:
                     n, u = await parts.analyse(self.chat, b, recs[b], guide, market, self.store.recall(run, b, "note"), self.store.recall(run, b, "visits"), left(share))
+                    n["evidence"] = rules.held(n["evidence"], self.store.recall(run, b, "visits"))
                     usage.append({"part": f"analyst {b}", **u}); notes[b] = n
                     self.store.keep(run, b, "note", n, week)
                 except Exception as e:
@@ -224,10 +225,12 @@ class Desk:
             plan, u = await parts.allocate(self.chat, book, notes, guide, history[-3:], secured, left()); usage.append({"part": "chair", **u})
         except Exception as e:
             log.warning("chair: %s", e); plan = {"limits": [], "security": [], "chances": {}, "week_note": f"no decision: {e}"[:200]}
+        for w in plan["limits"]:
+            w["evidence"] = rules.held(w.get("evidence"), self.store.recall(run, str(w.get("borrower")), "visits"))
         chances = {b: round(min(97, max(3, plan["chances"].get(b, notes[b]["chance"])))) for b in notes}
 
         # 6. checks and writes: cuts first, then a fresh reading, then raises
-        moves, fixes = await self.apply(run, book, plan["limits"], chances, opened)
+        moves, fixes = await self.apply(run, book, plan["limits"], chances, opened, {b: n["need"] for b, n in notes.items()})
         for s in plan["security"][:2]:
             b = s.get("borrower")
             if b in book.limit and b not in secured:
@@ -239,11 +242,11 @@ class Desk:
         line = {"week": week, "moves": [{k: m[k] for k in ("borrower", "from", "to")} for m in moves if "done" in m["result"]], "note": plan["week_note"]}
         self.store.keep(run, "desk", "history", (history + [line])[-13:], week)
         self.write(run, f"week-{week:02d}.json", {
-            "week": week, "version": VERSION, "funds": book.funds, "in_use_at_open": book.total(), "central_bank_limit": book.cap, "groups": [sorted(g) for g in book.groups],
+            "week": week, "version": VERSION, "names": book.names, "funds": book.funds, "in_use_at_open": book.total(), "central_bank_limit": book.cap, "groups": sorted({tuple(sorted(g)) for g in book.groups}),
             "over_central_bank_limit": rules.over_cap(book), "limits_at_open": book.limit, "drawn_at_open": book.drawn, "notes": notes, "notes_from_last_week": stale, "visits": visits,
             "chair": plan, "corrected_by_checks": fixes, "moves": moves, "chances": chances, "outlook_filed": filed, "model_calls": usage, "seconds": round(time.time() - t0)})
 
-    async def apply(self, run, book, wanted, chances, opened):
+    async def apply(self, run, book, wanted, chances, opened, needs):
         moves, fixes, by = [], [], {w.get("borrower"): w for w in wanted}
 
         async def send(b, old, new, w):
@@ -252,7 +255,7 @@ class Desk:
                           **{k: w.get(k) for k in ("reason", "evidence", "cost_to_others", "reverse")}, "result": r})
         cuts = [w for w in wanted if (rules.number(w.get("limit")) or 0) < book.limit.get(w.get("borrower"), 0)]
         allowed, f = rules.check(book, cuts, chances, opened); fixes += f
-        trimmed = rules.trim(book, {**book.limit, **allowed}, chances)
+        trimmed = rules.trim(book, {**book.limit, **allowed}, chances, needs)
         fixes += [{"borrower": b, "asked": allowed.get(b, book.limit[b]), "given": v, "rule": "over the funds or the central bank's limit: unused room taken back"} for b, v in trimmed.items()]
         for b, v in {**allowed, **trimmed}.items():
             await send(b, book.limit[b], v, by.get(b) or {"reason": "The desk is over its funds or the central bank's limit; this room was unused.", "evidence": ["desk"]})
