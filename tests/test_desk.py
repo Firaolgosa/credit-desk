@@ -240,7 +240,7 @@ def test_a_borrower_whose_statement_cannot_be_read_keeps_its_limit(tmp_path):
             raise WorldError(tool, {"code": "invalid_args"})
         return await real(w, tool, attempts, **a)
     w.call = call
-    play(desk(tmp_path, w, model([{"borrower": b, "limit": 5200, "evidence": ["file", "statement"], "reason": "r"} for b in ("B05", "B06")])), w, [("t1", 1)])
+    play(desk(tmp_path, w, model([{"borrower": b, "limit": 5200, "evidence": ["file", "statement"], "reason": "r", "exit": True} for b in ("B05", "B06")])), w, [("t1", 1)])
     wk = json.loads((tmp_path / "runs/r1/week-01.json").read_text())
     assert w.limit["B05"] == 6000 and w.limit["B06"] == 5200 and wk["unread_statements"] == ["B05"]
 

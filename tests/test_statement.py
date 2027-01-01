@@ -85,3 +85,46 @@ def test_a_buyer_that_pays_late_is_not_a_circle():
     rs = [(w, "in", "Mulu Business", 500.0) for w in range(-59, 4)] + [(2, "out", "Mulu Business", 366.0)]
     f = "\n".join(reading.facts(rs, 4, 7000, 7800, "Steel wholesale", IDS)[0])
     assert "PAID LATE: its buyer Mulu Business on our desk left 366" in f and "CIRCLE" not in f and "NEW since" not in f
+
+
+def test_one_stalled_call_does_not_close_the_session_under_the_others(monkeypatch):
+    """Practice run 4, week 1."""
+    import asyncio
+    from contextlib import asynccontextmanager
+    from desk import world
+    opened = []
+
+    class Session:
+        def __init__(self, *a): self.open = True
+        async def __aenter__(self): opened.append(self); return self
+        async def __aexit__(self, *a): self.open = False
+        async def initialize(self): pass
+        async def call_tool(self, tool, args):
+            await asyncio.sleep(60 if tool == "stall" else .3)
+            assert self.open, "closed under a running call"
+            return "ok"
+
+    @asynccontextmanager
+    async def client(self):
+        yield None, None, None
+    monkeypatch.setattr(world, "ClientSession", Session); monkeypatch.setattr(world.World, "_client", client)
+    monkeypatch.setenv("WORLD_CALL_TIMEOUT_S", ".2")
+
+    async def go():
+        w = world.World("http://x", "t", "/tmp")
+        stalled = asyncio.create_task(w._call_once("stall", {}))
+        await asyncio.sleep(.05)
+        monkeypatch.setenv("WORLD_CALL_TIMEOUT_S", "5")
+        fine = asyncio.create_task(w._call_once("fine", {}))
+        got = await asyncio.gather(stalled, fine, return_exceptions=True)
+        return got, await w._call_once("fine", {})
+    got, later = asyncio.run(go())
+    assert isinstance(got[0], TimeoutError) and got[1] == "ok" and later == "ok" and len(opened) == 2
+
+
+def test_a_weekly_buyer_needs_room_for_the_weeks_shortfall_not_for_the_whole_lot():
+    """Practice run 3: B05 bought oil for 1,479 with room for 410 and skipped it with room for 246."""
+    rs = [(w, d, who, x) for w in range(-59, 3) for d, who, x in (("in", "Associations", 1450.0), ("in", "Retailers", 330.0), ("out", "Crude oil imports", 1530.0), ("out", "Wages", 323.0), ("out", "Packing", 140.0))]
+    room = lambda drawn: reading.facts(rs, 3, drawn, 5773, "Edible oil")
+    assert 246 < room(5363)[1]["lot"] < 410
+    assert "TOO LITTLE" not in "\n".join(room(5363)[0]) and "TOO LITTLE" in "\n".join(room(5527)[0])

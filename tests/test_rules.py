@@ -41,7 +41,7 @@ def test_two_small_raises_in_one_week_do_not_beat_the_limit_on_one_move():
 
 def test_funds_stop_a_raise():
     new, notes = check(book(funds=15500), [ask("B02", 6000), ask("B03", 5000)], {"B02": 5, "B03": 5})
-    assert new == {"B02": 5345} and notes[-1]["rule"] == "funds"
+    assert new == {"B02": 5469} and notes[-1]["rule"] == "funds"
 
 
 def test_owners_are_counted_together():
@@ -136,7 +136,7 @@ def test_the_chair_cannot_hand_room_back_to_a_failing_borrower_or_past_the_funds
     b = rules.Book({"B01": 5000, "B02": 9000, "B03": 8000}, {"B01": 3000, "B02": 8000, "B03": 5000}, 22200, 18000)
     drafted = [{"borrower": "B02", "limit": 8000}, {"borrower": "B03", "limit": 5600}, {"borrower": "B01", "limit": 8300}]
     plan, notes = rules.merge(b, drafted, [{"borrower": "B02", "limit": 9000}, {"borrower": "B03", "limit": 8000}], {"B01": 20, "B02": 90, "B03": 5})
-    assert {w["borrower"]: w["limit"] for w in plan} == {"B01": 8300, "B02": 8000, "B03": 5678} and len(notes) == 2
+    assert {w["borrower"]: w["limit"] for w in plan} == {"B01": 8300, "B02": 8000, "B03": 5855} and len(notes) == 2
 
 
 def test_the_chair_may_change_the_draft_where_it_fits():
@@ -163,3 +163,12 @@ def test_a_sound_borrowers_season_room_is_not_taken_back_to_mend_the_funds():
     b = rules.Book({"B04": 5242, "B06": 5051, "B03": 5691}, {"B04": 1478, "B06": 7230, "B03": 5691}, 18000, 20000)
     ch = {"B04": 15, "B06": 75, "B03": 25}
     assert trim(b, dict(b.limit), ch, {"B04": 5376}, raising=True) == {} and trim(b, dict(b.limit), ch, {"B04": 5376}, raising=False) == {}
+
+
+def test_a_sound_borrower_that_repays_keeps_its_limit():
+    """Practice run 3: B05 repaid, was cut after every repayment and could no longer buy oil."""
+    b = rules.Book({"B05": 5090, "B03": 5691, "B08": 5000}, {"B05": 3821, "B03": 5691, "B08": 4900}, 17000, 20000)
+    cut, ch, floor = ask("B05", 3821), {"B05": 15, "B03": 25, "B08": 85}, {"B05": 4500}
+    assert rules.keep_room(b, [cut, ask("B08", 4900)], ch, floor)[0] == [ask("B08", 4900)]          # nobody is raised: it keeps all of it
+    kept, notes = rules.keep_room(b, [cut, ask("B03", 7000)], ch, floor)
+    assert [w["limit"] for w in kept] == [4500, 7000] and notes[0]["given"] == 4500                  # a raise needs it: down to its floor
