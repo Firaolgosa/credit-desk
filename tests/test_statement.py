@@ -1,0 +1,65 @@
+"""Statements as the real desk gives them (practice run 2, 1 Jan)."""
+from desk import reading, rules
+
+IDS = {"mulu business": "B08", "yonas plc": "B02"}
+
+
+def test_ranges_keep_to_the_desks_rule():
+    old, new = reading.ranges(11)
+    assert all(z - a <= 7 and z < 1 for a, z in old) and sorted(w for a, z in old for w in range(a, z + 1)) == list(range(-59, 1))
+    assert new == [(1, 8), (9, 11)] and reading.ranges(1)[1] == [(1, 1)]
+
+
+def test_ledger_adds_up_and_marks_our_own_borrowers():
+    rs = reading.rows({"rows": ["-59|in|Hamburg|995", "-53|in|Hamburg|5", "0|in|Hamburg|982", "0|out|Mulu Business|566", "1|in|Hamburg|10", "bad row"]})
+    t = reading.ledger(rs, 2, IDS).split("\n")
+    assert t[1].startswith("in Hamburg | 1000/2 0 0") and t[1].endswith("0 0 0 982 10")
+    assert "[B08 on our desk]" in t[2] and t[3].endswith("416 10")
+
+
+def test_links_show_trade_between_borrowers_and_whether_a_quiet_payer_pays_others():
+    y = range(-59, 1)
+    rs = {"B02": [(w, "out", "Mulu Business", 566.0) for w in y], "B08": [],
+          "B03": [(w, "in", "City Water", 900.0) for w in range(-59, -10)], "B07": [(w, "in", "City Water", 80.0) for w in range(-59, -14)],
+          "B06": [(w, "in", "Roads Bureau", 900.0) for w in range(-59, -10)], "B09": [(w, "in", "Roads Bureau", 80.0) for w in y]}
+    out = reading.links(rs, IDS, 1)
+    assert out["B02"][0].startswith("pays B08 on our desk 566 a week") and out["B08"][0].startswith("is paid by B02")
+    assert "NOT PAYING OTHERS EITHER" in out["B03"][0] and "It still pays others" in out["B06"][0]
+
+
+def test_facts_find_the_season_the_advance_the_circle_and_a_new_payee():
+    rs = [(w, "in", "Cash sales", 100.0) for w in range(-59, 2)] + [(w, "out", "Wages", 100.0) for w in range(-59, 2)]
+    rs += [(-53, "in", "Hamburg", 995.0), (0, "in", "Hamburg", 982.0), (1, "out", "Delivery vans", 300.0)]
+    rs += [(w, "out", "Unions", 2000.0) for w in range(-50, -44)] + [(w, "in", "Hamburg", 2400.0) for w in range(-43, -37)]
+    rs += [(w, d, "Mahlet", 700.0) for w in range(-7, 1) for d in ("in", "out")]
+    f, n = reading.facts(rs, 1, 3000, 5000)
+    t = "\n".join(f)
+    assert n["season_need"] == 15000 and "match weeks 2 to 7, 12000 went out to Unions in 6 payments" in t
+    assert "995 from Hamburg in week -53 came in. Before this year's: 982 from Hamburg in week 0" in t
+    assert "NOTHING, no buyer has paid in advance" in "\n".join(reading.facts([r for r in rs if r[:3] != (0, "in", "Hamburg")], 1, 3000, 5000)[0])
+    assert "ONE-OFF: 982 came in from Hamburg in week 0" in t and "CIRCLE: Mahlet" in t and "NEW since the quarter began: 300 went out to Delivery vans" in t
+
+
+def test_the_real_desk_page():
+    one = {"id": "B02", "name": "Yonas PLC", "limit": 8058, "drawn": 6860, "weeks_over_limit": 2, "group": "Desta family", "status": "trading"}
+    b = reading.book({"borrowers": [one, {**one, "id": "B09", "name": "Lemlem PLC"}, {**one, "id": "B01", "group": "", "status": "stopped"}],
+                      "funds": 69509, "one_borrower_or_group_limit": 17968, "open": True, "unallocated": 688, "week": 1})
+    assert (b.funds, b.cap, b.week) == (69509, 17968, 1) and b.groups == [{"B02", "B09"}] and b.gone == {"B01"} and b.info["B02"]["weeks_over_limit"] == 2
+
+
+def test_a_third_harsh_step_is_held_and_a_closed_borrower_left_alone():
+    b = rules.Book({"B01": 1000, "B02": 1000}, {"B01": 1000, "B02": 1000}, 9000, 9000, gone={"B02"})
+    want = [{"borrower": x, "limit": 800, "exit": True, "evidence": ["file", "statement"]} for x in ("B01", "B02")]
+    assert rules.check(b, want, {"B01": 90, "B02": 90}, harsh_left=1)[0] == {"B01": 800}
+    got, notes = rules.check(b, want, {"B01": 90, "B02": 90}, harsh_left=0)
+    assert got == {"B01": 970} and "third harsh step" in notes[0]["rule"] and "no longer trading" in notes[1]["rule"]
+
+
+def test_facts_weigh_a_quiet_payer_by_its_share_and_price_the_season_as_it_is_this_year():
+    """Practice run 2, week 7: school supplies got no season money because a payer worth 3% of its income went quiet."""
+    rs = [(w, "in", "Shops", 970.0) for w in range(-59, 4)] + [(w, "in", "City Water", 30.0) for w in range(-59, -9)] + [(w, "out", "Goods", 1000.0) for w in range(-59, 4)]
+    rs += [(w, "out", "Term stock", 1500.0) for w in (-49, -48, -47)] + [(3, "out", "Term stock", 1800.0)]
+    f, n = reading.facts(rs, 4, 4000, 6000)
+    t = "\n".join(f)
+    assert "It was 3% of all money in over the year" in t and "SEASON UNDER WAY: 1 purchases from Term stock this quarter, 1800 in all, about 1800 each against 1500" in t
+    assert 3600 <= n["dip"] <= 3800

@@ -27,7 +27,9 @@ class FakeDesk:
         if tool == "credit_read_file":
             return f"{a['borrower']} Trading. Owner: " + ("Abebe Kebede" if a["borrower"] in ("B03", "B04") else f"Owner {a['borrower']}")
         if tool == "credit_read_statement":
-            return [{"week": w, "in": 100 + w, "out": 90} for w in range(1, 9)]
+            if not 0 <= a["to_week"] - a["from_week"] <= 7 or a["from_week"] < 1 <= a["to_week"]:
+                raise AssertionError("the desk refuses more than eight weeks, or a mix of old and new ones")
+            return {"rows": [f"{w}|{d}|{who}|{x}" for w in range(a["from_week"], min(a["to_week"], self.week - 1) + 1) for d, who, x in (("in", "Cash sales", 100), ("out", "Wages and rent", 90))]}
         if tool == "credit_set_limit":
             self.limit[a["borrower"]] = a["limit"]
         return {"ok": True, "text": "seen"}

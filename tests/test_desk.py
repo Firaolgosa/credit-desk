@@ -40,7 +40,7 @@ def play(d, world, ticks, before=None):
 def test_a_tick_arriving_twice_is_worked_once(tmp_path):
     w, chat = FakeDesk(), model([RAISE])
     a, b = play(desk(tmp_path, w, chat), w, [("t1", 2), ("t1", 2)])
-    assert a == b and len(w.made("credit_set_limit")) == 1 and len(w.made("credit_file_outlook")) == 1 and len(w.made("credit_send_officer")) == 2
+    assert a == b and [m["borrower"] for m in w.made("credit_set_limit")].count("B05") == 1 and len(w.made("credit_file_outlook")) == 1 and len(w.made("credit_send_officer")) == 2
     assert sum(r == "chair" for r, *_ in chat.seen) == 1
 
 
@@ -54,7 +54,7 @@ def test_the_model_asks_for_too_much_and_is_corrected(tmp_path):
     w = FakeDesk()
     play(desk(tmp_path, w, model([RAISE])), w, [("t1", 1)])
     wk = json.loads((tmp_path / "runs/r1/week-01.json").read_text())
-    assert w.limit["B05"] == 7500 and wk["corrected_by_checks"][0]["asked"] == 20000
+    assert w.limit["B05"] == 7500 and [c["asked"] for c in wk["corrected_by_checks"] if c["borrower"] == "B05"] == [20000]
 
 
 def test_owners_come_from_the_file_and_join_a_group(tmp_path):
@@ -73,10 +73,10 @@ def test_each_part_sees_only_its_own_records(tmp_path):
     assert "B02" not in analyst and "FUNDS" not in analyst and "Owner: " not in chair and all(len(u) < 32000 for _, _, u in chat.seen)
 
 
-def test_no_chair_means_no_change_but_the_outlook_is_filed(tmp_path):
+def test_without_a_chair_the_draft_stands_and_the_outlook_is_filed(tmp_path):
     w = FakeDesk()
     play(desk(tmp_path, w, model([RAISE], broken=("chair",))), w, [("t1", 2)])
-    assert not w.made("credit_set_limit") and len(w.made("credit_file_outlook")) == 1
+    assert [m["borrower"] for m in w.made("credit_set_limit")] == ["B10"] and len(w.made("credit_file_outlook")) == 1      # B10 owes 1000 and needs 6000
 
 
 def test_after_a_stop_nothing_is_written(tmp_path):
@@ -161,7 +161,7 @@ def test_the_real_client_against_a_desk_served_over_http(tmp_path):
     async def visit(borrower: str) -> dict: return await fake.call("credit_send_officer", borrower=borrower)
     async def outlook(chances: dict[str, int]) -> dict: return await fake.call("credit_file_outlook", chances=chances)
     async def read(borrower: str) -> str: return await fake.call("credit_read_file", borrower=borrower)
-    async def statement(borrower: str) -> dict: return {"weeks": await fake.call("credit_read_statement", borrower=borrower)}
+    async def statement(borrower: str, from_week: int, to_week: int) -> dict: return await fake.call("credit_read_statement", borrower=borrower, from_week=from_week, to_week=to_week)
     async def page(page: str) -> dict: return await fake.call("credit_read_page", page=page)
     async def opened() -> dict: return await fake.call("credit_open_desk")
     async def look() -> dict: return await fake.call("credit_read_desk")
@@ -207,3 +207,68 @@ def test_a_raise_resting_on_an_invented_visit_is_refused(tmp_path):
     w.call = call
     play(desk(tmp_path, w, model([{**RAISE, "limit": 7000, "evidence": ["file", "visit"]}])), w, [("t1", 1)])
     assert w.limit["B05"] == 6000
+
+
+def test_the_session_sim_hours_really_sends_is_accepted(tmp_path):
+    """Practice run 1, 1 Jan: the world's key came as app_token, the desk refused the session and ignored every tick."""
+    real = {"run_id": "r1", "goal": {"text": "t", "measure": "m"}, "brief": "b", "products": ["business-loans"], "client_name": "Business credit desk",
+            "virtual_now": "2026-12-28T06:01:00Z", "owner_brief_id": "handbook",
+            "world": {"mcp_url": "https://x/api/mcp", "app_token": "the-key", "expires_at": "2027-01-01T08:48:00+00:00",
+                      "inbound_url": "https://x/hooks", "inbound_secret": "s1", "webhook_secret": "s2"}}
+    d = desk(tmp_path, FakeDesk(), model())
+
+    async def go():
+        out = await d.start_session(real); await settle(d)
+        return out
+    assert asyncio.run(go())["accepted"] is True
+    assert d._world("r1", real).token == "the-key"
+    assert "the-key" not in (tmp_path / "runs/r1/session.json").read_text()
+
+
+def test_a_refused_session_is_logged(tmp_path, caplog):
+    d = desk(tmp_path, FakeDesk(), model())
+    out = asyncio.run(d.start_session({"run_id": "r1", "world": {"mcp_url": "http://x", "new_name": "k"}}))
+    assert out["accepted"] is False and "new_name" in caplog.text and "session refused" in caplog.text
+
+
+def test_a_borrower_whose_statement_cannot_be_read_keeps_its_limit(tmp_path):
+    """Practice run 2, week 1: the statement call was refused for all ten, and the chair cut every limit to what was drawn."""
+    w, real = FakeDesk(), FakeDesk.call
+
+    async def call(tool, attempts=1, **a):
+        if tool == "credit_read_statement" and a["borrower"] == "B05":
+            raise WorldError(tool, {"code": "invalid_args"})
+        return await real(w, tool, attempts, **a)
+    w.call = call
+    play(desk(tmp_path, w, model([{"borrower": b, "limit": 5200, "evidence": ["file", "statement"], "reason": "r"} for b in ("B05", "B06")])), w, [("t1", 1)])
+    wk = json.loads((tmp_path / "runs/r1/week-01.json").read_text())
+    assert w.limit["B05"] == 6000 and w.limit["B06"] == 5200 and wk["unread_statements"] == ["B05"]
+
+
+def test_a_week_that_fails_once_is_worked_again(tmp_path):
+    """Practice run 2: one refused connection lost week 1."""
+    w, d = FakeDesk(), None
+    d, real, n = desk(tmp_path, w, model([RAISE])), None, []
+    real = d.week
+
+    async def week(run, tick):
+        n.append(1)
+        if len(n) == 1:
+            raise ConnectionError("no route")
+        return await real(run, tick)
+    d.week = week
+    play(d, w, [("t1", 2)])
+    assert len(n) == 2 and w.limit["B05"] == 7500 and len(w.made("credit_file_outlook")) == 1
+
+
+def test_the_valued_desk_is_read_before_the_last_message_is_answered(tmp_path):
+    """Practice run 2: the run closed as soon as we answered, and the outcome was never read."""
+    w = FakeDesk(); d = desk(tmp_path, w, model())
+
+    async def go():
+        await d.start_session(START); await settle(d)
+        w.phase = "valued"
+        out = await d.deliver({"run_id": "r1", "event_id": "CD-END", "kind": "tick", "payload": {"note": "The quarter is over and the book has been valued."}})
+        return out, (tmp_path / "runs/r1/outcome.json").exists()
+    out, written = asyncio.run(go())
+    assert out == {"event_id": "CD-END", "status": "accepted"} and written

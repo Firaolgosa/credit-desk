@@ -53,7 +53,7 @@ def test_owners_are_counted_together():
 def test_no_raise_without_two_records_known_funds_or_a_fair_chance():
     assert check(book(), [ask("B02", 5500, evidence=None) | {"evidence": ["file"]}], {"B02": 5})[0] == {}
     assert check(book(cap=None), [ask("B02", 5500)], {"B02": 5})[0] == {}
-    assert check(book(), [ask("B02", 5500)], {"B02": 45})[0] == {}
+    assert check(book(), [ask("B02", 5500)], {"B02": 70})[0] == {}
     assert check(book(), [ask("B02", 5500)], {})[0] == {}
 
 
@@ -77,7 +77,7 @@ def test_whatever_is_asked_the_limits_hold():
         assert b.total(after) <= max(b.funds * (1 - RESERVE), b.total()) + 1
         for x, v in new.items():
             if v > lim[x]:
-                assert sum(b.use(y, after[y]) for y in b.group(x)) <= b.cap and v <= lim[x] * 1.25
+                assert sum(b.use(y, after[y]) for y in b.group(x)) <= b.cap and v <= max(lim[x] * 1.25, drawn[x] + lim[x] * .1)
             if is_harsh(lim[x], drawn[x], v):
                 assert ch[x] >= 60 and v >= drawn[x] * .75
 
@@ -105,3 +105,53 @@ def test_room_nobody_needs_is_taken_back_before_room_that_is_needed():
 def test_a_visit_that_was_never_made_is_no_evidence():
     assert rules.held(["file", "visit", "rumour"], None) == ["file"]
     assert rules.held(["file", "visit"], [{"week": 1}]) == ["file", "visit"]
+
+
+def test_between_forty_and_sixty_five_only_a_trial():
+    got, notes = check(book(), [ask("B02", 9000)], {"B02": 50})
+    assert got["B02"] == int(book().limit["B02"] * 1.1) and "trial" in notes[0]["rule"]
+
+
+def test_a_season_the_statement_shows_may_be_funded_in_one_step():
+    """Practice run 2: last year's coffee purchases took 12,247 in six weeks; a quarter a week would have missed most of them."""
+    big = book(funds=90000, cap=90000)
+    assert check(big, [ask("B02", 15000)], {"B02": 20}, season={"B02": 15000})[0] == {"B02": 15000}
+    only_file = check(big, [ask("B02", 15000) | {"evidence": ["file", "market"]}], {"B02": 20}, season={"B02": 15000})[0]
+    assert only_file["B02"] == int(big.limit["B02"] * 1.25)
+
+
+def _n(chance, need):
+    return {"chance": chance, "need": need, "evidence": ["file", "statement"], "reverse": ""}
+
+
+def test_the_draft_fits_the_funds_and_feeds_the_season_from_failing_and_idle_room():
+    b = rules.Book({"B01": 5000, "B02": 9000, "B03": 8000}, {"B01": 3000, "B02": 8000, "B03": 5000}, 22200, 18000)
+    d = {w["borrower"]: w["limit"] for w in rules.draft(b, {"B01": _n(20, 12000), "B02": _n(90, 8000), "B03": _n(5, 5500)}, {"B01": {"soon": 9000}})}
+    assert d["B02"] == 8000 and d["B03"] < 8000 and d["B01"] > 7500 and b.total({**b.limit, **d}) <= 22200
+
+
+def test_the_chair_cannot_hand_room_back_to_a_failing_borrower_or_past_the_funds():
+    """Practice, 1 Jan: the chair restored every limit the draft had lowered, while the coffee season was short of money."""
+    b = rules.Book({"B01": 5000, "B02": 9000, "B03": 8000}, {"B01": 3000, "B02": 8000, "B03": 5000}, 22200, 18000)
+    drafted = [{"borrower": "B02", "limit": 8000}, {"borrower": "B03", "limit": 5600}, {"borrower": "B01", "limit": 8300}]
+    plan, notes = rules.merge(b, drafted, [{"borrower": "B02", "limit": 9000}, {"borrower": "B03", "limit": 8000}], {"B01": 20, "B02": 90, "B03": 5})
+    assert {w["borrower"]: w["limit"] for w in plan} == {"B01": 8300, "B02": 8000, "B03": 5678} and len(notes) == 2
+
+
+def test_the_chair_may_change_the_draft_where_it_fits():
+    b = rules.Book({"B01": 5000, "B02": 9000, "B03": 8000}, {"B01": 3000, "B02": 8000, "B03": 5000}, 30000, 18000)
+    plan, notes = rules.merge(b, [], [{"borrower": "B03", "limit": 9000}], {"B03": 5})
+    assert plan == [{"borrower": "B03", "limit": 9000}] and not notes
+
+
+def test_carrying_is_weighed_by_what_it_saves_against_what_it_risks():
+    """Practice run 2: B09 (about 1,300 more, owing 4,900) was worth carrying at 70%; B03 (9,150 more) was not."""
+    assert rules.worth_carrying(70, 2395, 4900, 1300) and not rules.worth_carrying(70, 3267, 5336, 9150) and not rules.worth_carrying(95, 3375, 8167, 1)
+    b = rules.Book({"B09": 4900}, {"B09": 5000}, 9000, 9000)
+    want = [{"borrower": "B09", "limit": 9000, "evidence": ["file", "statement"]}]
+    assert rules.check(b, want, {"B09": 70})[0] == {} and rules.check(b, want, {"B09": 70}, carry={"B09"})[0] == {"B09": 5490}
+
+
+def test_in_the_last_week_a_limit_may_rise_to_what_is_owed():
+    b = rules.Book({"B09": 4900}, {"B09": 5200}, 9000, 9000, week=13)
+    assert rules.check(b, [{"borrower": "B09", "limit": 5200, "evidence": ["file", "statement"]}], {"B09": 97})[0] == {"B09": 5200}
