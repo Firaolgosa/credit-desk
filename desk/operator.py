@@ -8,7 +8,7 @@ from .store import Store
 from .world import World, WorldError
 
 log = logging.getLogger("desk")
-VERSION = "0.6.3"
+VERSION = "0.8.0"
 OUTLOOK_WEEKS = (2, 6, 10)
 VISITS = 2                  # a week
 
@@ -214,6 +214,9 @@ class Desk:
         by_name = {n.lower(): b for b, n in book.names.items()}
         links = reading.links({b: r or [] for b, r in rows.items()}, by_name, week)
         facts = {b: reading.facts(rows[b], week, book.drawn[b], book.limit[b], book.info.get(b, {}).get("sector"), by_name) for b in ids}
+        for i, b in enumerate(ids):                     # what the account settles by itself
+            lines, v = reading.verdicts(rows[b], week, files[i] if isinstance(files[i], dict) else {}, by_name)
+            facts[b][0].extend(lines); facts[b][1].update(v)
         season = {b: f[1].get("season_need", 0) for b, f in facts.items()}
         drawn = self.store.recall(run, "desk", "drawn", {})
         drawn[str(week)] = dict(book.drawn); self.store.keep(run, "desk", "drawn", drawn, week)
@@ -261,6 +264,17 @@ class Desk:
             visits[b]["chance_after"] = notes[b]["chance"]
         book.groups += rules.groups_from_owners({b: n["owners"] for b, n in notes.items()})
 
+        # what the account settles is not left to a model's opinion
+        for b, n in notes.items():
+            f = facts[b][1]
+            n["analyst_chance"] = n.get("analyst_chance", n["chance"])
+            if f.get("hopeless"):
+                n.update(chance=max(88, n["chance"]), need=book.drawn[b])
+            elif f.get("step") == "proven":
+                n.update(chance=min(25, n["chance"]), need=max(n["need"] or 0, rules.number((files[ids.index(b)] or {}).get("asks_for")) or 0)); f["shown"] = max(f.get("shown", 0), n["need"])
+            elif f.get("step"):
+                n["chance"] = min(60, max(40, n["chance"]))      # open until the trial answers it
+
         # 5. the chair decides; without an answer nothing changes
         history, secured = self.store.recall(run, "desk", "history", []), self.store.recall(run, "desk", "secured", [])
         chance = lambda b: notes[b]["chance"]
@@ -278,6 +292,10 @@ class Desk:
             plan, u = await parts.allocate(self.chat, book, notes, guide, history[-3:], secured, left(), links, value, {b: f[1] for b, f in facts.items()}, drafted); usage.append({"part": "chair", **u})
         except Exception as e:
             log.warning("chair: %s", e); plan = {"limits": [], "security": [], "chances": {}, "week_note": f"no chair, the drafted plan stands: {e}"[:200]}
+        settled = {b for b, f in facts.items() if f[1].get("hopeless") or f[1].get("step") == "proven"}
+        plan["chances"] = {b: c for b, c in plan["chances"].items() if b not in settled}
+        raised = {d["borrower"] for d in drafted if facts[d["borrower"]][1].get("step") in ("ask", "proven") and d["limit"] > book.limit[d["borrower"]]}
+        plan["limits"] = [w for w in plan["limits"] if w.get("borrower") not in raised]      # the trial and the steps after it follow the closed files, not the week's mood
         changed = [w.get("borrower") for w in plan["limits"]]
         plan["limits"], over = rules.merge(book, drafted, plan["limits"], {b: plan["chances"].get(b, n["chance"]) for b, n in notes.items()}, carry)
         for w in plan["limits"]:
@@ -290,10 +308,16 @@ class Desk:
 
         # 6. checks and writes: cuts first, then a fresh reading, then raises
         floor = {b: max(min(n["need"] or 0, facts[b][1].get("shown", 1e9)), *(facts[b][1].get(k, 0) for k in ("soon", "season_need")), facts[b][1].get("peak", 0) if facts[b][1].get("lot") or week >= 12 else 0) for b, n in notes.items()}
+        for d in drafted:                               # room taken to bring others back inside their limits in time
+            if d.get("covers"):
+                floor[d["borrower"]] = min(floor[d["borrower"]], d["limit"])
         plan["limits"], kept = rules.keep_room(book, plan["limits"], chances, floor)
         moves, fixes = await self.apply(run, book, plan["limits"], chances, opened, floor, rules.HARSH_FREE - sum(week - w < 4 for w in harsh), season, carry)
         fixes += over + [{"borrower": w.get("borrower"), "asked": w.get("limit"), "given": None, "rule": "its statement could not be read, so its limit stays"} for w in unread]
         harsh += [week for m in moves if m["harsh"] and "done" in m["result"]]
+        plan["security"] = [s for s in plan["security"] if facts.get(s.get("borrower"), ([], {}))[1].get("hopeless")]      # closed files 1 and 5: it costs a borrower that could live a quarter of its sales, and brings back ten points more from one that can't
+        named = {s.get("borrower") for s in plan["security"]}
+        plan["security"] += [{"borrower": b, "reason": f"It can't recover: {facts[b][1]['hopeless']}. Stock and vehicles registered two weeks before it stops bring back about ten points in a hundred more.", "by": "code"} for b in sorted(notes, key=lambda b: -book.drawn[b]) if facts[b][1].get("hopeless") and b not in named and b not in secured and week <= 11]
         for s in plan["security"][:2]:
             b = s.get("borrower")
             if b in book.limit and b not in secured and b not in book.gone and b not in blind:

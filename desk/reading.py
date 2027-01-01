@@ -251,6 +251,54 @@ def facts(rs, week, drawn, limit, sector="", desk_ids=()):
                  "shown": round(drawn + max(dip, lot) + 6 * max(0, -pace))}        # the most the statement gives a reason for
 
 
+ASKS_TO_CHANGE = re.compile(r"\b(truck|van|small (builder|shop|customer)|deliver)", re.I)
+TAKEN_OUT = re.compile(r"cash|withdr|head office|owner|director", re.I)
+
+
+def verdicts(rs, week, file, desk_ids=()):
+    """What the account itself settles, whatever an analyst thinks of it. Returns (fact lines, {step | hopeless, tail}).
+    step: where a borrower that lost its main customer stands with the small trial of closed files 2 and 3 (ask, wait, proven).
+    hopeless: why it can't recover. In the books of practice runs 2, 3 and 4 no borrower in a circle and none whose main payer went to nothing came through."""
+    if not rs:
+        return [], {}
+    now, out, got = max(r[0] for r in rs), [], {}
+    income = lambda a, z, but=None: sum(x for w, d, who, x in rs if d == "in" and who != but and a <= w <= z)
+    sides = {(d, who) for _, d, who, _ in rs}
+    for who in sorted({who for d, who in sides if d == "in"}):
+        paid = lambda a, z, d="in": sum(x for w, e, n, x in rs if e == d and n == who and a <= w <= z)
+        if ("out", who) in sides and who.lower() not in desk_ids:
+            real, before = income(now - 7, now, who), income(-59, -52, who)
+            if paid(now - 7, now) > .25 * income(now - 7, now) and paid(now - 7, now, "out") > .5 * paid(now - 7, now) and real < .75 * before:
+                got["hopeless"] = f"{who} sends it money and takes it back; its real income is {round(100 * real / before)}% of a year ago"
+        share = paid(-51, 0) / max(1, income(-51, 0))
+        weeks = len({w for w, d, n, _ in rs if d == "in" and n == who and -51 <= w <= 0})      # a coffee buyer pays in season, an oil buyer after a purchase: silence there is no verdict
+        if share >= .4 and weeks >= 45 and now >= 3 and not paid(now - 2, now) and not WHOLE_LOTS.search(str((file or {}).get("sector") or "")):
+            got["lost"] = f"{who}, {round(100 * share)}% of its income over the year, has paid nothing for three weeks or more"
+    new = lambda d: [r for r in rs if r[1] == d and r[2].lower() not in desk_ids and min(w for w, e, n, _ in rs if (e, n) == (d, r[2])) >= 1]
+    if ASKS_TO_CHANGE.search(str((file or {}).get("notes") or "")):
+        taken = [r for r in new("out") if TAKEN_OUT.search(r[2])]
+        spent, came = [r for r in new("out") if r not in taken], [r for r in new("in")]
+        cost, weekly = sum(r[3] for r in spent), sum(r[3] for r in came if r[0] >= now - 1) / 2
+        if taken:
+            got["hopeless"] = f"it asked for money to change its trade and {round(sum(r[3] for r in taken))} went to {taken[0][2]}"
+        elif not spent:
+            got["step"] = "ask"; out.append("TRIAL: it asks for money to change its trade and has spent none on it yet. A small raise shows what it does with money (closed files 2 and 3)")
+        elif weekly >= .3 * cost or came and sum(r[3] for r in came) >= .5 * cost:
+            got["step"] = "proven"; out.append(f"PROVEN: it spent {round(cost)} on {spent[0][2]} and {round(weekly)} a week now comes in from {came[0][2]}. Closed file 2: it got the rest in steps and stayed a customer")
+        elif now - max(r[0] for r in spent) <= 4:
+            got["step"] = "wait"; out.append(f"TRIAL UNDER WAY: it spent {round(cost)} on {spent[0][2]}, last in week {max(r[0] for r in spent)}. New customers should show within about three weeks")
+        else:
+            got["hopeless"] = f"it spent {round(cost)} on {spent[0][2]} and no new customer pays"
+    if "lost" in got and "step" not in got:
+        got.setdefault("hopeless", got["lost"])
+    if "hopeless" in got:
+        got.pop("step", None); out.append("CAN'T RECOVER: " + got["hopeless"])
+    each = sorted(sum(x if d == "in" else -x for w, d, _, x in rs if w == k) for k in range(now - 7, now + 1))
+    eight = (each[3] + each[4]) / 2                      # the ordinary week: one purchase or one large payment doesn't count
+    got["tail"] = round(14 * max(0, -eight))             # what it takes to last the 13 weeks after the desk closes
+    return out, got
+
+
 def buyers(all_rows, ids_by_name, week):
     """{borrower: {borrower that buys from it: a week's receipts, last year's pace}}"""
     out = {}

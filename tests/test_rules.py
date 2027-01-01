@@ -172,3 +172,28 @@ def test_a_sound_borrower_that_repays_keeps_its_limit():
     assert rules.keep_room(b, [cut, ask("B08", 4900)], ch, floor)[0] == [ask("B08", 4900)]          # nobody is raised: it keeps all of it
     kept, notes = rules.keep_room(b, [cut, ask("B03", 7000)], ch, floor)
     assert [w["limit"] for w in kept] == [4500, 7000] and notes[0]["given"] == 4500                  # a raise needs it: down to its floor
+
+
+def test_a_borrower_over_its_limit_is_brought_back_inside_before_its_five_weeks_are_up():
+    """Practice run 4, week 6, as it stood."""
+    limit = dict(B01=2886, B02=6306, B03=7215, B04=7768, B05=4428, B06=6541, B07=6541, B08=5315, B09=4786, B10=5174)
+    drawn = dict(B01=2886, B02=6306, B03=7215, B04=8421, B05=4428, B06=6541, B07=7071, B08=4655, B09=1457, B10=5174)
+    ch = dict(B01=45, B02=5, B03=85, B04=50, B05=45, B06=18, B07=35, B08=25, B09=15, B10=15)
+    b = rules.Book(dict(limit), dict(drawn), 57147, 16000, week=6)
+    b.info = {"B04": {"weeks_over_limit": 2}, "B07": {"weeks_over_limit": 1}}
+    notes = {x: {"need": drawn[x], "chance": c, "evidence": ["file", "statement"]} for x, c in ch.items()}
+    notes["B09"]["need"] = 5051
+    d = rules.draft(b, notes, {"B09": {"shown": 5051, "soon": 1500}, "B08": {"lot": 300, "soon": 5400, "shown": 6000}}, {x: 2500 for x in limit}, {x for x in limit if x != "B03"})
+    got, fixes = check(b, [x for x in d if x["limit"] < limit[x["borrower"]]] + [x for x in d if x["limit"] > limit[x["borrower"]]], ch, carry={"B04", "B05", "B01"})
+    after = {**limit, **got}
+    assert after["B04"] >= 8421 and after["B07"] >= 7071 and after["B08"] >= 4955 and b.total(after) <= 57147, (d, fixes)
+
+
+def test_a_proven_change_of_trade_gets_its_next_step_from_room_others_need_later():
+    """Practice run 4, week 5: B04's trucks were earning, B09 had 3,329 it would not touch for weeks, and B04 got nothing."""
+    b = rules.Book({"B04": 7768, "B09": 4786, "B02": 6306}, {"B04": 7931, "B09": 1457, "B02": 6256}, 19100, 20000, week=5)
+    notes = {"B04": {"need": 10389, "chance": 25}, "B09": {"need": 5069, "chance": 15}, "B02": {"need": 6306, "chance": 5}}
+    d = {w["borrower"]: w["limit"] for w in rules.draft(b, notes, {"B04": {"step": "proven", "shown": 10389}, "B09": {"soon": 1500, "shown": 5069}}, {x: 3000 for x in notes}, set(notes))}
+    plan = [{"borrower": x, "limit": v, "evidence": ["file", "statement"], "exit": False} for x, v in d.items()]
+    got = check(b, plan, {"B04": 25, "B09": 15, "B02": 5})[0]                      # what is written, after the check on the funds
+    assert got["B04"] >= 9700 and 1457 <= got["B09"] < 4786 and b.total({**b.limit, **got}) <= 19100

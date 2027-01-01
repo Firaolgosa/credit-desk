@@ -128,3 +128,24 @@ def test_a_weekly_buyer_needs_room_for_the_weeks_shortfall_not_for_the_whole_lot
     room = lambda drawn: reading.facts(rs, 3, drawn, 5773, "Edible oil")
     assert 246 < room(5363)[1]["lot"] < 410
     assert "TOO LITTLE" not in "\n".join(room(5363)[0]) and "TOO LITTLE" in "\n".join(room(5527)[0])
+
+
+def _builder(week, spent=0, new=0, out="Truck hire and delivery crews"):
+    rs = [(w, "in", "Bole Skyline", 900.0 if w < 0 else 0.0) for w in range(-59, 1)] + [(w, "in", "Hana", 380.0) for w in range(-59, week)] + [(w, "out", "Wages", 800.0) for w in range(-59, week)]
+    rs = [r for r in rs if r[3]]
+    return rs + ([(2, "out", out, spent)] if spent else []) + [(w, "in", "New small customers", new) for w in range(4, week) if new]
+
+
+def test_a_small_step_settles_whether_a_borrower_can_change_its_trade():
+    """Practice run 4: 600 of trucks in week 2 brought 300 a week from week 4, the rest was never given, and B04 stopped in week 8 owing 9,643."""
+    f = {"sector": "Building materials", "notes": "Its main customer has slowed down. Asks for more to hire trucks and sell to small builders."}
+    see = lambda *a, **k: reading.verdicts(_builder(*a, **k), a[0], f)[1]
+    assert see(1)["step"] == "ask" and see(3, 600.0)["step"] == "wait" and see(5, 600.0, 300.0)["step"] == "proven"
+    assert "no new customer" in see(8, 600.0)["hopeless"] and "Cash" in see(4, 600.0, out="Cash withdrawn at head office")["hopeless"]
+    assert "paid nothing" in reading.verdicts(_builder(5), 5, {"sector": "Civil works", "notes": "Asks until its customer pays."})[1]["hopeless"]
+
+
+def test_a_circle_is_settled_and_a_silent_season_is_not():
+    rs = [(w, d, "Mahlet", 44.0 if w < -40 else 700.0) for w in range(-59, 2) for d in ("in", "out")] + [(w, "in", "Shops", 1400.0 if w < -40 else 750.0) for w in range(-59, 2)]
+    assert "takes it back" in reading.verdicts(rs, 2, {}, {})[1]["hopeless"]
+    assert "hopeless" not in reading.verdicts(_coffee(), 6, {"sector": "Coffee export"}, {})[1]

@@ -1,0 +1,684 @@
+{
+ "week": 7,
+ "version": "0.6.3",
+ "names": {
+  "B01": "Haile Brothers",
+  "B02": "Zewdu Trading",
+  "B03": "Kebede Enterprise",
+  "B04": "Birtukan PLC",
+  "B05": "Lemlem PLC",
+  "B06": "Desta Enterprise",
+  "B07": "Mulu Business",
+  "B08": "Fikru and Daughters",
+  "B09": "Negash and Family",
+  "B10": "Yonas PLC"
+ },
+ "funds": 57147.0,
+ "in_use_at_open": 59685,
+ "central_bank_limit": 15873.0,
+ "groups": [
+  [
+   "B04",
+   "B05"
+  ]
+ ],
+ "over_central_bank_limit": [],
+ "desk_page": {
+  "B01": {
+   "sector": "Coffee export",
+   "weeks_over_limit": 0,
+   "suppliers_waiting": 186,
+   "security": "none",
+   "status": "trading"
+  },
+  "B02": {
+   "sector": "Steel and cement wholesale",
+   "weeks_over_limit": 1,
+   "suppliers_waiting": 877,
+   "security": "none",
+   "status": "trading"
+  },
+  "B03": {
+   "sector": "General wholesale",
+   "weeks_over_limit": 0,
+   "suppliers_waiting": 911,
+   "security": "none",
+   "status": "trading"
+  },
+  "B04": {
+   "sector": "Building materials",
+   "weeks_over_limit": 3,
+   "suppliers_waiting": 854,
+   "security": "none",
+   "status": "trading"
+  },
+  "B05": {
+   "sector": "Metal works",
+   "weeks_over_limit": 0,
+   "suppliers_waiting": 491,
+   "security": "none",
+   "status": "trading"
+  },
+  "B06": {
+   "sector": "Civil works supplies",
+   "weeks_over_limit": 1,
+   "suppliers_waiting": 784,
+   "security": "none",
+   "status": "trading"
+  },
+  "B07": {
+   "sector": "Civil works supplies",
+   "weeks_over_limit": 2,
+   "suppliers_waiting": 784,
+   "security": "none",
+   "status": "trading"
+  },
+  "B08": {
+   "sector": "Edible oil",
+   "weeks_over_limit": 0,
+   "suppliers_waiting": 0,
+   "security": "none",
+   "status": "trading"
+  },
+  "B09": {
+   "sector": "School supplies",
+   "weeks_over_limit": 0,
+   "suppliers_waiting": 0,
+   "security": "none",
+   "status": "trading"
+  },
+  "B10": {
+   "sector": "Coffee export",
+   "weeks_over_limit": 0,
+   "suppliers_waiting": 73,
+   "security": "none",
+   "status": "trading"
+  }
+ },
+ "links": {
+  "B01": [],
+  "B02": [
+   "is paid by B04 on our desk 500 a week (500 last year)",
+   "is paid by B06 on our desk 404 a week (404 last year)",
+   "is paid by B05 on our desk 413 a week (413 last year)",
+   "is paid by B07 on our desk 625 a week (625 last year)",
+   "pays B04 on our desk 149 a week (0 last year)",
+   "pays B06 on our desk 104 a week (0 last year)",
+   "pays B05 on our desk 67 a week (0 last year)",
+   "pays B07 on our desk 137 a week (0 last year)",
+   "Federal Housing Agency also pays B06 169 a week now, 861 last year, last paid in week 6.",
+   "Hana Wholesale also pays B04 188 a week now, 187 last year, last paid in week 6; B09 522 a week now, 517 last year, last paid in week 6."
+  ],
+  "B03": [
+   "Blue Nile Stores also pays B05 550 a week now, 539 last year, last paid in week 6. It still pays others.",
+   "Mekelle Distributors also pays B05 538 a week now, 545 last year, last paid in week 6; B09 515 a week now, 522 last year, last paid in week 6. It still pays others.",
+   "Merkato Retailers also pays B08 310 a week now, 306 last year, last paid in week 6. It still pays others."
+  ],
+  "B04": [
+   "pays B02 on our desk 500 a week (500 last year)",
+   "is paid by B02 on our desk 149 a week (0 last year)",
+   "Hana Wholesale also pays B02 301 a week now, 302 last year, last paid in week 6; B09 522 a week now, 517 last year, last paid in week 6.",
+   "Hawassa Traders also pays B07 442 a week now, 441 last year, last paid in week 6."
+  ],
+  "B05": [
+   "pays B02 on our desk 413 a week (413 last year)",
+   "is paid by B02 on our desk 67 a week (0 last year)",
+   "Blue Nile Stores also pays B03 215 a week now, 374 last year, last paid in week 6.",
+   "Mekelle Distributors also pays B03 202 a week now, 366 last year, last paid in week 6; B09 515 a week now, 522 last year, last paid in week 6."
+  ],
+  "B06": [
+   "pays B02 on our desk 404 a week (404 last year)",
+   "is paid by B02 on our desk 104 a week (0 last year)",
+   "Federal Housing Agency also pays B02 37 a week now, 36 last year, last paid in week 6. It still pays others."
+  ],
+  "B07": [
+   "pays B02 on our desk 625 a week (625 last year)",
+   "is paid by B02 on our desk 137 a week (0 last year)",
+   "Hawassa Traders also pays B04 193 a week now, 188 last year, last paid in week 6.",
+   "Regional Roads Bureau also pays B09 0 a week now, 72 last year, last paid in week -4. NOT PAYING OTHERS EITHER."
+  ],
+  "B08": [
+   "Merkato Retailers also pays B03 208 a week now, 374 last year, last paid in week 6."
+  ],
+  "B09": [
+   "Hana Wholesale also pays B02 301 a week now, 302 last year, last paid in week 6; B04 188 a week now, 187 last year, last paid in week 6.",
+   "Mekelle Distributors also pays B03 202 a week now, 366 last year, last paid in week 6; B05 538 a week now, 545 last year, last paid in week 6.",
+   "Regional Roads Bureau also pays B07 67 a week now, 854 last year, last paid in week 6. NOT PAYING OTHERS EITHER."
+  ],
+  "B10": []
+ },
+ "facts": {
+  "B01": [
+   "In less out: -20 a week over the last 4 weeks, -20 over the 12 before, -1797 in the same 4 weeks a year ago",
+   "At that pace the room under its limit (0) lasts 0.0 weeks and 13 weeks would take 260",
+   "SEASON: a year ago, in the weeks that match weeks 12 to 17, 12596 came in from Coffee buyers in 6 payments, the largest 2177. It was 57% of all money in over the year.",
+   "SEASON: a year ago, in the weeks that match weeks 7 to 7, 1731 went out to Cooperative unions in 1 payments, the largest 1731. It was 52% of all money out over the year.",
+   "If the same weeks go as they did a year ago, it will need up to 2398 more than it owes today, 5284 in all",
+   "WHOLE LOTS: one purchase takes about 2363. Its room under the limit is 0: TOO LITTLE for one, so it skips the purchase and the sale; debt that falls for this reason is no sign that it needs less"
+  ],
+  "B02": [
+   "In less out: -335 a week over the last 4 weeks, 120 over the 12 before, 80 in the same 4 weeks a year ago",
+   "At that pace the room under its limit (-123) lasts 0.0 weeks and 13 weeks would take 4358",
+   "PAID LATE: its buyer Birtukan PLC on our desk left 597 of what it bought unpaid in the last 6 weeks. These are real sales, not a circle; the trouble is the buyer's",
+   "PAID LATE: its buyer Desta Enterprise on our desk left 418 of what it bought unpaid in the last 6 weeks. These are real sales, not a circle; the trouble is the buyer's",
+   "PAID LATE: its buyer Lemlem PLC on our desk left 267 of what it bought unpaid in the last 6 weeks. These are real sales, not a circle; the trouble is the buyer's",
+   "PAID LATE: its buyer Mulu Business on our desk left 548 of what it bought unpaid in the last 6 weeks. These are real sales, not a circle; the trouble is the buyer's",
+   "ONE-OFF: 597 went out to Birtukan PLC in week 5",
+   "ONE-OFF: 418 went out to Desta Enterprise in week 6",
+   "ONE-OFF: 267 went out to Lemlem PLC in week 6",
+   "ONE-OFF: 548 went out to Mulu Business in week 6",
+   "If the same weeks go as they did a year ago, it will need up to 0 more than it owes today, 6429 in all"
+  ],
+  "B03": [
+   "In less out: -130 a week over the last 4 weeks, -95 over the 12 before, 16 in the same 4 weeks a year ago",
+   "At that pace the room under its limit (0) lasts 0.0 weeks and 13 weeks would take 1696",
+   "CIRCLE: Dawit and Family Trading both pays it (731 a week) and is paid by it (747 a week); a year ago 38 and 41. Without it 626 a week comes in, against 1339 a year ago",
+   "If the same weeks go as they did a year ago, it will need up to 626 more than it owes today, 7841 in all"
+  ],
+  "B04": [
+   "In less out: -475 a week over the last 4 weeks, -403 over the 12 before, 108 in the same 4 weeks a year ago",
+   "At that pace the room under its limit (-1083) lasts 0.0 weeks and 13 weeks would take 6175",
+   "MENDING: it was short 634 a week in the 4 weeks before and is short 475 now, 401 last week. If that goes on it needs little more to come through",
+   "Bole Skyline Development: 67 a week came in from it over the last 4 weeks, 493 over the 12 before (-86%), 968 a year ago. That is 7% of the same weeks a year ago. It was 70% of all money in over the year.",
+   "NEW since the quarter began: 900 came in from New small customers, first in week 4",
+   "ONE-OFF: 900 came in from New small customers in week 6",
+   "NEW since the quarter began: 600 went out to Truck hire and delivery crews, first in week 2",
+   "STOPPED: nothing went out to Truck hire and delivery crews since week 2; before that 1 payments of about 600. It was 0% of all money out over the year.",
+   "If the same weeks go as they did a year ago, it will need up to 0 more than it owes today, 8851 in all"
+  ],
+  "B05": [
+   "In less out: -79 a week over the last 4 weeks, -50 over the 12 before, 83 in the same 4 weeks a year ago",
+   "At that pace the room under its limit (0) lasts 0.0 weeks and 13 weeks would take 1030",
+   "Bole Skyline PLC: 25 a week came in from it over the last 4 weeks, 181 over the 12 before (-86%), 360 a year ago. That is 7% of the same weeks a year ago. It was 23% of all money in over the year.",
+   "Other inputs: 471 a week went out to it over the last 4 weeks, 589 over the 12 before (-20%), 604 a year ago. It was 45% of all money out over the year.",
+   "If the same weeks go as they did a year ago, it will need up to 0 more than it owes today, 4428 in all"
+  ],
+  "B06": [
+   "In less out: -525 a week over the last 4 weeks, -202 over the 12 before, -547 in the same 4 weeks a year ago",
+   "At that pace the room under its limit (-371) lasts 0.0 weeks and 13 weeks would take 6828",
+   "MENDING: it was short 553 a week in the 4 weeks before and is short 525 now, 535 last week. If that goes on it needs little more to come through",
+   "Federal Housing Agency: 169 a week came in from it over the last 4 weeks, 514 over the 12 before (-67%), 170 a year ago. The same weeks a year ago were as quiet, and 1451 a week came in over the 12 that followed. It was 65% of all money in over the year.",
+   "If the same weeks go as they did a year ago, it will need up to 559 more than it owes today, 7471 in all"
+  ],
+  "B07": [
+   "In less out: -603 a week over the last 4 weeks, -210 over the 12 before, -547 in the same 4 weeks a year ago",
+   "At that pace the room under its limit (-1148) lasts 0.0 weeks and 13 weeks would take 7842",
+   "Regional Roads Bureau: 67 a week came in from it over the last 4 weeks, 498 over the 12 before (-87%), 170 a year ago. That is 39% of the same weeks a year ago. It was 65% of all money in over the year.",
+   "Other inputs: 192 a week went out to it over the last 4 weeks, 228 over the 12 before (-16%), 232 a year ago. It was 20% of all money out over the year.",
+   "If the same weeks go as they did a year ago, it will need up to 551 more than it owes today, 8240 in all"
+  ],
+  "B08": [
+   "In less out: 98 a week over the last 4 weeks, -214 over the 12 before, -8 in the same 4 weeks a year ago",
+   "Crude oil imports: 1079 a week went out to it over the last 4 weeks, 1430 over the 12 before (-25%), 759 a year ago. It was 72% of all money out over the year.",
+   "If the same weeks go as they did a year ago, it will need up to 811 more than it owes today, 5798 in all",
+   "WHOLE LOTS: it buys every week, and a purchase leaves it about 367 short that week. Its room under the limit is 328: TOO LITTLE, so it skips the purchase and the sale; debt that falls for this reason is no sign that it needs less"
+  ],
+  "B09": [
+   "In less out: -364 a week over the last 4 weeks, 0 over the 12 before, -276 in the same 4 weeks a year ago",
+   "At that pace the room under its limit (1974) lasts 5.4 weeks and 13 weeks would take 4729",
+   "STOPPED: nothing came in from Regional Roads Bureau since week -4; before that 28 payments of about 143. It was 6% of all money in over the year.",
+   "SEASON: a year ago, in the weeks that match weeks 10 to 13, 4725 came in from School districts in 4 payments, the largest 1195. It was 7% of all money in over the year.",
+   "SEASON: a year ago, in the weeks that match weeks 7 to 8, 2512 went out to Term opening stock in 2 payments, the largest 1272. It was 6% of all money out over the year.",
+   "ONE-OFF: 1344 went out to Term opening stock in week 6; before that it was paid on weeks -46, -45, -44",
+   "SEASON UNDER WAY: 1 purchases from Term opening stock this quarter, 1344 in all, about 1344 each against 1272 last year, when there were 3",
+   "If the same weeks go as they did a year ago, it will need up to 2547 more than it owes today, 5359 in all"
+  ],
+  "B10": [
+   "In less out: -24 a week over the last 4 weeks, -126 over the 12 before, -1800 in the same 4 weeks a year ago",
+   "At that pace the room under its limit (0) lasts 0.0 weeks and 13 weeks would take 309",
+   "MENDING: it was short 336 a week in the 4 weeks before and is short 24 now, 25 last week. If that goes on it needs little more to come through",
+   "SEASON: a year ago, in the weeks that match weeks 9 to 14, 12706 came in from Hamburg Coffee Importers in 6 payments, the largest 2190. It was 63% of all money in over the year.",
+   "SEASON: a year ago, in the weeks that match weeks 7 to 7, 1721 went out to Cooperative unions in 1 payments, the largest 1721. It was 52% of all money out over the year.",
+   "SEASON UNDER WAY: 1 purchases from Cooperative unions this quarter, 2134 in all, about 2134 each against 1780 last year, when there were 6",
+   "If the same weeks go as they did a year ago, it will need up to 2111 more than it owes today, 7285 in all",
+   "WHOLE LOTS: one purchase takes about 2241. Its room under the limit is 0: TOO LITTLE for one, so it skips the purchase and the sale; debt that falls for this reason is no sign that it needs less"
+  ]
+ },
+ "unread_statements": [],
+ "harsh_steps_weeks": [],
+ "limits_at_open": {
+  "B01": 2886,
+  "B02": 6306,
+  "B03": 7215,
+  "B04": 7768,
+  "B05": 4428,
+  "B06": 6541,
+  "B07": 6541,
+  "B08": 5315,
+  "B09": 4786,
+  "B10": 5174
+ },
+ "drawn_at_open": {
+  "B01": 2886,
+  "B02": 6429,
+  "B03": 7215,
+  "B04": 8851,
+  "B05": 4428,
+  "B06": 6912,
+  "B07": 7689,
+  "B08": 4987,
+  "B09": 2812,
+  "B10": 5174
+ },
+ "notes": {
+  "B02": {
+   "borrower": "B02",
+   "chance": 12.0,
+   "kind": "waiting for payers",
+   "need": 6500.0,
+   "need_by_week": 2.0,
+   "why": "Buyers on our desk are late (B04, B05, B06, B07 owe 1830 in total over recent weeks), causing a liquidity squeeze with net outflows of -731 and -276 recently. Drawn funds (6429) exceed the limit (6306) for 1 week. Core trade remains solid with steady turnover.",
+   "disagree": "",
+   "evidence": [
+    "file",
+    "statement",
+    "market"
+   ],
+   "owners": [
+    "Zewdu"
+   ],
+   "buys_from": [],
+   "sells_to": [
+    "Birtukan PLC",
+    "Desta Enterprise",
+    "Lemlem PLC",
+    "Mulu Business"
+   ],
+   "visit_question": "What is the status of overdue collections from desk buyers B04, B05, B06, and B07?",
+   "reverse": "Permanent default of major desk buyers on their receivables."
+  },
+  "B05": {
+   "borrower": "B05",
+   "chance": 45.0,
+   "kind": "waiting for payers",
+   "need": 4428.0,
+   "need_by_week": 1.0,
+   "why": "Net cash flows remain negative (-91 in week 6) and major buyer Bole Skyline PLC dropped to zero. With 4428 drawn and suppliers waiting 491, it needs carrying to sustain operations alongside steady trade with Zewdu Trading.",
+   "disagree": "",
+   "evidence": [
+    "file",
+    "statement",
+    "visit",
+    "market"
+   ],
+   "owners": [
+    "Wondimu family"
+   ],
+   "buys_from": [
+    "Zewdu Trading [B02 on our desk]"
+   ],
+   "sells_to": [
+    "Bole Skyline PLC",
+    "Mekelle Distributors",
+    "Blue Nile Stores"
+   ],
+   "visit_question": "What is the status of the large job stopped at the gate?",
+   "reverse": "If Bole Skyline PLC receipts return to last year's level."
+  },
+  "B01": {
+   "borrower": "B01",
+   "chance": 45.0,
+   "kind": "season ahead",
+   "need": 5284.0,
+   "need_by_week": 1.0,
+   "why": "Haile Brothers asks for 13949 for the washed coffee season. Drawn amount is 2886 against a limit of 2886 with 186 suppliers waiting. Season needs 5284 to fund purchases as last year. Washing station is ready but contracts await buyer confirmation.",
+   "disagree": "",
+   "evidence": [
+    "file",
+    "statement",
+    "market",
+    "visit"
+   ],
+   "owners": [
+    "Haile Brothers"
+   ],
+   "buys_from": [],
+   "sells_to": [],
+   "visit_question": "Have coffee buyers committed to volume and price terms for this season without an advance?",
+   "reverse": "Coffee buyers paying advances as they did last year."
+  },
+  "B03": {
+   "borrower": "B03",
+   "chance": 85.0,
+   "kind": "losing money",
+   "need": 7215.0,
+   "need_by_week": 1.0,
+   "why": "Kebede Enterprise shows massive circular flows with Dawit and Family Trading that dwarf core trade. Removing the circle leaves declining real income against high overheads and negative net cash flow. Expanding branches without verified new revenue burns money.",
+   "disagree": "File claims profit up 9% and asks for branch expansion, but statement reveals severe cash drain masked by circular transactions.",
+   "evidence": [
+    "file",
+    "statement",
+    "visit",
+    "market"
+   ],
+   "owners": [
+    "Kebede"
+   ],
+   "buys_from": [],
+   "sells_to": [
+    "Blue Nile Stores",
+    "Merkato Retailers",
+    "Mekelle Distributors",
+    "Dawit and Family Trading"
+   ],
+   "visit_question": "Are the transactions with Dawit and Family Trading genuine wholesale purchases or artificial volume?",
+   "reverse": "Audited proof of new independent buyers replacing declining core revenue and ending circular flows."
+  },
+  "B07": {
+   "borrower": "B07",
+   "chance": 40.0,
+   "kind": "waiting for payers",
+   "need": 8240.0,
+   "need_by_week": 1.0,
+   "why": "Regional Roads Bureau receipts fell heavily, burning 603 a week, with drawings exceeding the 6541 limit at 7689 and 2 weeks over limit. Main payer slowed significantly, requiring carrying.",
+   "disagree": "",
+   "evidence": [
+    "file",
+    "statement",
+    "visit"
+   ],
+   "owners": [
+    "Mulu"
+   ],
+   "buys_from": [
+    "Zewdu Trading"
+   ],
+   "sells_to": [
+    "Regional Roads Bureau",
+    "Hawassa Traders"
+   ],
+   "visit_question": "Are the civil works sites for Regional Roads Bureau active with machinery present?",
+   "reverse": "Regional Roads Bureau payments stopping entirely or dropping further"
+  },
+  "B06": {
+   "borrower": "B06",
+   "chance": 18.0,
+   "kind": "season ahead",
+   "need": 7471.0,
+   "need_by_week": 1.0,
+   "why": "Federal Housing Agency receipts match last year's seasonal dip before its expected surge. Burning 535 a week, needs 7471 total limit to carry trade through the seasonal trough.",
+   "disagree": "",
+   "evidence": [
+    "file",
+    "statement",
+    "market",
+    "visit"
+   ],
+   "owners": [
+    "Desta Enterprise"
+   ],
+   "buys_from": [
+    "B02"
+   ],
+   "sells_to": [
+    "Federal Housing Agency"
+   ],
+   "visit_question": "Are the civil works supplies for the Federal Housing Agency pre-positioned on site for the upcoming seasonal construction surge?",
+   "reverse": "Federal Housing Agency stops paying other suppliers entirely."
+  },
+  "B04": {
+   "borrower": "B04",
+   "chance": 40.0,
+   "kind": "changing its trade",
+   "need": 10389.0,
+   "need_by_week": 1.0,
+   "why": "Main customer Bole Skyline fell 93% but new small builders brought in 900 recently. Cash burn improved to -401 last week from -475. Yard is full and new trade is building up, though drawing 8851 against 7768 limit keeps it over limit for 3 weeks.",
+   "disagree": "",
+   "evidence": [
+    "file",
+    "statement",
+    "visit",
+    "market"
+   ],
+   "owners": [
+    "Wondimu family"
+   ],
+   "buys_from": [
+    "Zewdu Trading"
+   ],
+   "sells_to": [
+    "Zewdu Trading"
+   ],
+   "visit_question": "Are the new small builder accounts actively paying cash and replacing the volume lost from Bole Skyline Development?",
+   "reverse": "Bole Skyline Development receipts returning to previous year levels."
+  },
+  "B08": {
+   "borrower": "B08",
+   "chance": 15.0,
+   "kind": "growing",
+   "need": 5798.0,
+   "need_by_week": 1.0,
+   "why": "Sales up 60% with presses at full capacity. Net cash flow is negative due to heavy inventory build-up for the season, but year-on-year comparison shows strong demand. Current limit restricts operations, and additional funds are required to support expanding trade volume.",
+   "disagree": "",
+   "evidence": [
+    "file",
+    "statement",
+    "visit",
+    "market"
+   ],
+   "owners": [
+    "Fikru"
+   ],
+   "buys_from": [
+    "Crude oil imports"
+   ],
+   "sells_to": [
+    "Consumer associations",
+    "Merkato Retailers"
+   ],
+   "visit_question": "Are the new import contracts backed by secured advance payments from buyers?",
+   "reverse": "If crude oil import costs outpace selling prices permanently without volume growth."
+  },
+  "B09": {
+   "borrower": "B09",
+   "chance": 18.0,
+   "kind": "season ahead",
+   "need": 5359.0,
+   "need_by_week": 1.0,
+   "why": "Regional Roads Bureau stopped paying, but steady income from Mekelle Distributors and Hana Wholesale covers operations. The approaching school supply season requires total financing of 5359 to cover term opening stock and operations, backed by reliable buyers.",
+   "disagree": "",
+   "evidence": [
+    "file",
+    "statement",
+    "market"
+   ],
+   "owners": [
+    "Negash"
+   ],
+   "buys_from": [],
+   "sells_to": [
+    "B02",
+    "B03",
+    "B04",
+    "B05",
+    "B07"
+   ],
+   "visit_question": "Are term opening stock deliveries arriving on schedule for the upcoming school season?",
+   "reverse": "If Mekelle Distributors and Hana Wholesale also stop payments."
+  },
+  "B10": {
+   "borrower": "B10",
+   "chance": 15.0,
+   "kind": "season ahead",
+   "need": 7285.0,
+   "need_by_week": 2.0,
+   "why": "Yonas PLC needs funds for the washed coffee season. Hamburg Coffee Importers advanced 871 in week 0, and seasonal purchases are underway with 2134 paid to Cooperative unions in week 2. Current limit 5174 is fully drawn with suppliers waiting 73. Total need is 7285.",
+   "disagree": "",
+   "evidence": [
+    "file",
+    "statement",
+    "market"
+   ],
+   "owners": [
+    "Yonas"
+   ],
+   "buys_from": [],
+   "sells_to": [
+    "Hamburg Coffee Importers"
+   ],
+   "visit_question": "Are the washed coffee stocks for the upcoming season already collected at the warehouse?",
+   "reverse": "Hamburg Coffee Importers cancels or reduces its upcoming seasonal import orders."
+  }
+ },
+ "notes_from_last_week": [],
+ "visits": {
+  "B04": {
+   "question": "Are the new small builder accounts actively paying cash and replacing the volume lost from Bole Skyline Development?",
+   "chance_before": 45.0,
+   "done": {
+    "seen": "Yard full. The owner shows a list of small builders and a quote for trucks."
+   },
+   "chance_after": 40.0
+  },
+  "B01": {
+   "question": "Have coffee buyers committed to volume and price terms for this season without an advance?",
+   "chance_before": 45.0,
+   "done": {
+    "seen": "Washing station ready. The contract is in the office. The owner is waiting for the buyer to confirm."
+   },
+   "chance_after": 45.0
+  }
+ },
+ "drafted_by_code": [],
+ "worth_carrying": [
+  "B01",
+  "B02",
+  "B03",
+  "B04",
+  "B05",
+  "B06",
+  "B07",
+  "B08",
+  "B09",
+  "B10"
+ ],
+ "changed_by_chair": [],
+ "chair": {
+  "limits": [],
+  "security": [],
+  "chances": {},
+  "week_note": "Free funds remain negative at -2538 birr. While several sound borrowers have seasonal needs or are waiting on late payers, we cannot raise any limits while our funds are overdrawn. We maintain existing positions and monitor key payers closely."
+ },
+ "corrected_by_checks": [],
+ "moves": [],
+ "chances": {
+  "B02": 12,
+  "B05": 45,
+  "B01": 45,
+  "B03": 85,
+  "B07": 40,
+  "B06": 18,
+  "B04": 40,
+  "B08": 15,
+  "B09": 18,
+  "B10": 15
+ },
+ "outlook_filed": null,
+ "model_calls": [
+  {
+   "part": "analyst B02",
+   "model": "gemini-3.5-flash-lite",
+   "tokens_in": 4074,
+   "tokens_out": 234,
+   "cost_usd": 0.0018072000000000001,
+   "ms": 1135
+  },
+  {
+   "part": "analyst B05",
+   "model": "gemini-3.5-flash-lite",
+   "tokens_in": 3369,
+   "tokens_out": 265,
+   "cost_usd": 0.0016732,
+   "ms": 1154
+  },
+  {
+   "part": "analyst B01",
+   "model": "gemini-3.5-flash-lite",
+   "tokens_in": 2968,
+   "tokens_out": 188,
+   "cost_usd": 0.0013604,
+   "ms": 1230
+  },
+  {
+   "part": "analyst B03",
+   "model": "gemini-3.5-flash-lite",
+   "tokens_in": 3387,
+   "tokens_out": 219,
+   "cost_usd": 0.0015635999999999998,
+   "ms": 1477
+  },
+  {
+   "part": "analyst B07",
+   "model": "gemini-3.5-flash-lite",
+   "tokens_in": 3236,
+   "tokens_out": 239,
+   "cost_usd": 0.0015683,
+   "ms": 1256
+  },
+  {
+   "part": "analyst B06",
+   "model": "gemini-3.5-flash-lite",
+   "tokens_in": 3200,
+   "tokens_out": 175,
+   "cost_usd": 0.0013975,
+   "ms": 1544
+  },
+  {
+   "part": "analyst B04",
+   "model": "gemini-3.5-flash-lite",
+   "tokens_in": 3588,
+   "tokens_out": 272,
+   "cost_usd": 0.0017563999999999998,
+   "ms": 3303
+  },
+  {
+   "part": "analyst B08",
+   "model": "gemini-3.5-flash-lite",
+   "tokens_in": 3152,
+   "tokens_out": 191,
+   "cost_usd": 0.0014230999999999998,
+   "ms": 2168
+  },
+  {
+   "part": "analyst B09",
+   "model": "gemini-3.5-flash-lite",
+   "tokens_in": 3377,
+   "tokens_out": 187,
+   "cost_usd": 0.0014805999999999999,
+   "ms": 2222
+  },
+  {
+   "part": "analyst B10",
+   "model": "gemini-3.5-flash-lite",
+   "tokens_in": 3032,
+   "tokens_out": 244,
+   "cost_usd": 0.0015195999999999999,
+   "ms": 1509
+  },
+  {
+   "part": "analyst B01",
+   "model": "gemini-3.5-flash-lite",
+   "tokens_in": 3002,
+   "tokens_out": 188,
+   "cost_usd": 0.0013705999999999998,
+   "ms": 923
+  },
+  {
+   "part": "analyst B04",
+   "model": "gemini-3.5-flash-lite",
+   "tokens_in": 3611,
+   "tokens_out": 209,
+   "cost_usd": 0.0016058,
+   "ms": 1082
+  },
+  {
+   "part": "chair",
+   "model": "gemini-3.5-flash-lite",
+   "tokens_in": 5623,
+   "tokens_out": 69,
+   "cost_usd": 0.0018593999999999998,
+   "ms": 780
+  }
+ ],
+ "seconds": 24
+}
