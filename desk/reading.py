@@ -169,6 +169,9 @@ def facts(rs, week, drawn, limit, sector="", desk_ids=()):
     out.append(f"In less out: {round(pace)} a week over the last 4 weeks, {round(net(now - 15, now - 4) / 12)} over the 12 before" + ("" if year is None else f", {round(year)} in the same 4 weeks a year ago"))
     if pace < 0:
         out.append(f"At that pace the room under its limit ({round(limit - drawn)}) lasts {max(0, limit - drawn) / -pace:.1f} weeks and 13 weeks would take {round(-pace * 13)}")
+    before = net(now - 7, now - 4) / 4
+    if pace < 0 and before < pace / 2 and before - pace < -25 and now >= 5:
+        out.append(f"MENDING: it was short {round(-before)} a week in the 4 weeks before and is short {round(-pace)} now, {round(-net(now, now))} last week. If that goes on it needs little more to come through")
     sides = {(d, w) for _, d, w, _ in rs}
     whole = {d: sum(r[3] for r in rs if r[1] == d and r[0] < 1) or 1 for d in ("in", "out")}
     share = lambda d, who: f" It was {round(100 * sum(r[3] for r in rs if r[1:3] == (d, who) and r[0] < 1) / whole[d])}% of all money {d} over the year."
@@ -232,7 +235,15 @@ def facts(rs, week, drawn, limit, sector="", desk_ids=()):
         weekly = [(who, x) for w, d, who, x in rs if d == "out" and w > now - 5 and not re.search(r"wage|rent|pack", who, re.I)]
         ahead = [x * dearer for w, d, who, x in rs if d == "out" and (d, who) not in steady and week <= w + YEAR <= week + 8]
         lot = round(1.05 * max([x for _, x in weekly] + ahead, default=0))
-        if lot:
+        if lot and len({w for w, _, x in ((w, who, x) for w, d, who, x in rs if d == "out" and w > now - 12 and who in {n for n, _ in weekly})}) >= 4:
+            # It buys every week, and the week's sales pay for most of it. Practice run 3: B05 bought a lot of 1,479 with room for 410 and skipped one with room for 246,
+            # when it was about 300 short a week. So the room it needs is what the purchase leaves it short.
+            back = [sum(x for w, d, _, x in rs if d == "in" and w == k) for k in range(now - 7, now + 1)]
+            other = [sum(x for w, d, who, x in rs if d == "out" and w == k and who not in {n for n, _ in weekly}) for k in range(now - 7, now + 1)]
+            lot = max(0, round(lot + sum(other) / 8 - sorted(back)[4]))
+            out.append(f"WHOLE LOTS: it buys every week, and a purchase leaves it about {lot} short that week. Its room under the limit is {round(limit - drawn)}" + (": TOO LITTLE, so it skips the purchase and the sale; debt that falls for this reason is no sign that it needs less" if limit - drawn < lot else ""))
+            soon = max(soon, lot)
+        elif lot:
             out.append(f"WHOLE LOTS: one purchase takes about {lot}. Its room under the limit is {round(limit - drawn)}" + (": TOO LITTLE for one, so it skips the purchase and the sale; debt that falls for this reason is no sign that it needs less" if limit - drawn < lot else ""))
             if weekly or any(week <= w + YEAR <= week + 2 for w, d, who, x in rs if d == "out" and (d, who) not in steady):
                 soon = max(soon, lot)

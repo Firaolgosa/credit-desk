@@ -92,7 +92,7 @@ class World:
     # The session lives in its own task (its context managers must close where they opened);
     # calls from any task share it, and a broken session is replaced on the next call.
     async def _session(self):
-        if getattr(self, "_sess", None) is not None and not self._sess_task.done():
+        if getattr(self, "_sess", None) is not None:
             return self._sess
         if getattr(self, "_opening", None) is None or self._opening.done():
             self._opening = asyncio.get_running_loop().create_future()
@@ -100,24 +100,28 @@ class World:
         return await asyncio.shield(self._opening)
 
     async def _hold_session(self, ready):
+        mine = None
         try:
             async with self._client() as (r, w, _):
                 async with ClientSession(r, w) as s:
                     await s.initialize()
-                    self._sess, self._sess_closed = s, asyncio.Event()
+                    self._sess, self._sess_closed = s, (closed := asyncio.Event())
+                    mine = s
                     ready.set_result(s)
-                    await self._sess_closed.wait()
+                    await closed.wait()
         except BaseException as e:
             if not ready.done():
                 ready.set_exception(e if isinstance(e, Exception) else RuntimeError(repr(e)))
         finally:
-            self._sess = None
+            if mine is None or self._sess is mine:      # a newer session may already be in use
+                self._sess = None
 
     def _drop_session(self):
-        ev = getattr(self, "_sess_closed", None)
-        self._sess = None
-        if ev is not None:
-            ev.set()
+        """New calls open a new session. The old one is closed only after the calls still using it have had their time:
+        in practice run 4 one stalled call closed it under five others, and week 1 took 98 seconds."""
+        ev, self._sess = getattr(self, "_sess_closed", None), None
+        if ev is not None and not ev.is_set():
+            asyncio.get_running_loop().call_later(float(os.environ.get("WORLD_CALL_TIMEOUT_S", "10")) + 1, ev.set)
 
     async def _call_once(self, tool, mapped):
         if os.environ.get("WORLD_SESSION_PER_CALL") == "1":
@@ -127,10 +131,11 @@ class World:
                     return await s.call_tool(tool, mapped)
         s = await self._session()
         try:
-            limit = float(os.environ.get("WORLD_CALL_TIMEOUT_S", "45")) * (2 if tool == "ask_person" else 1)
+            limit = float(os.environ.get("WORLD_CALL_TIMEOUT_S", "10")) * (2 if tool == "ask_person" else 1)
             return await asyncio.wait_for(s.call_tool(tool, mapped), limit)
         except Exception:
-            self._drop_session()          # transport trouble: the next attempt opens a new session
+            if self._sess is s:
+                self._drop_session()      # transport trouble: the next attempt opens a new session
             raise
 
     @asynccontextmanager

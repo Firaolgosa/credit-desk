@@ -6,7 +6,7 @@ from dataclasses import dataclass, field
 HARSH = 0.03            # handbook: below what is drawn AND more than 3% under the old limit
 MAX_RAISE = 0.25        # one week's raise, as a share of the limit the week opened with
 MAX_HARSH_CUT = 0.25    # a harsh step goes at most this far below what is drawn
-RESERVE = 0.01          # funds kept free: drawn amounts can move between our reading and our write
+RESERVE = 0.002         # funds kept free. Raises follow a fresh reading, so little can move; at 1% (571) practice run 4 left B10 236 short of a coffee lot
 NO_RAISE_FROM = 40      # percent chance of stopping from which a borrower gets no raise
 TRIAL_BELOW = 65        # except a small step: below this chance, or above it where carrying it is worth more than it risks (worth_carrying)
 LOSS = 0.65             # what the bank loses of a birr owed by a borrower that stops: the closed files recovered 15 to 46%
@@ -156,7 +156,7 @@ def draft(book, notes, sums=None, value=None, carry=()):
     late = (book.week or 0) >= 12                      # what we leave stands for 13 more weeks
     says = lambda b: min(1.03 * (notes[b].get("need") or 0), sums.get(b, {}).get("shown", 1e9)) + sums.get(b, {}).get("hub", 0)
     lot = {b: sums.get(b, {}).get("lot", 0) for b in live}
-    full = {b: int(max(book.drawn[b], says(b), sums.get(b, {}).get("soon", 0), sums.get(b, {}).get("season_need", 0) if late else 0)) for b in sound}
+    full = {b: int(max(book.drawn[b], says(b), sums.get(b, {}).get("soon", 0), sums.get(b, {}).get("season_need", 0) if late else 0, sums.get(b, {}).get("peak", 0) if late or lot[b] else 0)) for b in sound}
     soon = {b: min(full[b], max(book.drawn[b], sums.get(b, {}).get("soon", 0) + sums.get(b, {}).get("hub", 0))) for b in sound}
     keep = {b: book.drawn[b] if b not in sound else min(book.limit[b], full[b]) if book.limit[b] > book.drawn[b] else book.limit[b] for b in live}
     new = {**book.limit, **{b: min(book.limit[b], max(keep[b], book.drawn[b])) for b in live}}      # everything spare handed in
@@ -196,6 +196,25 @@ def draft(book, notes, sums=None, value=None, carry=()):
                         "cost_to_others": ("Money the desk then can't give " + ", ".join(x for x in short if x != b) if up and [x for x in short if x != b] else "None goes short this week" if up else "None: below the new limit it owes the same"),
                         "reverse": str(notes[b].get("reverse") or "")})
     return out
+
+
+def keep_room(book, wanted, chances, floors):
+    """A sound borrower that repays keeps its limit. Its room is taken only to let a raise through or to bring the desk inside its funds, and never below its floor.
+    Practice run 3: every repayment was followed by a cut, B05 went from 5,773 to 1,401, could buy no more oil and stopped trading in week 25."""
+    asked = lambda w: number(w.get("limit"))
+    raising = book.total() > (book.funds or 0) or any(asked(w) is not None and asked(w) > book.limit.get(w.get("borrower"), 1e12) for w in wanted)
+    out, notes = [], []
+    for w in wanted:
+        b, v = w.get("borrower"), asked(w)
+        if b in book.limit and b not in book.gone and v is not None and v < book.limit[b] and chances.get(b, 50) < NO_RAISE_FROM and w.get("exit") is not True:
+            least = min(book.limit[b], _up(floors.get(b, book.drawn[b]))) if raising else book.limit[b]
+            if v < least:
+                notes.append({"borrower": b, "asked": w["limit"], "given": least, "rule": "a sound borrower keeps the room its trade needs" if raising else "no raise needs this room, so a sound borrower keeps it"})
+                if least == book.limit[b]:
+                    continue
+                w = {**w, "limit": least}
+        out.append(w)
+    return out, notes
 
 
 def merge(book, drafted, chair, chances, carry=()):

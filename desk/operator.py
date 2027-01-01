@@ -8,7 +8,7 @@ from .store import Store
 from .world import World, WorldError
 
 log = logging.getLogger("desk")
-VERSION = "0.6.0"
+VERSION = "0.6.3"
 OUTLOOK_WEEKS = (2, 6, 10)
 VISITS = 2                  # a week
 
@@ -270,6 +270,8 @@ class Desk:
             shaky = sum(3 * x * (1 if b2 in book.gone else chance(b2) / 100) for b2, x in who.items() if b2 in notes and chance(b2) >= rules.NO_RAISE_FROM)
             if b in facts and facts[b][1]:
                 facts[b][1]["hub"] = round(shaky)
+        for b in facts:                                 # the most it has owed this quarter: what its trade takes at the top of its round
+            facts[b][1]["peak"] = max([book.drawn[b]] + [d[b] for d in drawn.values() if d.get(b) is not None])
         season = {b: max(season[b], facts[b][1].get("soon", 0), book.drawn[b] + facts[b][1].get("hub", 0)) for b in facts}
         drafted = rules.draft(book, notes, {b: f[1] for b, f in facts.items()}, value, carry)
         try:
@@ -287,7 +289,9 @@ class Desk:
         harsh = self.store.recall(run, "desk", "harsh", [])                      # the week of each harsh step so far
 
         # 6. checks and writes: cuts first, then a fresh reading, then raises
-        moves, fixes = await self.apply(run, book, plan["limits"], chances, opened, {b: max(n["need"] or 0, facts[b][1].get("soon", 0), facts[b][1].get("season_need", 0)) for b, n in notes.items()}, rules.HARSH_FREE - sum(week - w < 4 for w in harsh), season, carry)
+        floor = {b: max(min(n["need"] or 0, facts[b][1].get("shown", 1e9)), *(facts[b][1].get(k, 0) for k in ("soon", "season_need")), facts[b][1].get("peak", 0) if facts[b][1].get("lot") or week >= 12 else 0) for b, n in notes.items()}
+        plan["limits"], kept = rules.keep_room(book, plan["limits"], chances, floor)
+        moves, fixes = await self.apply(run, book, plan["limits"], chances, opened, floor, rules.HARSH_FREE - sum(week - w < 4 for w in harsh), season, carry)
         fixes += over + [{"borrower": w.get("borrower"), "asked": w.get("limit"), "given": None, "rule": "its statement could not be read, so its limit stays"} for w in unread]
         harsh += [week for m in moves if m["harsh"] and "done" in m["result"]]
         for s in plan["security"][:2]:
