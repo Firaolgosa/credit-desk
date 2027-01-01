@@ -8,6 +8,10 @@ MAX_RAISE = 0.25        # one week's raise, as a share of the limit the week ope
 MAX_HARSH_CUT = 0.25    # a harsh step goes at most this far below what is drawn
 RESERVE = 0.01          # funds kept free: drawn amounts can move between our reading and our write
 NO_RAISE_FROM = 40      # percent chance of stopping from which a borrower gets no raise
+TRIAL_BELOW = 65        # except a small step: below this chance, or above it where carrying it is worth more than it risks (worth_carrying)
+LOSS = 0.65             # what the bank loses of a birr owed by a borrower that stops: the closed files recovered 15 to 46%
+TRIAL = 0.10
+HARSH_FREE = 2          # harsh steps in four weeks before head office trims the funds (handbook)
 HARSH_FROM = 60         # and from which a harsh step may be considered
 RECORDS = {"file", "statement", "visit", "market", "closed-files", "desk"}
 
@@ -21,6 +25,8 @@ class Book:
     groups: list = field(default_factory=list)      # sets of borrowers with the same owners
     week: int = None
     names: dict = field(default_factory=dict)
+    info: dict = field(default_factory=dict)        # what the desk page says of each: weeks over the limit, suppliers waiting, security
+    gone: set = field(default_factory=set)          # stopped trading, or left
 
     def use(self, b, limit=None):
         return max(self.limit[b] if limit is None else limit, self.drawn[b])
@@ -67,7 +73,14 @@ def groups_from_owners(owners):
     return [g for g in by.values() if len(g) > 1]
 
 
-def check(book, wanted, chances, week_open=None):
+def worth_carrying(chance, value, drawn, more):
+    """Is it worth lending `more` to keep this one going? Saved if it lives: its worth and what it owes. Lost if it stops: the new money too.
+    Practice run 2: B09 was held at what it owed for want of about 1,000 and stopped trading, owing 5,219."""
+    p = chance / 100
+    return (1 - p) * ((value or 0) + LOSS * drawn) > p * LOSS * max(0, more) and chance < 90
+
+
+def check(book, wanted, chances, week_open=None, harsh_left=None, season=None, carry=()):
     """wanted: [{borrower, limit, evidence, exit}], best use of money first.
     Returns ({borrower: allowed limit}, [corrections]). Only changed limits are returned."""
     start = {**book.limit, **{b: v for b, v in (week_open or {}).items() if b in book.limit}}
@@ -83,6 +96,8 @@ def check(book, wanted, chances, week_open=None):
             note(b, w.get("limit"), None, "unknown borrower, not a number, or named twice")
             continue
         seen.add(b)
+        if b in book.gone:
+            note(b, ask, book.limit[b], "no longer trading"); continue
         ask, old, drawn = int(ask), book.limit[b], book.drawn[b]
         records = set(w.get("evidence") or []) & RECORDS
         if ask > old:
@@ -91,8 +106,12 @@ def check(book, wanted, chances, week_open=None):
             give = ask
             if is_harsh(start[b], drawn, ask):
                 floor = min(drawn, _up(start[b] * (1 - HARSH)))
-                if w.get("exit") is True and len(records) >= 2 and chances.get(b, 0) >= HARSH_FROM:
+                if harsh_left is not None and harsh_left <= 0:
+                    give = min(old, max(ask, _up(floor)))
+                    note(b, ask, give, "a third harsh step in four weeks costs the desk funds")
+                elif w.get("exit") is True and len(records) >= 2 and chances.get(b, 0) >= HARSH_FROM:
                     give = max(ask, _up(drawn * (1 - MAX_HARSH_CUT)))
+                    harsh_left = None if harsh_left is None else harsh_left - 1
                     if give != ask:
                         note(b, ask, give, "size of one move: harsh step")
                 else:
@@ -104,13 +123,17 @@ def check(book, wanted, chances, week_open=None):
         old, give = book.limit[b], ask
         if len(records) < 2:
             note(b, ask, old, "a raise needs two different records"); continue
-        if chances.get(b, 100) >= NO_RAISE_FROM:
+        drawn = book.drawn[b]
+        trial = chances.get(b, 100) >= NO_RAISE_FROM
+        free = ask <= drawn and (book.week or 0) >= 13      # the last week: what it owes above the limit counts half against us, and the funds already carry it
+        if chances.get(b, 100) >= TRIAL_BELOW and b not in carry and not free:
             note(b, ask, old, "no raise at this chance of stopping"); continue
         if room is None or book.cap is None:
             note(b, ask, old, "funds or the central bank's limit is not known"); continue
-        most = max(old, int(start[b] * (1 + MAX_RAISE)))
+        # one week's raise: a quarter of the limit, or what the same weeks took last year by its own statement, where that is more
+        most = max(old, drawn if free else 0, max(int(start[b] * (1 + TRIAL)), int(drawn + TRIAL * start[b])) if trial else max(int(start[b] * (1 + MAX_RAISE)), (season or {}).get(b, 0) if "statement" in records else 0))
         if give > most:
-            note(b, ask, most, "size of one move: raise"); give = most
+            note(b, ask, most, "size of one move: trial" if trial else "size of one move: raise"); give = most
         base = book.use(b, old)
         others = sum(book.use(x, new[x]) for x in book.group(b) if x != b)
         if book.use(b, give) > book.cap - others:       # counts what is drawn, even above the limit
@@ -120,6 +143,73 @@ def check(book, wanted, chances, week_open=None):
         room -= book.use(b, give) - base
         new[b] = give
     return {b: v for b, v in new.items() if v != book.limit[b]}, notes
+
+
+def draft(book, notes, sums=None, value=None, carry=()):
+    """A first plan that fits the funds: sharing out money is arithmetic. The chair may change it, and check() still rules on every line.
+    Sound borrowers (under 40) first get what the next three weeks may take, then their whole need; the money comes from free funds, then from those
+    likely to stop (never below what they owe), then from room nobody sound has a use for. Returns the same shape the chair answers in."""
+    sums, value = sums or {}, value or {}
+    chance = lambda b: notes[b]["chance"] if b in notes else 100
+    live = [b for b in book.limit if b in notes and b not in book.gone]
+    sound = [b for b in live if chance(b) < NO_RAISE_FROM]
+    late = (book.week or 0) >= 12                      # what we leave stands for 13 more weeks
+    full = {b: int(max(book.drawn[b], 1.03 * (notes[b].get("need") or 0), sums.get(b, {}).get("soon", 0), sums.get(b, {}).get("season_need", 0) if late else 0)) for b in sound}
+    soon = {b: min(full[b], max(book.drawn[b], sums.get(b, {}).get("soon", 0))) for b in sound}
+    keep = {b: book.drawn[b] if b not in sound else min(book.limit[b], full[b]) if book.limit[b] > book.drawn[b] else book.limit[b] for b in live}
+    new = {**book.limit, **{b: min(book.limit[b], max(keep[b], book.drawn[b])) for b in live}}      # everything spare handed in
+    left = (book.funds or 0) * (1 - RESERVE) - book.total(new)
+    worth = lambda b: (1 - chance(b) / 100) * ((value.get(b) or 0) + .6 * book.drawn[b] + 1) / max(1, full.get(b, 0) - book.limit[b])
+
+    def give(b, to):
+        nonlocal left
+        cap = to if book.cap is None else min(to, int(book.cap - sum(book.use(x, new[x]) for x in book.group(b) if x != b)))
+        more = min(cap - book.use(b, new[b]), int(left))
+        if more > 0:
+            new[b] = book.use(b, new[b]) + more; left -= more
+    trial = {b: book.drawn[b] + int(TRIAL * book.limit[b]) for b in live if b in carry and b not in sound}      # a small step at a time
+    for target, who in ((soon, sound), (trial, trial), (full, sound)):
+        for b in sorted(who, key=worth if who is sound else chance, reverse=who is sound):
+            give(b, target[b])
+    for b in sorted(live, key=chance):                 # what nobody needs goes back where it was, soundest first
+        if new[b] < book.limit[b]:
+            give(b, book.limit[b])
+    if (book.week or 0) >= 13:
+        for b in live:
+            new[b] = max(new[b], book.drawn[b])
+    short = [b for b in sound if new[b] < full[b]]
+    out = []
+    for b in sorted(live, key=lambda b: (new[b] > book.limit[b], -worth(b) if b in sound else 0)):
+        if abs(new[b] - book.limit[b]) > (.04 if new[b] > book.limit[b] else .01) * book.limit[b]:
+            up = new[b] > book.limit[b]
+            out.append({"borrower": b, "limit": new[b], "exit": False, "evidence": sorted(set(notes[b].get("evidence") or []) | ({"statement"} if b in sums and sums[b] else set()) | ({"file"} if value.get(b) is not None else set())),   # its sums come from the statement, its worth from the file
+                       
+                        "reason": (f"Needs {full.get(b, new[b])} {'in all' if b in full else 'to go on, a small step'} and owes {book.drawn[b]}; chance of stopping {round(chance(b))}%." if up else f"Room of {book.limit[b] - new[b]} it has no sound use for; chance of stopping {round(chance(b))}%."),
+                        "cost_to_others": ("Money the desk then can't give " + ", ".join(x for x in short if x != b) if up and [x for x in short if x != b] else "None goes short this week" if up else "None: below the new limit it owes the same"),
+                        "reverse": str(notes[b].get("reverse") or "")})
+    return out
+
+
+def merge(book, drafted, chair, chances, carry=()):
+    """The draft with the chair's changes. Where they no longer fit the funds, the chair's extra money goes back out, the likeliest to stop first:
+    on 1 Jan it gave every failing borrower its room back while a funded season was short."""
+    plan, notes = {w["borrower"]: w for w in drafted}, []
+    own = [w for w in chair if w.get("borrower") in book.limit and number(w.get("limit")) is not None]
+    for w in own:
+        d = plan.get(w["borrower"])                 # a changed figure on a drafted line still rests on the draft's records
+        plan[w["borrower"]] = {**w, "evidence": sorted(set(w.get("evidence") or []) | set((d or {}).get("evidence") or []))} if d else w
+    at = lambda b: number(plan[b]["limit"]) if b in plan else book.limit[b]
+    base = {**book.limit, **{w["borrower"]: w["limit"] for w in drafted}}
+    over = lambda: book.total({b: at(b) for b in book.limit}) - (book.funds or 0) * (1 - RESERVE)
+    for w in sorted(own, key=lambda w: -chances.get(w["borrower"], 50)):
+        b = w["borrower"]
+        likely = chances.get(b, 50) >= TRIAL_BELOW and b not in carry
+        if number(w["limit"]) > base[b] and (likely or number(w["limit"]) <= book.limit[b] and over() > 0):      # a true raise is measured by check()
+            fits = base[b] if likely else max(base[b], int(number(w["limit"]) - over()))
+            notes.append({"borrower": b, "asked": w["limit"], "given": fits, "rule": "the chair's extra room for one likely to stop" if likely else "the chair's change doesn't fit the funds"})
+            plan[b] = {**w, "limit": fits} if fits > base[b] else next((d for d in drafted if d["borrower"] == b), {**w, "limit": book.limit[b]})
+    order = [w["borrower"] for w in drafted] + [w["borrower"] for w in own]      # the draft's raises first: they were shared out to fit
+    return [plan[b] for b in dict.fromkeys(order)] + [w for w in chair if w not in own], notes
 
 
 def trim(book, limits, chances, needs=None):

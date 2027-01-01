@@ -180,7 +180,14 @@ class World:
         return self.resolve(tool) is not None
 
     async def call(self, tool: str, attempts: int = 6, optional: bool = False, **args) -> Any:
-        await self.list_tools()
+        for i in range(5):                            # practice run 2: one refused connection here lost a whole week
+            try:
+                await self.list_tools(); break
+            except Exception as e:
+                self._log({"kind": "tools", "ok": False, "exc": repr(e), "attempt": i})
+                if i == 4:
+                    raise WorldError(tool, repr(e))
+                await asyncio.sleep(min(2 ** i, 5))
         real = self.resolve(tool)
         if real is None:
             self._log({"tool": tool, "ok": False, "skipped": "world has no such tool", "optional": optional})
