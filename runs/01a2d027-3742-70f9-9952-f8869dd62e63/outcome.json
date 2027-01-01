@@ -1,0 +1,195 @@
+{
+ "version": "0.5.0",
+ "desk": {
+  "borrowers": [
+   {
+    "id": "B01",
+    "name": "Haile Brothers",
+    "sector": "Steel and cement wholesale",
+    "limit": 7600,
+    "drawn": 13581,
+    "weeks_over_limit": 5,
+    "suppliers_waiting": 940,
+    "security": "none",
+    "group": "",
+    "status": "stopped trading"
+   },
+   {
+    "id": "B02",
+    "name": "Worku and Partners",
+    "sector": "Coffee export",
+    "limit": 3448,
+    "drawn": 3448,
+    "weeks_over_limit": 0,
+    "suppliers_waiting": 550,
+    "security": "none",
+    "group": "",
+    "status": "trading"
+   },
+   {
+    "id": "B03",
+    "name": "Selam and Partners",
+    "sector": "Coffee export",
+    "limit": 2987,
+    "drawn": 2987,
+    "weeks_over_limit": 0,
+    "suppliers_waiting": 564,
+    "security": "none",
+    "group": "",
+    "status": "trading"
+   },
+   {
+    "id": "B04",
+    "name": "Lemlem PLC",
+    "sector": "School supplies",
+    "limit": 4039,
+    "drawn": 1413,
+    "weeks_over_limit": 0,
+    "suppliers_waiting": 0,
+    "security": "none",
+    "group": "",
+    "status": "trading"
+   },
+   {
+    "id": "B05",
+    "name": "Zewdu Trading",
+    "sector": "Edible oil",
+    "limit": 2349,
+    "drawn": 2878,
+    "weeks_over_limit": 5,
+    "suppliers_waiting": 692,
+    "security": "none",
+    "group": "",
+    "status": "stopped trading"
+   },
+   {
+    "id": "B06",
+    "name": "Getachew Trading",
+    "sector": "Civil works supplies",
+    "limit": 5051,
+    "drawn": 8719,
+    "weeks_over_limit": 5,
+    "suppliers_waiting": 841,
+    "security": "none",
+    "group": "",
+    "status": "stopped trading"
+   },
+   {
+    "id": "B07",
+    "name": "Tesfaye Enterprise",
+    "sector": "Civil works supplies",
+    "limit": 518,
+    "drawn": -300,
+    "weeks_over_limit": 0,
+    "suppliers_waiting": 0,
+    "security": "none",
+    "group": "",
+    "status": "trading"
+   },
+   {
+    "id": "B08",
+    "name": "Genet PLC",
+    "sector": "Metal works",
+    "limit": 4952,
+    "drawn": 5138,
+    "weeks_over_limit": 5,
+    "suppliers_waiting": 692,
+    "security": "none",
+    "group": "Wondimu family",
+    "status": "stopped trading"
+   },
+   {
+    "id": "B09",
+    "name": "Mulu Business",
+    "sector": "Building materials",
+    "limit": 6495,
+    "drawn": 9796,
+    "weeks_over_limit": 5,
+    "suppliers_waiting": 915,
+    "security": "none",
+    "group": "Wondimu family",
+    "status": "stopped trading"
+   },
+   {
+    "id": "B10",
+    "name": "Birtukan PLC",
+    "sector": "General wholesale",
+    "limit": 7501,
+    "drawn": 8436,
+    "weeks_over_limit": 5,
+    "suppliers_waiting": 1014,
+    "security": "none",
+    "group": "",
+    "status": "stopped trading"
+   }
+  ],
+  "events": [
+   "6|B06|stopped trading",
+   "6|B09|stopped trading",
+   "9|B01|stopped trading",
+   "10|B10|stopped trading",
+   "12|B08|stopped trading",
+   "25|B05|stopped trading"
+  ],
+  "funds": 61244,
+  "one_borrower_or_group_limit": 17011,
+  "open": false,
+  "unallocated": 47374,
+  "week": 27
+ },
+ "stopped": {
+  "B01": true,
+  "B02": false,
+  "B03": false,
+  "B04": false,
+  "B05": true,
+  "B06": true,
+  "B07": false,
+  "B08": true,
+  "B09": true,
+  "B10": true
+ },
+ "outlooks": {
+  "2": {
+   "B02": 45,
+   "B03": 15,
+   "B04": 15,
+   "B01": 5,
+   "B07": 25,
+   "B08": 25,
+   "B05": 5,
+   "B09": 45,
+   "B10": 85,
+   "B06": 50
+  },
+  "6": {
+   "B02": 55,
+   "B03": 25,
+   "B01": 85,
+   "B04": 15,
+   "B05": 15,
+   "B07": 25,
+   "B06": 75,
+   "B09": 90,
+   "B08": 85,
+   "B10": 85
+  },
+  "10": {
+   "B05": 25,
+   "B03": 22,
+   "B04": 12,
+   "B02": 45,
+   "B08": 85,
+   "B07": 20,
+   "B10": 85,
+   "B09": 100,
+   "B01": 100,
+   "B06": 100
+  }
+ },
+ "brier": {
+  "2": 0.3252,
+  "6": 0.1313,
+  "10": 0.0913
+ }
+}
