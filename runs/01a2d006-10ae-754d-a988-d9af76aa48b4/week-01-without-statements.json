@@ -1,0 +1,708 @@
+{
+ "week": 1,
+ "version": "0.2.1",
+ "names": {
+  "B01": "Zewdu Trading",
+  "B02": "Yonas PLC",
+  "B03": "Worku and Partners",
+  "B04": "Alemu and Sons",
+  "B05": "Selam and Partners",
+  "B06": "Genet PLC",
+  "B07": "Fikru and Daughters",
+  "B08": "Mulu Business",
+  "B09": "Lemlem PLC",
+  "B10": "Kebede Enterprise"
+ },
+ "funds": 69509.0,
+ "in_use_at_open": 68821,
+ "central_bank_limit": null,
+ "groups": [],
+ "over_central_bank_limit": [],
+ "limits_at_open": {
+  "B01": 5009,
+  "B02": 8058,
+  "B03": 7405,
+  "B04": 5009,
+  "B05": 8929,
+  "B06": 7405,
+  "B07": 6534,
+  "B08": 8276,
+  "B09": 6098,
+  "B10": 6098
+ },
+ "drawn_at_open": {
+  "B01": 3267,
+  "B02": 6860,
+  "B03": 5336,
+  "B04": 3267,
+  "B05": 8167,
+  "B06": 5009,
+  "B07": 1415,
+  "B08": 6860,
+  "B09": 4900,
+  "B10": 5336
+ },
+ "notes": {
+  "B01": {
+   "borrower": "B01",
+   "chance": 85.0,
+   "kind": "losing money",
+   "need": 0.0,
+   "why": "Zewdu Trading asks for 15,790 thousand birr for the washed coffee season, but no statement is provided to verify trade cash flows. Last year valuation was only 544 thousand birr, massively below the requested facility. Without proof of sustainable trade generation, the business cannot repay.",
+   "disagree": "",
+   "evidence": [],
+   "owners": [
+    "Zewdu"
+   ],
+   "buys_from": [],
+   "sells_to": [],
+   "visit_question": "Are the coffee processing facilities actually operational and holding inventory for export?",
+   "reverse": "Audited statements showing robust cash inflows from verified international coffee buyers covering the requested limit."
+  },
+  "B04": {
+   "borrower": "B04",
+   "chance": 95.0,
+   "kind": "losing money",
+   "need": 0.0,
+   "why": "Alemu and Sons requests 15,790 thousand birr for the coffee season, but has thin equity, lost 1.1 million in recent accounts, and shows no statement of cash flows or trade income to cover borrowings. High default risk.",
+   "disagree": "",
+   "evidence": [
+    "file",
+    "market"
+   ],
+   "owners": [
+    "Alemu"
+   ],
+   "buys_from": [],
+   "sells_to": [],
+   "visit_question": "Are coffee stocks actually being processed and shipped, or is the warehouse empty?",
+   "reverse": "Audited accounts showing positive operating cash flow and profitability."
+  },
+  "B03": {
+   "borrower": "B03",
+   "chance": 100.0,
+   "kind": "losing money",
+   "need": 0.0,
+   "why": "Requests 11,761 thousand birr with flat profits and large receivables while statement is completely absent. No cash flow to repay trade.",
+   "disagree": "",
+   "evidence": [],
+   "owners": [
+    "Worku and Partners"
+   ],
+   "buys_from": [],
+   "sells_to": [],
+   "visit_question": "Are the delivery vans actively servicing verified civil works contracts, or are they sitting idle?",
+   "reverse": "A verified audited statement showing cash collection from large receivables."
+  },
+  "B02": {
+   "borrower": "B02",
+   "chance": 90.0,
+   "kind": "losing money",
+   "need": 0.0,
+   "why": "Yonas PLC asks for 11,761 thousand birr with no statement provided. Sector index fell from 128 to 119 over weeks 4 to 6. Main customer slowed down and receivables are large. Without cash flow evidence, it cannot repay new debt.",
+   "disagree": "",
+   "evidence": [
+    "file",
+    "market"
+   ],
+   "owners": [
+    "Desta family"
+   ],
+   "buys_from": [],
+   "sells_to": [],
+   "visit_question": "Are the delivery vans operating with paying cargo, and can we see signed delivery notes from independent buyers?",
+   "reverse": "A certified statement showing cash collection from actual trade matching reported profits."
+  },
+  "B05": {
+   "borrower": "B05",
+   "chance": 100.0,
+   "kind": "losing money",
+   "need": 0.0,
+   "why": "No statement available to verify operations, asking for 11,979 thousand birr against last year's valuation of only 3,375 thousand birr. The business lacks verified cash flow to support repayment.",
+   "disagree": "",
+   "evidence": [],
+   "owners": [
+    "Selam"
+   ],
+   "buys_from": [],
+   "sells_to": [],
+   "visit_question": "Are the two proposed branch locations currently operational and generating trade receivables?",
+   "reverse": "A certified bank statement showing consistent positive net operating cash flows covering the requested facility."
+  },
+  "B06": {
+   "borrower": "B06",
+   "chance": 85.0,
+   "kind": "losing money",
+   "need": 0.0,
+   "why": "Genet PLC asks for 11,761 thousand birr with flat profits and large unpaid receivables. No statement is provided to verify trade cash flows. Circular transactions and matching sums indicate distress masking as activity.",
+   "disagree": "",
+   "evidence": [
+    "file",
+    "market"
+   ],
+   "owners": [],
+   "buys_from": [],
+   "sells_to": [],
+   "visit_question": "Are delivery vans actively transporting civil works supplies to verified buyers, or are they idle?",
+   "reverse": "Audited statements showing cash collected from genuine third-party buyers covering operating costs."
+  },
+  "B09": {
+   "borrower": "B09",
+   "chance": 12.0,
+   "kind": "sound",
+   "need": 0.0,
+   "why": "Lemlem PLC shows stable operations with flat profit and no current borrowing request. Valued at 2,395 thousand Birr last year, late only once by 3 days, and operating within the metal works sector without signs of distress.",
+   "disagree": "",
+   "evidence": [],
+   "owners": [
+    "Desta"
+   ],
+   "buys_from": [],
+   "sells_to": [],
+   "visit_question": "Are the metal fabrication machinery and inventory fully utilized and well-maintained?",
+   "reverse": "A sudden drop in sectoral demand or major owner withdrawals."
+  },
+  "B07": {
+   "borrower": "B07",
+   "chance": 5.0,
+   "kind": "sound",
+   "need": 0.0,
+   "why": "Fikru and Daughters has no borrowings, steady profit, and no request. File notes show the business has never been late and is valued at 2,069 thousand birr.",
+   "disagree": "",
+   "evidence": [
+    "file"
+   ],
+   "owners": [
+    "Fikru"
+   ],
+   "buys_from": [],
+   "sells_to": [],
+   "visit_question": "What is the current inventory turnover and accounts receivable aging for school supplies?",
+   "reverse": "A formal notification of supply chain disruption or major drop in school supply demand."
+  },
+  "B08": {
+   "borrower": "B08",
+   "chance": 0.0,
+   "kind": "sound",
+   "need": 0.0,
+   "why": "Mulu Business shows steady profit in steel and cement wholesale with no funding request and was valued at 4573 thousand birr last year.",
+   "disagree": "",
+   "evidence": [
+    "file"
+   ],
+   "owners": [],
+   "buys_from": [],
+   "sells_to": [],
+   "visit_question": "",
+   "reverse": "Financial statement showing operating losses"
+  },
+  "B10": {
+   "borrower": "B10",
+   "chance": 85.0,
+   "kind": "losing money",
+   "need": 0.0,
+   "why": "Kebede Enterprise asks for 10454 thousand birr citing sales growth, but no statement is provided to verify trade cash flows or income.",
+   "disagree": "File claims never late and sales up 60%, but statement is null, showing no proof of actual trade income.",
+   "evidence": [
+    "file",
+    "statement",
+    "visit",
+    "market"
+   ],
+   "owners": [
+    "Kebede"
+   ],
+   "buys_from": [],
+   "sells_to": [],
+   "visit_question": "Are the delivery vans operating for active client deliveries or parked idle due to lack of working capital?",
+   "reverse": "A certified bank statement showing consistent trade receipts exceeding operating costs and supplier payments."
+  }
+ },
+ "notes_from_last_week": [],
+ "visits": {
+  "B10": {
+   "question": "Are the delivery vans operating for active client deliveries or parked idle due to lack of working capital?",
+   "chance_before": 85.0,
+   "done": {
+    "seen": "Presses at full capacity. New import contracts are on the desk, for arrival from next month."
+   },
+   "chance_after": 85.0
+  },
+  "B06": {
+   "question": "Are delivery vans actively transporting civil works supplies to verified buyers, or are they idle?",
+   "chance_before": 85.0,
+   "done": {
+    "seen": "Yard full. The owner shows approved certificates."
+   },
+   "chance_after": 85.0
+  }
+ },
+ "chair": {
+  "limits": [
+   {
+    "borrower": "B01",
+    "limit": 3267,
+    "reason": "Free funds are negative at minus 688. Reducing unused room of 1,742 to match the drawn amount of 3,267 frees vital liquidity.",
+    "evidence": [
+     "file",
+     "desk"
+    ],
+    "cost_to_others": "none",
+    "reverse": "An increase in total bank funds allowing restoration of the unused limit room.",
+    "exit": false
+   },
+   {
+    "borrower": "B02",
+    "limit": 6860,
+    "reason": "Free funds are negative. Cutting unused limit of 1,198 down to drawn amount 6,860 recovers funds without being a harsh step below drawn.",
+    "evidence": [
+     "file",
+     "desk"
+    ],
+    "cost_to_others": "none",
+    "reverse": "An increase in desk funds.",
+    "exit": false
+   },
+   {
+    "borrower": "B03",
+    "limit": 5336,
+    "reason": "Free funds negative. Reducing unused room of 2,069 down to the drawn amount of 5,336.",
+    "evidence": [
+     "file",
+     "desk"
+    ],
+    "cost_to_others": "none",
+    "reverse": "An increase in desk funds.",
+    "exit": false
+   },
+   {
+    "borrower": "B04",
+    "limit": 3267,
+    "reason": "Free funds negative. Reducing unused room of 1,742 down to drawn amount 3,267.",
+    "evidence": [
+     "file",
+     "desk"
+    ],
+    "cost_to_others": "none",
+    "reverse": "An increase in desk funds.",
+    "exit": false
+   },
+   {
+    "borrower": "B05",
+    "limit": 8167,
+    "reason": "Free funds negative. Reducing unused room of 762 down to drawn amount 8,167.",
+    "evidence": [
+     "file",
+     "desk"
+    ],
+    "cost_to_others": "none",
+    "reverse": "An increase in desk funds.",
+    "exit": false
+   },
+   {
+    "borrower": "B06",
+    "limit": 5009,
+    "reason": "Free funds negative. Reducing unused room of 2,396 down to drawn amount 5,009.",
+    "evidence": [
+     "file",
+     "desk"
+    ],
+    "cost_to_others": "none",
+    "reverse": "An increase in desk funds.",
+    "exit": false
+   },
+   {
+    "borrower": "B07",
+    "limit": 1415,
+    "reason": "Free funds negative. Taking back unused room of 5,119 down to the drawn amount of 1,415 as cheapest source of funds.",
+    "evidence": [
+     "file",
+     "desk"
+    ],
+    "cost_to_others": "none",
+    "reverse": "An increase in desk funds allowing restoration of sound customer limits.",
+    "exit": false
+   },
+   {
+    "borrower": "B08",
+    "limit": 6860,
+    "reason": "Free funds negative. Taking back unused room of 1,416 down to the drawn amount of 6,860.",
+    "evidence": [
+     "file",
+     "desk"
+    ],
+    "cost_to_others": "none",
+    "reverse": "An increase in desk funds.",
+    "exit": false
+   },
+   {
+    "borrower": "B09",
+    "limit": 4900,
+    "reason": "Free funds negative. Taking back unused room of 1,198 down to the drawn amount of 4,900.",
+    "evidence": [
+     "file",
+     "desk"
+    ],
+    "cost_to_others": "none",
+    "reverse": "An increase in desk funds.",
+    "exit": false
+   },
+   {
+    "borrower": "B10",
+    "limit": 5336,
+    "reason": "Free funds negative. Taking back unused room of 762 down to the drawn amount of 5,336.",
+    "evidence": [
+     "file",
+     "desk"
+    ],
+    "cost_to_others": "none",
+    "reverse": "An increase in desk funds.",
+    "exit": false
+   }
+  ],
+  "security": [],
+  "chances": {},
+  "week_note": "Week 1 starts with negative free funds. All unused limit room has been reclaimed down to drawn amounts across the portfolio to restore balance without harsh cuts."
+ },
+ "corrected_by_checks": [],
+ "moves": [
+  {
+   "borrower": "B01",
+   "from": 5009,
+   "to": 3267,
+   "harsh": false,
+   "reason": "Free funds are negative at minus 688. Reducing unused room of 1,742 to match the drawn amount of 3,267 frees vital liquidity.",
+   "evidence": [
+    "file",
+    "desk"
+   ],
+   "cost_to_others": "none",
+   "reverse": "An increase in total bank funds allowing restoration of the unused limit room.",
+   "result": {
+    "done": {
+     "borrower": "B01",
+     "limit": 3267,
+     "ok": true,
+     "unallocated": 2430
+    }
+   }
+  },
+  {
+   "borrower": "B02",
+   "from": 8058,
+   "to": 6860,
+   "harsh": false,
+   "reason": "Free funds are negative. Cutting unused limit of 1,198 down to drawn amount 6,860 recovers funds without being a harsh step below drawn.",
+   "evidence": [
+    "file",
+    "desk"
+   ],
+   "cost_to_others": "none",
+   "reverse": "An increase in desk funds.",
+   "result": {
+    "done": {
+     "borrower": "B02",
+     "limit": 6860,
+     "ok": true,
+     "unallocated": 3628
+    }
+   }
+  },
+  {
+   "borrower": "B03",
+   "from": 7405,
+   "to": 5336,
+   "harsh": false,
+   "reason": "Free funds negative. Reducing unused room of 2,069 down to the drawn amount of 5,336.",
+   "evidence": [
+    "file",
+    "desk"
+   ],
+   "cost_to_others": "none",
+   "reverse": "An increase in desk funds.",
+   "result": {
+    "done": {
+     "borrower": "B03",
+     "limit": 5336,
+     "ok": true,
+     "unallocated": 5697
+    }
+   }
+  },
+  {
+   "borrower": "B04",
+   "from": 5009,
+   "to": 3267,
+   "harsh": false,
+   "reason": "Free funds negative. Reducing unused room of 1,742 down to drawn amount 3,267.",
+   "evidence": [
+    "file",
+    "desk"
+   ],
+   "cost_to_others": "none",
+   "reverse": "An increase in desk funds.",
+   "result": {
+    "done": {
+     "borrower": "B04",
+     "limit": 3267,
+     "ok": true,
+     "unallocated": 7439
+    }
+   }
+  },
+  {
+   "borrower": "B05",
+   "from": 8929,
+   "to": 8167,
+   "harsh": false,
+   "reason": "Free funds negative. Reducing unused room of 762 down to drawn amount 8,167.",
+   "evidence": [
+    "file",
+    "desk"
+   ],
+   "cost_to_others": "none",
+   "reverse": "An increase in desk funds.",
+   "result": {
+    "done": {
+     "borrower": "B05",
+     "limit": 8167,
+     "ok": true,
+     "unallocated": 8201
+    }
+   }
+  },
+  {
+   "borrower": "B06",
+   "from": 7405,
+   "to": 5009,
+   "harsh": false,
+   "reason": "Free funds negative. Reducing unused room of 2,396 down to drawn amount 5,009.",
+   "evidence": [
+    "file",
+    "desk"
+   ],
+   "cost_to_others": "none",
+   "reverse": "An increase in desk funds.",
+   "result": {
+    "done": {
+     "borrower": "B06",
+     "limit": 5009,
+     "ok": true,
+     "unallocated": 10597
+    }
+   }
+  },
+  {
+   "borrower": "B07",
+   "from": 6534,
+   "to": 1415,
+   "harsh": false,
+   "reason": "Free funds negative. Taking back unused room of 5,119 down to the drawn amount of 1,415 as cheapest source of funds.",
+   "evidence": [
+    "file",
+    "desk"
+   ],
+   "cost_to_others": "none",
+   "reverse": "An increase in desk funds allowing restoration of sound customer limits.",
+   "result": {
+    "done": {
+     "borrower": "B07",
+     "limit": 1415,
+     "ok": true,
+     "unallocated": 15716
+    }
+   }
+  },
+  {
+   "borrower": "B08",
+   "from": 8276,
+   "to": 6860,
+   "harsh": false,
+   "reason": "Free funds negative. Taking back unused room of 1,416 down to the drawn amount of 6,860.",
+   "evidence": [
+    "file",
+    "desk"
+   ],
+   "cost_to_others": "none",
+   "reverse": "An increase in desk funds.",
+   "result": {
+    "done": {
+     "borrower": "B08",
+     "limit": 6860,
+     "ok": true,
+     "unallocated": 17132
+    }
+   }
+  },
+  {
+   "borrower": "B09",
+   "from": 6098,
+   "to": 4900,
+   "harsh": false,
+   "reason": "Free funds negative. Taking back unused room of 1,198 down to the drawn amount of 4,900.",
+   "evidence": [
+    "file",
+    "desk"
+   ],
+   "cost_to_others": "none",
+   "reverse": "An increase in desk funds.",
+   "result": {
+    "done": {
+     "borrower": "B09",
+     "limit": 4900,
+     "ok": true,
+     "unallocated": 18330
+    }
+   }
+  },
+  {
+   "borrower": "B10",
+   "from": 6098,
+   "to": 5336,
+   "harsh": false,
+   "reason": "Free funds negative. Taking back unused room of 762 down to the drawn amount of 5,336.",
+   "evidence": [
+    "file",
+    "desk"
+   ],
+   "cost_to_others": "none",
+   "reverse": "An increase in desk funds.",
+   "result": {
+    "done": {
+     "borrower": "B10",
+     "limit": 5336,
+     "ok": true,
+     "unallocated": 19092
+    }
+   }
+  }
+ ],
+ "chances": {
+  "B01": 85,
+  "B04": 95,
+  "B03": 97,
+  "B02": 90,
+  "B05": 97,
+  "B06": 85,
+  "B09": 12,
+  "B07": 5,
+  "B08": 3,
+  "B10": 85
+ },
+ "outlook_filed": null,
+ "model_calls": [
+  {
+   "part": "page reader",
+   "model": "gemini-3.5-flash-lite",
+   "tokens_in": 1231,
+   "tokens_out": 666,
+   "cost_usd": 0.0020343,
+   "ms": 4154
+  },
+  {
+   "part": "analyst B01",
+   "model": "gemini-3.5-flash-lite",
+   "tokens_in": 994,
+   "tokens_out": 205,
+   "cost_usd": 0.0008107,
+   "ms": 2417
+  },
+  {
+   "part": "analyst B04",
+   "model": "gemini-3.5-flash-lite",
+   "tokens_in": 1005,
+   "tokens_out": 188,
+   "cost_usd": 0.0007715,
+   "ms": 2481
+  },
+  {
+   "part": "analyst B03",
+   "model": "gemini-3.5-flash-lite",
+   "tokens_in": 993,
+   "tokens_out": 165,
+   "cost_usd": 0.0007104,
+   "ms": 4354
+  },
+  {
+   "part": "analyst B02",
+   "model": "gemini-3.5-flash-lite",
+   "tokens_in": 1005,
+   "tokens_out": 204,
+   "cost_usd": 0.0008115,
+   "ms": 4825
+  },
+  {
+   "part": "analyst B05",
+   "model": "gemini-3.5-flash-lite",
+   "tokens_in": 1001,
+   "tokens_out": 187,
+   "cost_usd": 0.0007677999999999999,
+   "ms": 4960
+  },
+  {
+   "part": "analyst B06",
+   "model": "gemini-3.5-flash-lite",
+   "tokens_in": 992,
+   "tokens_out": 177,
+   "cost_usd": 0.0007400999999999999,
+   "ms": 2955
+  },
+  {
+   "part": "analyst B09",
+   "model": "gemini-3.5-flash-lite",
+   "tokens_in": 981,
+   "tokens_out": 177,
+   "cost_usd": 0.0007367999999999999,
+   "ms": 1168
+  },
+  {
+   "part": "analyst B07",
+   "model": "gemini-3.5-flash-lite",
+   "tokens_in": 976,
+   "tokens_out": 158,
+   "cost_usd": 0.0006877999999999999,
+   "ms": 4183
+  },
+  {
+   "part": "analyst B08",
+   "model": "gemini-3.5-flash-lite",
+   "tokens_in": 976,
+   "tokens_out": 97,
+   "cost_usd": 0.0005353,
+   "ms": 3067
+  },
+  {
+   "part": "analyst B10",
+   "model": "gemini-3.5-flash-lite",
+   "tokens_in": 993,
+   "tokens_out": 237,
+   "cost_usd": 0.0008904,
+   "ms": 3070
+  },
+  {
+   "part": "analyst B10",
+   "model": "gemini-3.5-flash-lite",
+   "tokens_in": 1201,
+   "tokens_out": 212,
+   "cost_usd": 0.0008902999999999999,
+   "ms": 1002
+  },
+  {
+   "part": "analyst B06",
+   "model": "gemini-3.5-flash-lite",
+   "tokens_in": 1151,
+   "tokens_out": 181,
+   "cost_usd": 0.0007978,
+   "ms": 2325
+  },
+  {
+   "part": "chair",
+   "model": "gemini-3.5-flash-lite",
+   "tokens_in": 3016,
+   "tokens_out": 1194,
+   "cost_usd": 0.0038898,
+   "ms": 3627
+  }
+ ],
+ "seconds": 50
+}

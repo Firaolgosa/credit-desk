@@ -1,0 +1,643 @@
+{
+ "week": 3,
+ "version": "0.3.0",
+ "names": {
+  "B01": "Zewdu Trading",
+  "B02": "Yonas PLC",
+  "B03": "Worku and Partners",
+  "B04": "Alemu and Sons",
+  "B05": "Selam and Partners",
+  "B06": "Genet PLC",
+  "B07": "Fikru and Daughters",
+  "B08": "Mulu Business",
+  "B09": "Lemlem PLC",
+  "B10": "Kebede Enterprise"
+ },
+ "funds": 69509.0,
+ "in_use_at_open": 51986,
+ "central_bank_limit": 17968.0,
+ "groups": [
+  [
+   "B02",
+   "B09"
+  ]
+ ],
+ "over_central_bank_limit": [],
+ "desk_page": {
+  "B01": {
+   "sector": "Coffee export",
+   "weeks_over_limit": 0,
+   "suppliers_waiting": 74,
+   "security": "none",
+   "status": "trading"
+  },
+  "B02": {
+   "sector": "Building materials",
+   "weeks_over_limit": 1,
+   "suppliers_waiting": 966,
+   "security": "none",
+   "status": "trading"
+  },
+  "B03": {
+   "sector": "Civil works supplies",
+   "weeks_over_limit": 1,
+   "suppliers_waiting": 888,
+   "security": "none",
+   "status": "trading"
+  },
+  "B04": {
+   "sector": "Coffee export",
+   "weeks_over_limit": 0,
+   "suppliers_waiting": 69,
+   "security": "none",
+   "status": "trading"
+  },
+  "B05": {
+   "sector": "General wholesale",
+   "weeks_over_limit": 0,
+   "suppliers_waiting": 328,
+   "security": "none",
+   "status": "trading"
+  },
+  "B06": {
+   "sector": "Civil works supplies",
+   "weeks_over_limit": 1,
+   "suppliers_waiting": 888,
+   "security": "none",
+   "status": "trading"
+  },
+  "B07": {
+   "sector": "School supplies",
+   "weeks_over_limit": 0,
+   "suppliers_waiting": 98,
+   "security": "none",
+   "status": "trading"
+  },
+  "B08": {
+   "sector": "Steel and cement wholesale",
+   "weeks_over_limit": 1,
+   "suppliers_waiting": 993,
+   "security": "none",
+   "status": "trading"
+  },
+  "B09": {
+   "sector": "Metal works",
+   "weeks_over_limit": 0,
+   "suppliers_waiting": 244,
+   "security": "none",
+   "status": "trading"
+  },
+  "B10": {
+   "sector": "Edible oil",
+   "weeks_over_limit": 0,
+   "suppliers_waiting": 0,
+   "security": "none",
+   "status": "trading"
+  }
+ },
+ "links": {
+  "B01": [],
+  "B02": [
+   "pays B08: 4528 in the last 8 weeks, 4528 in the 8 before",
+   "pays B08: 4528 in the last 8 weeks, 4528 in the 8 before (from B08's statement)",
+   "is paid by B08: 401 in the last 8 weeks, 0 in the 8 before (from B08's statement)",
+   "Hana Wholesale also pays others: B07 got 4701 in the last 8 weeks, 4708 in the 8 before, last paid in week 2",
+   "Hana Wholesale also pays others: B08 got 2750 in the last 8 weeks, 2737 in the 8 before, last paid in week 2",
+   "Hawassa Traders also pays others: B03 got 4063 in the last 8 weeks, 3908 in the 8 before, last paid in week 2"
+  ],
+  "B03": [
+   "pays B08: 5656 in the last 8 weeks, 5656 in the 8 before",
+   "pays B08: 5656 in the last 8 weeks, 5656 in the 8 before (from B08's statement)",
+   "is paid by B08: 571 in the last 8 weeks, 0 in the 8 before (from B08's statement)",
+   "Hawassa Traders also pays others: B02 got 1668 in the last 8 weeks, 1731 in the 8 before, last paid in week 2",
+   "City Water Works Agency also pays others: B07 got 0 in the last 8 weeks, 0 in the 8 before, last paid in week -14"
+  ],
+  "B04": [],
+  "B05": [
+   "Blue Nile Stores also pays others: B09 got 4843 in the last 8 weeks, 4851 in the 8 before, last paid in week 2",
+   "Mekelle Distributors also pays others: B07 got 4552 in the last 8 weeks, 4813 in the 8 before, last paid in week 2",
+   "Mekelle Distributors also pays others: B09 got 4888 in the last 8 weeks, 4927 in the 8 before, last paid in week 2",
+   "Merkato Retailers also pays others: B10 got 2776 in the last 8 weeks, 2785 in the 8 before, last paid in week 2"
+  ],
+  "B06": [
+   "pays B08: 3656 in the last 8 weeks, 3656 in the 8 before",
+   "pays B08: 3656 in the last 8 weeks, 3656 in the 8 before (from B08's statement)",
+   "is paid by B08: 441 in the last 8 weeks, 0 in the 8 before (from B08's statement)",
+   "Regional Roads Bureau also pays others: B08 got 326 in the last 8 weeks, 321 in the 8 before, last paid in week 2"
+  ],
+  "B07": [
+   "Hana Wholesale also pays others: B02 got 1697 in the last 8 weeks, 1696 in the 8 before, last paid in week 2",
+   "Hana Wholesale also pays others: B08 got 2750 in the last 8 weeks, 2737 in the 8 before, last paid in week 2",
+   "City Water Works Agency also pays others: B03 got 1745 in the last 8 weeks, 5805 in the 8 before, last paid in week 0",
+   "Mekelle Distributors also pays others: B05 got 2066 in the last 8 weeks, 2325 in the 8 before, last paid in week 2",
+   "Mekelle Distributors also pays others: B09 got 4888 in the last 8 weeks, 4927 in the 8 before, last paid in week 2"
+  ],
+  "B08": [
+   "is paid by B02: 4528 in the last 8 weeks, 4528 in the 8 before (from B02's statement)",
+   "is paid by B03: 5656 in the last 8 weeks, 5656 in the 8 before (from B03's statement)",
+   "is paid by B06: 3656 in the last 8 weeks, 3656 in the 8 before (from B06's statement)",
+   "is paid by B06: 3656 in the last 8 weeks, 3656 in the 8 before",
+   "is paid by B09: 3744 in the last 8 weeks, 3744 in the 8 before",
+   "is paid by B03: 5656 in the last 8 weeks, 5656 in the 8 before",
+   "is paid by B02: 4528 in the last 8 weeks, 4528 in the 8 before",
+   "pays B06: 441 in the last 8 weeks, 0 in the 8 before",
+   "pays B09: 79 in the last 8 weeks, 0 in the 8 before",
+   "pays B03: 571 in the last 8 weeks, 0 in the 8 before",
+   "pays B02: 401 in the last 8 weeks, 0 in the 8 before",
+   "is paid by B09: 3744 in the last 8 weeks, 3744 in the 8 before (from B09's statement)",
+   "Hana Wholesale also pays others: B02 got 1697 in the last 8 weeks, 1696 in the 8 before, last paid in week 2",
+   "Hana Wholesale also pays others: B07 got 4701 in the last 8 weeks, 4708 in the 8 before, last paid in week 2",
+   "Regional Roads Bureau also pays others: B06 got 3083 in the last 8 weeks, 7763 in the 8 before, last paid in week 2"
+  ],
+  "B09": [
+   "pays B08: 3744 in the last 8 weeks, 3744 in the 8 before (from B08's statement)",
+   "is paid by B08: 79 in the last 8 weeks, 0 in the 8 before (from B08's statement)",
+   "pays B08: 3744 in the last 8 weeks, 3744 in the 8 before",
+   "Blue Nile Stores also pays others: B05 got 2100 in the last 8 weeks, 2395 in the 8 before, last paid in week 2",
+   "Mekelle Distributors also pays others: B05 got 2066 in the last 8 weeks, 2325 in the 8 before, last paid in week 2",
+   "Mekelle Distributors also pays others: B07 got 4552 in the last 8 weeks, 4813 in the 8 before, last paid in week 2"
+  ],
+  "B10": [
+   "Merkato Retailers also pays others: B05 got 2091 in the last 8 weeks, 2357 in the 8 before, last paid in week 2"
+  ]
+ },
+ "unread_statements": [],
+ "harsh_steps_weeks": [],
+ "limits_at_open": {
+  "B01": 3267,
+  "B02": 6860,
+  "B03": 5336,
+  "B04": 3267,
+  "B05": 8167,
+  "B06": 5009,
+  "B07": 1415,
+  "B08": 6860,
+  "B09": 4900,
+  "B10": 5336
+ },
+ "drawn_at_open": {
+  "B01": 3267,
+  "B02": 7066,
+  "B03": 6052,
+  "B04": 3267,
+  "B05": 8167,
+  "B06": 5371,
+  "B07": 1415,
+  "B08": 7145,
+  "B09": 4900,
+  "B10": 4158
+ },
+ "notes": {
+  "B01": {
+   "borrower": "B01",
+   "chance": 85.0,
+   "kind": "losing money",
+   "need": 3267.0,
+   "why": "Zewdu Trading asks for 15,790 thousand birr, but recent weeks show net cash outflows (-27 to -17) and zero coffee export income. Local by-product sales of 156-168 do not cover wages and rent of 179-191, indicating operations fail to earn costs.",
+   "disagree": "",
+   "evidence": [
+    "file",
+    "statement"
+   ],
+   "owners": [
+    "Zewdu"
+   ],
+   "buys_from": [
+    "Cooperative unions"
+   ],
+   "sells_to": [
+    "Coffee buyers",
+    "Trieste Green Coffee"
+   ],
+   "visit_question": "Are the coffee export warehouses currently holding stock for the new season, or are they empty?",
+   "reverse": "Audited confirmation that coffee export shipments have resumed and funds from Trieste Green Coffee are clearing."
+  },
+  "B02": {
+   "borrower": "B02",
+   "chance": 95.0,
+   "kind": "losing money",
+   "need": 11761.0,
+   "why": "Net cash flow is deeply negative (-574 in week 2) due to collapsing inflows from Yeka Heights Development (down to 349) and rigid outlays to Mulu Business (566) and other inputs. The file claims profit is up, but the statement shows worsening cash drain and declining revenues. Statement is believed.",
+   "disagree": "File claims profit up 14% and large receivables, but statement shows severe cash burn and collapsing inflows from main customers. Statement is believed over the file.",
+   "evidence": [
+    "file",
+    "statement",
+    "market",
+    "visit",
+    "desk"
+   ],
+   "owners": [
+    "Desta family"
+   ],
+   "buys_from": [
+    "Other inputs",
+    "Mulu Business"
+   ],
+   "sells_to": [
+    "Yeka Heights Development",
+    "Hawassa Traders",
+    "Hana Wholesale"
+   ],
+   "visit_question": "Are delivery vans operating for actual trade or parked due to halted operations?",
+   "reverse": "A sustained recovery in weekly inflows from Yeka Heights Development back above 5000 thousand birr."
+  },
+  "B03": {
+   "borrower": "B03",
+   "chance": 90.0,
+   "kind": "losing money",
+   "need": 11761.0,
+   "why": "Persistent net cash outflows (-723 in week -3 to -770 in week 2) combined with City Water Works Agency dropping to 0 inflows in weeks 1 and 2 show the business is losing money, not just waiting. Drawn amount is 6052 against a limit of 5336 with 888 suppliers waiting.",
+   "disagree": "",
+   "evidence": [
+    "file",
+    "statement",
+    "visit",
+    "market"
+   ],
+   "owners": [
+    "Worku"
+   ],
+   "buys_from": [
+    "Mulu Business"
+   ],
+   "sells_to": [
+    "City Water Works Agency",
+    "Hawassa Traders"
+   ],
+   "visit_question": "Are the yard's certificates authentic and do deliveries to Mulu Business generate actual trade turnover?",
+   "reverse": "City Water Works Agency resuming large payments and matching cash inflows covering the requested limit."
+  },
+  "B04": {
+   "borrower": "B04",
+   "chance": 75.0,
+   "kind": "losing money",
+   "need": 15790.0,
+   "why": "Alemu and Sons lost 1.1m in recent accounts with thin equity. While Hamburg Coffee Importers brought in 982 thousand birr at week 0, past net cash flows are negative and the request for 15.79m against a drawn limit of 3.27m exceeds safe exposure given historical losses.",
+   "disagree": "",
+   "evidence": [
+    "file",
+    "statement",
+    "visit"
+   ],
+   "owners": [
+    "Alemu"
+   ],
+   "buys_from": [
+    "Cooperative unions"
+   ],
+   "sells_to": [
+    "Hamburg Coffee Importers",
+    "Local by-product sales"
+   ],
+   "visit_question": "Are the cooperative unions delivering coffee stocks corresponding to the 15.79m requested finance?",
+   "reverse": "Audited accounts showing sustainable net operating profits instead of a 1.1m loss."
+  },
+  "B05": {
+   "borrower": "B05",
+   "chance": 95.0,
+   "kind": "losing money",
+   "need": 8167.0,
+   "why": "Net cash remains negative (-156 in week 2) with worsening operational flows. Circular transactions with Mahlet Investment (821 in, 842 out in week 2) mask underlying distress while core sales continue to decline.",
+   "disagree": "File claims profit is up 9% and supports expansion, but the statement shows steadily worsening negative net cash flows (-965 previously, -116 in week 1, -156 in week 2). The statement is believed because it shows actual cash depletion.",
+   "evidence": [
+    "file",
+    "statement",
+    "market"
+   ],
+   "owners": [
+    "Selam"
+   ],
+   "buys_from": [
+    "Goods for resale"
+   ],
+   "sells_to": [
+    "Merkato Retailers",
+    "Blue Nile Stores",
+    "Mekelle Distributors",
+    "Mahlet Investment"
+   ],
+   "visit_question": "Are the transactions with Mahlet Investment representing genuine wholesale trade or circular cash transfers?",
+   "reverse": "Statement showing sustainable positive net cash from trading and independence from Mahlet Investment."
+  },
+  "B07": {
+   "borrower": "B07",
+   "chance": 15.0,
+   "kind": "waiting for payers",
+   "need": 1415.0,
+   "why": "The borrower is experiencing a consistent net cash outflow (-30 to -74 per week) over the last 6 weeks. While inflows from Hana Wholesale and Mekelle Distributors remain steady, they are insufficient to cover the rising costs of goods for resale (975 in week 2) and fixed overheads. The business is currently drawing its full limit of 1415.",
+   "disagree": "The file claims 'steady profit' and 'never late', but the statement shows a consistent negative net cash flow over the last 6 weeks, indicating the business is currently consuming cash rather than generating it.",
+   "evidence": [
+    "file",
+    "statement"
+   ],
+   "owners": [
+    "Fikru"
+   ],
+   "buys_from": [
+    "Hana Wholesale",
+    "Mekelle Distributors"
+   ],
+   "sells_to": [
+    "School districts",
+    "City Water Works Agency"
+   ],
+   "visit_question": "Are the inventory levels in the warehouse consistent with the reported weekly purchases of goods for resale, or is stock accumulating due to slow sales?",
+   "reverse": "A significant increase in payments from School districts or City Water Works Agency, or a reduction in the weekly cost of goods for resale."
+  },
+  "B08": {
+   "borrower": "B08",
+   "chance": 85.0,
+   "kind": "losing money",
+   "need": 0.0,
+   "why": "Mulu Business is now in a severe liquidity crisis. After a net deficit of 1460 in week 2, the borrower is 7145 drawn against a 6860 limit. The sudden payments to desk peers (B03, B06, B02, B09) totaling 1492 suggest circular transactions to mask distress, while suppliers are waiting for 993.",
+   "disagree": "The file notes 'steady profit' and 'never late', but the statement shows a sharp reversal in cash flow and the desk records show the borrower is now over its limit and has suppliers waiting.",
+   "evidence": [
+    "statement",
+    "desk",
+    "visit"
+   ],
+   "owners": [
+    "Mulu Business"
+   ],
+   "buys_from": [
+    "Mill and factory purchases"
+   ],
+   "sells_to": [
+    "Counter sales",
+    "Worku and Partners [B03]",
+    "Yonas PLC [B02]",
+    "Lemlem PLC [B09]",
+    "Genet PLC [B06]",
+    "Hana Wholesale",
+    "Regional Roads Bureau"
+   ],
+   "visit_question": "Are the payments to B03, B06, B02, and B09 for actual goods received, or are they capital transfers to cover their deficits?",
+   "reverse": "A return to consistent net positive cash flow without payments to desk peers and a reduction in suppliers waiting."
+  },
+  "B06": {
+   "borrower": "B06",
+   "chance": 95.0,
+   "kind": "losing money",
+   "need": 0.0,
+   "why": "Genet PLC is consistently cash-flow negative, losing over 600k per week. Inflows from Regional Roads Bureau are stagnant, while outflows to Mulu Business (457k) and inputs (533k) exceed total revenue. The borrower is over its limit and relies on debt to cover operational costs, indicating it no longer earns its costs.",
+   "disagree": "The file claims profit is flat, but the statement shows a persistent, deepening cash deficit that contradicts the notion of a profitable business.",
+   "evidence": [
+    "file",
+    "statement",
+    "visit",
+    "market"
+   ],
+   "owners": [
+    "Genet PLC"
+   ],
+   "buys_from": [
+    "Mulu Business"
+   ],
+   "sells_to": [
+    "Regional Roads Bureau",
+    "Counter sales"
+   ],
+   "visit_question": "Are the approved certificates actually being converted into cash payments from the Regional Roads Bureau, or is the yard inventory simply stagnant?",
+   "reverse": "A sustained increase in cash receipts from the Regional Roads Bureau that eliminates the weekly net deficit."
+  },
+  "B09": {
+   "borrower": "B09",
+   "chance": 100.0,
+   "kind": "losing money",
+   "need": 4900.0,
+   "why": "Lemlem PLC is consistently losing money, with net cash flow remaining negative (-113 in week 2). Inflows from Yeka Heights PLC have plummeted from 207 to 131, while fixed costs like Mulu Business (468) and wages/rent (343) remain high. The business is unable to cover its operating costs from trade, relying entirely on the 4900 limit.",
+   "disagree": "",
+   "evidence": [
+    "statement",
+    "file"
+   ],
+   "owners": [
+    "Desta family"
+   ],
+   "buys_from": [
+    "Other inputs",
+    "Mulu Business"
+   ],
+   "sells_to": [
+    "Mekelle Distributors",
+    "Blue Nile Stores",
+    "Yeka Heights PLC"
+   ],
+   "visit_question": "Are the production lines active, or is the facility idle due to lack of raw materials and declining demand?",
+   "reverse": "A sustained recovery in payments from Yeka Heights PLC and a reduction in fixed overheads to match current lower revenue levels."
+  },
+  "B10": {
+   "borrower": "B10",
+   "chance": 85.0,
+   "kind": "losing money",
+   "need": 0.0,
+   "why": "Despite a surge in receipts in week 1, the business remains structurally loss-making. Net cash flow (excluding the anomalous week 1) is consistently negative, averaging -250 per week. The business relies on debt to cover operating costs, as evidenced by the 12,705 outflow to imports against 12,190 average receipts. It cannot sustain operations without continuous credit.",
+   "disagree": "The file claims 'never late' and 'sales up 60%', but the statement shows a persistent deficit between cash inflows and outflows, indicating the business is consuming capital rather than generating profit from trade.",
+   "evidence": [
+    "file",
+    "statement",
+    "visit"
+   ],
+   "owners": [
+    "Kebede"
+   ],
+   "buys_from": [
+    "Crude oil imports"
+   ],
+   "sells_to": [
+    "Consumer associations",
+    "Merkato Retailers"
+   ],
+   "visit_question": "Are the new import contracts actually being processed into finished goods, or is the inventory piling up as unsold stock?",
+   "reverse": "A sustained period of positive net cash flow where receipts consistently exceed the cost of imports, wages, and transport without relying on new credit draws."
+  }
+ },
+ "notes_from_last_week": [],
+ "visits": {
+  "B08": {
+   "question": "Are the payments to B03, B06, B02, and B09 for actual goods received, or are they capital transfers to cover their deficits?",
+   "chance_before": 45.0,
+   "done": {
+    "seen": "Yard busy. The clerk keeps a list of builders and contractors who buy on three weeks' credit."
+   },
+   "chance_after": 85.0
+  },
+  "B04": {
+   "question": "Are the cooperative unions delivering coffee stocks corresponding to the 15.79m requested finance?",
+   "chance_before": 75.0,
+   "done": {
+    "seen": "Washing station ready. The contract and the bank slip of the buyer's advance are in the office."
+   },
+   "chance_after": 75.0
+  }
+ },
+ "chair": {
+  "limits": [
+   {
+    "borrower": "B10",
+    "limit": 4158,
+    "reason": "Unused room of 1178 on B10 is taken back down to what it draws (4158) to free funds without harming trading.",
+    "evidence": [
+     "statement",
+     "desk"
+    ],
+    "cost_to_others": "None",
+    "reverse": "Restore limit to 5336 if sound expansion needs arise and free funds permit.",
+    "exit": false
+   }
+  ],
+  "security": [],
+  "chances": {},
+  "week_note": "Free funds increased by taking back unused room on B10. We hold all other limits as active borrowers show cash drains or losses."
+ },
+ "corrected_by_checks": [],
+ "moves": [
+  {
+   "borrower": "B10",
+   "from": 5336,
+   "to": 4158,
+   "harsh": false,
+   "reason": "Unused room of 1178 on B10 is taken back down to what it draws (4158) to free funds without harming trading.",
+   "evidence": [
+    "statement",
+    "desk"
+   ],
+   "cost_to_others": "None",
+   "reverse": "Restore limit to 5336 if sound expansion needs arise and free funds permit.",
+   "result": {
+    "done": {
+     "borrower": "B10",
+     "limit": 4158,
+     "ok": true,
+     "unallocated": 18701
+    }
+   }
+  }
+ ],
+ "chances": {
+  "B01": 85,
+  "B02": 95,
+  "B03": 90,
+  "B04": 75,
+  "B05": 95,
+  "B07": 15,
+  "B08": 85,
+  "B06": 95,
+  "B09": 97,
+  "B10": 85
+ },
+ "outlook_filed": null,
+ "model_calls": [
+  {
+   "part": "analyst B01",
+   "model": "gemini-3.5-flash-lite",
+   "tokens_in": 2085,
+   "tokens_out": 227,
+   "cost_usd": 0.001193,
+   "ms": 737
+  },
+  {
+   "part": "analyst B02",
+   "model": "gemini-3.5-flash-lite",
+   "tokens_in": 2563,
+   "tokens_out": 313,
+   "cost_usd": 0.0015514,
+   "ms": 1146
+  },
+  {
+   "part": "analyst B03",
+   "model": "gemini-3.5-flash-lite",
+   "tokens_in": 2412,
+   "tokens_out": 214,
+   "cost_usd": 0.0012586,
+   "ms": 1319
+  },
+  {
+   "part": "analyst B04",
+   "model": "gemini-3.5-flash-lite",
+   "tokens_in": 2076,
+   "tokens_out": 213,
+   "cost_usd": 0.0011553,
+   "ms": 1924
+  },
+  {
+   "part": "analyst B05",
+   "model": "gemini-3.5-flash-lite",
+   "tokens_in": 2530,
+   "tokens_out": 307,
+   "cost_usd": 0.0015265,
+   "ms": 2560
+  },
+  {
+   "part": "analyst B07",
+   "model": "gemini-3.1-flash-lite",
+   "tokens_in": 2444,
+   "tokens_out": 327,
+   "cost_usd": null,
+   "ms": 1965,
+   "retried_after": "HTTPStatusError 429"
+  },
+  {
+   "part": "analyst B08",
+   "model": "gemini-3.1-flash-lite",
+   "tokens_in": 3220,
+   "tokens_out": 369,
+   "cost_usd": null,
+   "ms": 1862,
+   "retried_after": "HTTPStatusError 429"
+  },
+  {
+   "part": "analyst B06",
+   "model": "gemini-3.1-flash-lite",
+   "tokens_in": 2387,
+   "tokens_out": 290,
+   "cost_usd": null,
+   "ms": 2392,
+   "retried_after": "HTTPStatusError 429"
+  },
+  {
+   "part": "analyst B09",
+   "model": "gemini-3.1-flash-lite",
+   "tokens_in": 2503,
+   "tokens_out": 297,
+   "cost_usd": null,
+   "ms": 2495,
+   "retried_after": "HTTPStatusError 429"
+  },
+  {
+   "part": "analyst B10",
+   "model": "gemini-3.1-flash-lite",
+   "tokens_in": 2305,
+   "tokens_out": 319,
+   "cost_usd": null,
+   "ms": 1658,
+   "retried_after": "HTTPStatusError 429"
+  },
+  {
+   "part": "analyst B04",
+   "model": "gemini-3.5-flash-lite",
+   "tokens_in": 2110,
+   "tokens_out": 207,
+   "cost_usd": 0.0011505,
+   "ms": 1698
+  },
+  {
+   "part": "analyst B08",
+   "model": "gemini-3.1-flash-lite",
+   "tokens_in": 3280,
+   "tokens_out": 384,
+   "cost_usd": null,
+   "ms": 1672,
+   "retried_after": "HTTPStatusError 429"
+  },
+  {
+   "part": "chair",
+   "model": "gemini-3.5-flash-lite",
+   "tokens_in": 5615,
+   "tokens_out": 181,
+   "cost_usd": 0.002137,
+   "ms": 1363
+  }
+ ],
+ "seconds": 15
+}
