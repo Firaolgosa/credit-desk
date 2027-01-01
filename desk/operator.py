@@ -8,7 +8,7 @@ from .store import Store
 from .world import World, WorldError
 
 log = logging.getLogger("desk")
-VERSION = "0.8.0"
+VERSION = "0.9.0"
 OUTLOOK_WEEKS = (2, 6, 10)
 VISITS = 2                  # a week
 
@@ -274,6 +274,8 @@ class Desk:
                 n.update(chance=min(25, n["chance"]), need=max(n["need"] or 0, rules.number((files[ids.index(b)] or {}).get("asks_for")) or 0)); f["shown"] = max(f.get("shown", 0), n["need"])
             elif f.get("step"):
                 n["chance"] = min(60, max(40, n["chance"]))      # open until the trial answers it
+            elif book.drawn[b] and not f.get("no_advance"):
+                n["chance"] = min(35, n["chance"])              # its account shows nothing it can't come back from: so far those stopped only where the desk left them short
 
         # 5. the chair decides; without an answer nothing changes
         history, secured = self.store.recall(run, "desk", "history", []), self.store.recall(run, "desk", "secured", [])
@@ -286,8 +288,8 @@ class Desk:
                 facts[b][1]["hub"] = round(shaky)
         for b in facts:                                 # the most it has owed this quarter: what its trade takes at the top of its round
             facts[b][1]["peak"] = max([book.drawn[b]] + [d[b] for d in drawn.values() if d.get(b) is not None])
-        season = {b: max(season[b], facts[b][1].get("soon", 0), book.drawn[b] + facts[b][1].get("hub", 0)) for b in facts}
-        drafted = rules.draft(book, notes, {b: f[1] for b, f in facts.items()}, value, carry)
+        season = {b: max(season[b], facts[b][1].get("soon", 0), book.drawn[b] + facts[b][1].get("hub", 0), 1.03 * season[b]) for b in facts}
+        drafted, set_aside = rules.reserve(book, notes, {b: f[1] for b, f in facts.items()}, value, carry)
         try:
             plan, u = await parts.allocate(self.chat, book, notes, guide, history[-3:], secured, left(), links, value, {b: f[1] for b, f in facts.items()}, drafted); usage.append({"part": "chair", **u})
         except Exception as e:
@@ -307,10 +309,7 @@ class Desk:
         harsh = self.store.recall(run, "desk", "harsh", [])                      # the week of each harsh step so far
 
         # 6. checks and writes: cuts first, then a fresh reading, then raises
-        floor = {b: max(min(n["need"] or 0, facts[b][1].get("shown", 1e9)), *(facts[b][1].get(k, 0) for k in ("soon", "season_need")), facts[b][1].get("peak", 0) if facts[b][1].get("lot") or week >= 12 else 0) for b, n in notes.items()}
-        for d in drafted:                               # room taken to bring others back inside their limits in time
-            if d.get("covers"):
-                floor[d["borrower"]] = min(floor[d["borrower"]], d["limit"])
+        floor = {b: max(set_aside.get(b, 0), book.drawn[b]) for b in notes}      # what the plan set aside for a sound borrower is not the chair's to take
         plan["limits"], kept = rules.keep_room(book, plan["limits"], chances, floor)
         moves, fixes = await self.apply(run, book, plan["limits"], chances, opened, floor, rules.HARSH_FREE - sum(week - w < 4 for w in harsh), season, carry)
         fixes += over + [{"borrower": w.get("borrower"), "asked": w.get("limit"), "given": None, "rule": "its statement could not be read, so its limit stays"} for w in unread]

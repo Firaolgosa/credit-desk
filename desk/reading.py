@@ -221,6 +221,7 @@ def facts(rs, week, drawn, limit, sector="", desk_ids=()):
     odd = lambda d, a, z: [(w, who, x) for w, dd, who, x in rs if dd == d and a <= w <= z and (d, who) not in steady]
     took = odd("out", week - YEAR, 26 - YEAR)
     buys = [w for w, _, x in took if sum(t[2] for t in took) > drawn / 2]
+    unpaid = False
     if buys:                                        # was the season paid for in advance last year, and is it again?
         big = .03 * sum(t[2] for t in took)
         was = [t for t in odd("in", min(buys) - 6, min(buys) - 1) if t[2] > big and len([1 for w in range(min(buys) - 6, min(buys)) for r in rs if r[:3] == (w, 'in', t[1])]) < 3]
@@ -228,6 +229,7 @@ def facts(rs, week, drawn, limit, sector="", desk_ids=()):
         say = lambda v: ", ".join(f"{round(x)} from {who} in week {w}" for w, who, x in v[-3:])
         if was or has:
             out.append(f"ADVANCE: in the 6 weeks before last year's season purchases, {say(was) or 'nothing one-off'} came in. Before this year's: {say(has) or 'NOTHING, no buyer has paid in advance'}")
+            unpaid = not has
     out.append(f"If the same weeks go as they did a year ago, it will need up to {dip} more than it owes today, {round(drawn + dip)} in all")
     soon = max(round(season(rs, week, week + 2) * dearer), round(-3 * pace) if pace < 0 else 0)      # what the next three weeks may take
     lot = 0
@@ -247,7 +249,7 @@ def facts(rs, week, drawn, limit, sector="", desk_ids=()):
             out.append(f"WHOLE LOTS: one purchase takes about {lot}. Its room under the limit is {round(limit - drawn)}" + (": TOO LITTLE for one, so it skips the purchase and the sale; debt that falls for this reason is no sign that it needs less" if limit - drawn < lot else ""))
             if weekly or any(week <= w + YEAR <= week + 2 for w, d, who, x in rs if d == "out" and (d, who) not in steady):
                 soon = max(soon, lot)
-    return out, {"season_need": round(drawn + dip), "soon": round(drawn + soon), "lot": lot, "pace": round(pace), "dip": dip,
+    return out, {"season_need": round(drawn + dip), "soon": round(drawn + soon), "lot": lot, "pace": round(pace), "dip": dip, "no_advance": bool(lots and unpaid),
                  "shown": round(drawn + max(dip, lot) + 6 * max(0, -pace))}        # the most the statement gives a reason for
 
 
@@ -272,8 +274,11 @@ def verdicts(rs, week, file, desk_ids=()):
                 got["hopeless"] = f"{who} sends it money and takes it back; its real income is {round(100 * real / before)}% of a year ago"
         share = paid(-51, 0) / max(1, income(-51, 0))
         weeks = len({w for w, d, n, _ in rs if d == "in" and n == who and -51 <= w <= 0})      # a coffee buyer pays in season, an oil buyer after a purchase: silence there is no verdict
-        if share >= .4 and weeks >= 45 and now >= 3 and not paid(now - 2, now) and not WHOLE_LOTS.search(str((file or {}).get("sector") or "")):
-            got["lost"] = f"{who}, {round(100 * share)}% of its income over the year, has paid nothing for three weeks or more"
+        # the payer's first silent week settles it where it had already fallen to under a third. In practice runs 2 to 5 a slow bureau still paid 65 to 200 every week
+        # and sent 3,300 to 10,000 in weeks 8 and 9; the two that paid nothing in week 1 never paid again
+        fallen = paid(-3, 0) / 4 < .33 * paid(-51, -4) / 48
+        if share >= .4 and weeks >= 45 and (now >= 3 and not paid(now - 2, now) or now >= 1 and fallen and not paid(1, now)) and not WHOLE_LOTS.search(str((file or {}).get("sector") or "")):
+            got["lost"] = f"{who}, {round(100 * share)}% of its income over the year, has paid nothing for {now - max(r[0] for r in rs if r[1] == 'in' and r[2] == who)} weeks"
     new = lambda d: [r for r in rs if r[1] == d and r[2].lower() not in desk_ids and min(w for w, e, n, _ in rs if (e, n) == (d, r[2])) >= 1]
     if ASKS_TO_CHANGE.search(str((file or {}).get("notes") or "")):
         taken = [r for r in new("out") if TAKEN_OUT.search(r[2])]

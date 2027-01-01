@@ -197,3 +197,38 @@ def test_a_proven_change_of_trade_gets_its_next_step_from_room_others_need_later
     plan = [{"borrower": x, "limit": v, "evidence": ["file", "statement"], "exit": False} for x, v in d.items()]
     got = check(b, plan, {"B04": 25, "B09": 15, "B02": 5})[0]                      # what is written, after the check on the funds
     assert got["B04"] >= 9700 and 1457 <= got["B09"] < 4786 and b.total({**b.limit, **got}) <= 19100
+
+
+# ---- version 0.9.0: peaks set aside early
+def _case(**sums):
+    from desk import rules
+    b = rules.Book({"B01": 6500, "B02": 5700, "B03": 7800}, {"B01": 4400, "B02": 1250, "B03": 7200}, funds=20000, cap=17000, week=1)
+    notes = {x: {"chance": c, "need": None, "evidence": ["statement"]} for x, c in (("B01", 20), ("B02", 10), ("B03", 90))}
+    s = {"B01": {"season_need": 8200, "dip": 3800, "soon": 6000, "pace": -540}, "B02": {"season_need": 4800, "dip": 3550, "soon": 1350, "pace": -30},
+         "B03": {"hopeless": "its payer sends money in a circle", "pace": -110}, **sums}
+    return rules, b, notes, s
+
+
+def test_peaks_are_set_aside_while_limits_can_rise():
+    rules, b, notes, s = _case()
+    plan, aside = rules.reserve(b, notes, s, {"B01": 2600, "B02": 1800, "B03": 2900})
+    new = {**b.limit, **{w["borrower"]: w["limit"] for w in plan}}
+    assert new["B01"] > 7000 and new["B02"] > 3000      # the contractor's peak and at least half the season
+    assert new["B03"] == 7200                           # one that can't recover keeps no room
+    assert b.total(new) <= b.funds
+
+
+def test_nothing_is_taken_from_a_sound_borrower_when_no_limit_could_rise():
+    rules, b, notes, s = _case()
+    b.funds = 12000
+    plan, aside = rules.reserve(b, notes, s, {})
+    assert {w["borrower"] for w in plan} == {"B03"} and aside["B02"] == 5700
+
+
+def test_a_payer_silent_from_the_first_week_settles_it():
+    from desk import reading
+    year = [(w, "in", "Water Works", 700.0) for w in range(-51, -3)] + [(w, "in", "Traders", 300.0) for w in range(-51, 2)]
+    dead = year + [(w, "in", "Water Works", 85.0) for w in range(-3, 1)]
+    slow = dead + [(1, "in", "Water Works", 65.0)]
+    f = {"sector": "Civil works supplies", "notes": "Asks for more until its main customer pays."}
+    assert "hopeless" in reading.verdicts(dead, 2, f)[1] and "hopeless" not in reading.verdicts(slow, 2, f)[1]

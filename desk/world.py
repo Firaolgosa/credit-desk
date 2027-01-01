@@ -131,7 +131,7 @@ class World:
                     return await s.call_tool(tool, mapped)
         s = await self._session()
         try:
-            limit = float(os.environ.get("WORLD_CALL_TIMEOUT_S", "10")) * (2 if tool == "ask_person" else 1)
+            limit = float(os.environ.get("WORLD_CALL_TIMEOUT_S", "10")) * (2.5 if tool == "credit_send_officer" else 1)
             return await asyncio.wait_for(s.call_tool(tool, mapped), limit)
         except Exception:
             if self._sess is s:

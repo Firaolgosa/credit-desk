@@ -223,6 +223,85 @@ def draft(book, notes, sums=None, value=None, carry=()):
     return out
 
 
+def reserve(book, notes, sums=None, value=None, carry=()):
+    """The plan from version 0.9.0: what each sound borrower will owe at its peak is set aside while limits can still rise.
+    Practice runs 3 to 5: the desk took back unused room in week 1, its borrowers' peaks met in weeks 6 to 9, those that couldn't recover had by then drawn it over its funds,
+    and no limit could rise. Last year's statement gave the peaks in week 1: 8,535 against 8,299 reached, 5,098 against 5,165.
+    Room is ranked by what it saves for each birr: the borrower's worth and the part of its debt a stop would lose. Same shape of answer as draft()."""
+    sums, value, week = sums or {}, value or {}, book.week or 0
+    chance = lambda b: notes[b]["chance"] if b in notes else 100
+    g = lambda b, k: sums.get(b, {}).get(k) or 0
+    live = [b for b in book.limit if b in notes and b not in book.gone]
+    lost = [b for b in live if g(b, "hopeless")]
+    keep = [b for b in live if b not in lost]
+    funds, D, L = (book.funds or 0) * (1 - RESERVE), book.drawn, book.limit
+    weeks_over = lambda b: number((book.info.get(b) or {}).get("weeks_over_limit")) or 0
+    drift = {b: max(0, -g(b, "pace")) for b in live}
+    target, lot = {}, {}
+    for b in keep:
+        lot[b] = 0 if g(b, "no_advance") else g(b, "lot")
+        coffee = lot[b] > .15 * L[b] or g(b, "no_advance")
+        left = 26 - week if week >= 10 else 13 - week              # the quarter; from week 10 also the weeks the book stands
+        if g(b, "step"):
+            asks = max(D[b], notes[b].get("need") or 0)
+            t = min(max(asks, D[b]), 1.25 * max(D[b], L[b])) if sums[b]["step"] == "proven" else max(L[b], D[b]) * (1 + TRIAL if sums[b]["step"] == "ask" and week <= 8 else 1)
+        elif coffee:
+            t = D[b] + max(lot[b], min(600, drift[b] * (26 - week if week >= 9 else 3)) if drift[b] < 60 else 0)
+        elif lot[b]:                                               # an oil buyer: room for its week, and for a dearer one
+            t = max(D[b] + 1.5 * lot[b], min(L[b], 1.03 * g(b, "season_need")))
+        elif g(b, "dip") > .2 * D[b]:                              # a season or a slow payer: last year shows how deep it goes
+            # at the very top its suppliers wait two or three weeks, as they did in practice runs 3 to 5 without harm; the rest of that money carries another's season
+            t = .92 * g(b, "season_need") if week < 10 else 1.03 * g(b, "season_need")
+        else:
+            t = D[b] + max(g(b, "dip"), min(.25 * D[b], drift[b] * left)) + g(b, "hub")
+            t = max(t, min(L[b], 1.25 * D[b]))                     # no reason to take it, and it can't be given back once the desk is over its funds
+        if week >= 10:
+            t = max(t, D[b] + min(g(b, "tail"), .3 * D[b]))
+        target[b] = int(max(D[b], t))
+    worth = lambda b: (.5 * (value.get(b) or 0) if lot[b] > .15 * L[b] else (value.get(b) or 0) + LOSS * D[b]) * (1 - chance(b) / 100)
+    rank = lambda b: worth(b) / max(50, target[b] - D[b])
+    new = {**L, **{b: min(L[b], D[b]) if L[b] > D[b] else L[b] for b in lost}}
+    free = funds - sum(D[b] for b in L)                            # what nobody owes yet
+    if free < 0:                                                   # over the funds whatever is cut: no limit can rise, so nothing is taken from a sound one
+        given = {b: L[b] for b in keep}
+    else:
+        given = {b: D[b] for b in keep}                            # a limit at what is owed uses no more funds and starts the five-week count again
+        soon = {b: min(target[b], int(D[b] + max(g(b, "soon") - D[b], 0)) if not lot[b] else target[b] if lot[b] <= .15 * L[b] else D[b]) for b in keep}
+        # a season still to come: half of it first, whatever else is short, because it can't be given once the desk is over its funds
+        # and the rest for a borrower whose new trade already pays: practice run 4 lost B04, owing 9,643, in the week its new customers began
+        half = {b: target[b] if g(b, "step") == "proven" else int(D[b] + .5 * (target[b] - D[b])) if g(b, "dip") > D[b] and not lot[b] and not g(b, "no_advance") and week < 10 else D[b] for b in keep}
+        for stage in (half, soon, target):
+            for b in sorted(keep, key=rank, reverse=True):
+                want = min(stage[b], int(L[b] * (1 + MAX_RAISE)) if stage[b] > L[b] * (1 + MAX_RAISE) and not g(b, "dip") else stage[b])
+                if book.cap is not None:
+                    want = min(want, int(book.cap - sum(max(given.get(x, new[x]), D[x]) for x in book.group(b) if x != b)))
+                more = min(want - given[b], int(free))
+                if more > 0 and lot[b] > .15 * L[b] and given[b] + more < D[b] + lot[b]:
+                    continue                                       # room for half a coffee lot buys nothing
+                if more > 0:
+                    given[b] += more; free -= more
+        for b in sorted(keep, key=rank, reverse=True):             # what is left goes back where it was
+            more = min(L[b] - given[b], int(free))
+            if more > 0:
+                given[b] += more; free -= more
+    new.update(given)
+    if week >= 13 and free >= 0:
+        new.update({b: max(new[b], D[b]) for b in live})            # what it owes above the limit at the valuation counts half against us
+    short = [b for b in keep if new[b] < target[b]]
+    out = []
+    for b in sorted(live, key=lambda b: (new[b] > L[b], -rank(b) if b in keep else 0)):
+        up, over = new[b] > L[b], D[b] > L[b]
+        if new[b] == L[b] or abs(new[b] - L[b]) < .01 * L[b] and not (up and over):
+            continue
+        sure = new[b] + (1 if up and over and new[b] == D[b] else 0)
+        out.append({"borrower": b, "limit": sure, "exit": False, "evidence": sorted(set(notes[b].get("evidence") or []) | {"statement", "file"}),
+                    "reason": (f"Owes {D[b]} and by its own statement needs {target[b]} at its peak; set aside now, while limits can rise. Chance of stopping {round(chance(b))}%." if up else
+                               f"It can't recover: {sums[b]['hopeless']}. It gets no more room." if b in lost else f"Its peak is {target[b]}, so {L[b] - new[b]} of room goes to others. Chance of stopping {round(chance(b))}%.")[:390],
+                    "cost_to_others": ("Money the desk then can't give " + ", ".join(x for x in short if x != b) if up and [x for x in short if x != b] else "None goes short this week" if up else "None: below the new limit it owes the same"),
+                    "reverse": str(notes[b].get("reverse") or "")})
+    return out, {b: new[b] for b in keep}
+
+
 def keep_room(book, wanted, chances, floors):
     """A sound borrower that repays keeps its limit. Its room is taken only to let a raise through or to bring the desk inside its funds, and never below its floor.
     Practice run 3: every repayment was followed by a cut, B05 went from 5,773 to 1,401, could buy no more oil and stopped trading in week 25."""
