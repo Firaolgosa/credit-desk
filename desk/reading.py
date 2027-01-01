@@ -8,7 +8,7 @@ BID = re.compile(r"^B\d{1,3}$")
 LIMIT = ("limit", "current_limit", "limit_k", "limit_birr_k")
 DRAWN = ("drawn", "drawn_now", "drawn_amount", "balance", "outstanding", "owed")
 FUNDS = ("funds", "funds_total", "total_funds", "desk_funds", "funds_available_total")
-CAP = ("central_bank_limit", "single_borrower_limit", "group_limit", "exposure_limit", "nbe_limit", "large_exposure_limit", "one_borrower_limit")
+CAP = ("central_bank_limit", "single_borrower_limit", "group_limit", "exposure_limit", "nbe_limit", "large_exposure_limit", "one_borrower_limit", "one_borrower_or_group_limit")
 OVER = re.compile(r"\b(closed|valued|valuation|over|ended|finished|complete)\b", re.I)
 
 
@@ -29,7 +29,7 @@ def pick(d, names):
 
 def book(raw):
     """A Book from credit_read_desk, or None when it holds no borrowers yet."""
-    b = Book({}, {})
+    b, same = Book({}, {}), {}
     for key, x in walk(raw):
         if isinstance(x, dict):
             bid = next((str(v) for v in [*(x.get(k) for k in ("borrower", "borrower_id", "id", "code")), key] if BID.match(str(v))), None)
@@ -37,6 +37,11 @@ def book(raw):
             if bid and lim is not None and dr is not None:
                 b.limit[bid], b.drawn[bid] = int(lim), int(dr)
                 b.names[bid] = str(x.get("name") or x.get("business") or bid)
+                b.info[bid] = {k: x[k] for k in ("sector", "weeks_over_limit", "suppliers_waiting", "security", "status") if k in x}
+                if str(x.get("status") or "trading").lower() not in ("trading", "open", "active", "ok"):
+                    b.gone.add(bid)
+                if x.get("group"):
+                    same.setdefault(str(x["group"]), set()).add(bid)
             elif str(key).lower() == "funds" and b.funds is None:
                 b.funds = pick(x, ("total", "funds", "amount", "limit", "quarter"))
             if b.funds is None:
@@ -50,6 +55,7 @@ def book(raw):
                     ids = {str(v) for _, v in walk(g) if BID.match(str(v))}
                     if len(ids) > 1:
                         b.groups.append(ids)
+    b.groups += [g for g in same.values() if len(g) > 1]
     return b if b.limit else None
 
 
@@ -61,12 +67,14 @@ def is_over(raw, payload):
         yield key, x
         for k, v in x.items() if isinstance(x, dict) else [(key, v) for v in x] if isinstance(x, list) else []:
             yield from desk_level(v, k)
+    if isinstance(payload, dict) and "week" not in payload and re.search(r"quarter is over|book has been valued", str(payload.get("note")), re.I):
+        return True
     for src in (raw, payload):
         for k, v in desk_level(src):
             if k in ("phase", "status", "state", "stage", "event", "kind", "quarter") and isinstance(v, str) and OVER.search(v) \
                     and not re.search(r"\bnot\b", v, re.I):
                 return True
-            if k in ("valued", "quarter_over", "closed", "is_valued") and v is True:
+            if k in ("valued", "quarter_over", "closed", "is_valued") and v is True or k == "open" and v is False:
                 return True
     return False
 
@@ -95,18 +103,148 @@ def stopped(raw, ids):
     return out
 
 
-def signals(raw):
-    """For each numeric column of the weekly rows: the first four weeks, the last four, and the last one."""
-    out = {}
-    for key, x in walk(raw):
-        if isinstance(x, list) and len(x) >= 4 and all(isinstance(r, dict) for r in x):
-            for c in x[0]:
-                v = [number(str(r.get(c)).lstrip("-")) for r in x]
-                sign = [-1 if str(r.get(c)).startswith("-") else 1 for r in x]
-                if c.lower() in ("week", "date", "id") or None in v:
-                    continue
-                v = [a * s for a, s in zip(v, sign)]
-                out[c] = {"first4_avg": round(sum(v[:4]) / 4), "last4_avg": round(sum(v[-4:]) / 4), "last": round(v[-1]), "rows": len(v)}
+def rows(raw):
+    """Statement rows "week|in or out|who|amount" as (week, direction, who, amount)."""
+    out = []
+    for r in (raw or {}).get("rows") or [] if isinstance(raw, dict) else []:
+        p = str(r).split("|")
+        try:
+            out.append((int(p[0]), p[1], "|".join(p[2:-1]), float(p[-1])))
+        except (ValueError, IndexError):
+            continue
+    return out
+
+
+def ranges(week):
+    """The desk shows at most eight weeks at a time, and the weeks of this quarter apart from the earlier ones."""
+    return [(a, a + 7) for a in range(-59, -3, 8)] + [(-3, 0)], [(a, min(a + 7, week)) for a in range(1, week + 1, 8)]
+
+
+def ledger(rs, week, ids_by_name):
+    """Who paid and who was paid: eight-week totals with the number of payments, then each week since -3. Sums are code's work, not the model's."""
+    blocks = [(a, a + 7) for a in range(-59, -3, 8)]
+    weeks = list(range(-3, max([0, *(r[0] for r in rs)]) + 1))
+    by = {}
+    for w, d, who, x in rs:
+        by.setdefault((d, who), []).append((w, x))
+
+    def line(name, v):
+        cells = [[x for w, x in v if a <= w <= z] for a, z in blocks]
+        return f"{name} | " + " ".join(f"{round(sum(c))}/{len(c)}" if c else "0" for c in cells) + " | " + " ".join(str(round(sum(x for w, x in v if w == k))) for k in weeks)
+    lines = ["who | totals/payments for weeks " + " ".join(f"{a}..{z}" for a, z in blocks) + " | each week " + " ".join(map(str, weeks))]
+    for (d, who), v in sorted(by.items(), key=lambda kv: (kv[0][0], -sum(x for _, x in kv[1]))):
+        lines.append(line(f"{d} {who}" + (f" [{ids_by_name[who.lower()]} on our desk]" if who.lower() in ids_by_name else ""), v))
+    lines.append(line("NET in less out", [(w, x if d == "in" else -x) for w, d, _, x in rs]))
+    return "\n".join(lines)
+
+
+YEAR = 52
+
+
+def _mean(rs, d, who, a, z):
+    return sum(r[3] for r in rs if r[1] == d and r[2] == who and a <= r[0] <= z) / (z - a + 1)
+
+
+def season(rs, week, last=26):
+    """What the same weeks did a year ago, from now to `last` (the quarter and the 13 weeks after it).
+    dip: the most money it was short at any point of them, counted from today. Steady businesses have a small one."""
+    low = total = 0
+    for w in range(week, last + 1):
+        if w - YEAR > 0:
+            break
+        total += sum(x if d == "in" else -x for y, d, _, x in rs if y == w - YEAR)
+        low = min(low, total)
+    return round(-low)
+
+
+def facts(rs, week, drawn, limit):
+    """Comparisons a model gets wrong when it has to make them itself. Each line is arithmetic on the statement, never a judgement."""
+    if not rs:
+        return [], {}
+    now, out = max(r[0] for r in rs), []
+    net = lambda a, z: sum(x if d == "in" else -x for w, d, _, x in rs if a <= w <= z)
+    pace, year = net(now - 3, now) / 4, net(now - 3 - YEAR, now - YEAR) / 4 if now - 3 - YEAR >= -59 else None
+    out.append(f"In less out: {round(pace)} a week over the last 4 weeks, {round(net(now - 15, now - 4) / 12)} over the 12 before" + ("" if year is None else f", {round(year)} in the same 4 weeks a year ago"))
+    if pace < 0:
+        out.append(f"At that pace the room under its limit ({round(limit - drawn)}) lasts {max(0, limit - drawn) / -pace:.1f} weeks and 13 weeks would take {round(-pace * 13)}")
+    sides = {(d, w) for _, d, w, _ in rs}
+    whole = {d: sum(r[3] for r in rs if r[1] == d and r[0] < 1) or 1 for d in ("in", "out")}
+    share = lambda d, who: f" It was {round(100 * sum(r[3] for r in rs if r[1:3] == (d, who) and r[0] < 1) / whole[d])}% of all money {d} over the year."
+    for d, who in sorted(sides):
+        v = [(r[0], r[3]) for r in rs if r[1] == d and r[2] == who]
+        m, b = _mean(rs, d, who, now - 3, now), _mean(rs, d, who, now - 15, now - 4)
+        regular = len([w for w, _ in v if w > now - 16]) >= 6
+        verb = "came in from" if d == "in" else "went out to"
+        if min(w for w, _ in v) >= 1:
+            out.append(f"NEW since the quarter began: {round(sum(x for _, x in v))} {verb} {who}, first in week {min(w for w, _ in v)}")
+        elif regular and b and abs(m / b - 1) >= .15:
+            y = _mean(rs, d, who, now - 3 - YEAR, now - YEAR) if now - 3 - YEAR >= -59 else None
+            after = _mean(rs, d, who, now + 1 - YEAR, now + 12 - YEAR)
+            same = "" if y is None or d == "out" or m > b else (f". The same weeks a year ago were as quiet, and {round(after)} a week came in over the 12 that followed" if y < .7 * after and m > .8 * y
+                    else f". That is {round(100 * m / y)}% of the same weeks a year ago" if y else "")
+            out.append(f"{who}: {round(m)} a week {verb} it over the last 4 weeks, {round(b)} over the 12 before ({round((m / b - 1) * 100):+d}%)" + ("" if y is None else f", {round(y)} a year ago") + same + "." + share(d, who))
+        if not regular:
+            ahead = [(w + YEAR, x) for w, x in v if week <= w + YEAR <= 26 and w < 1]
+            often = len({w for w, _ in v if w < 1}) > 12        # paid all year round, so not a season
+            if ahead and not often:
+                out.append(f"SEASON: a year ago, in the weeks that match weeks {ahead[0][0]} to {ahead[-1][0]}, {round(sum(x for _, x in ahead))} {verb} {who} in {len(ahead)} payments, the largest {round(max(x for _, x in ahead))}." + share(d, who))
+            new = [(w, x) for w, x in v if w > now - 4]
+            if new:
+                before = [(w, x) for w, x in v if w <= now - 4]
+                out.append(f"ONE-OFF: {round(sum(x for _, x in new))} {verb} {who} in week {new[-1][0]}" + (f"; before that it was paid on weeks {', '.join(str(w) for w, _ in before[-8:])}" if before else ""))
+            elif often or not ahead and v[-1][0] > now - 30:
+                out.append(f"STOPPED: nothing {verb} {who} since week {v[-1][0]}; before that {len(v)} payments of about {round(sum(x for _, x in v) / len(v))}." + share(d, who))
+        if d == "in" and ("out", who) in sides:
+            a, z = _mean(rs, "in", who, now - 7, now), _mean(rs, "out", who, now - 7, now)
+            if a and z:
+                out.append(f"CIRCLE: {who} both pays it ({round(a)} a week) and is paid by it ({round(z)} a week); a year ago {round(_mean(rs, 'in', who, -59, -52))} and {round(_mean(rs, 'out', who, -59, -52))}. Without it {round(sum(r[3] for r in rs if r[1] == 'in' and r[2] != who and r[0] > now - 4) / 4)} a week comes in, against {round(sum(r[3] for r in rs if r[1] == 'in' and r[2] != who and r[0] <= -52) / 8)} a year ago")
+    steady = {(d, who) for d, who in sides if len([1 for r in rs if r[1:3] == (d, who) and r[0] > now - 16]) >= 6}
+    dip = season(rs, week)
+    dearer = 1                                      # this year's season purchases against last year's, once the first one is made
+    for d, who in sides - steady:
+        new = [x for w, dd, n, x in rs if (dd, n) == (d, who) and w >= 1]
+        old = [x for w, dd, n, x in rs if (dd, n) == (d, who) and w < 1]
+        if d == "out" and new and old and sum(new) > drawn / 10:
+            dearer = max(dearer, min(1.5, (sum(new) / len(new)) / (sum(old) / len(old))))
+            out.append(f"SEASON UNDER WAY: {len(new)} purchases from {who} this quarter, {round(sum(new))} in all, about {round(sum(new) / len(new))} each against {round(sum(old) / len(old))} last year, when there were {len(old)}")
+    dip = round(dip * dearer)
+    odd = lambda d, a, z: [(w, who, x) for w, dd, who, x in rs if dd == d and a <= w <= z and (d, who) not in steady]
+    took = odd("out", week - YEAR, 26 - YEAR)
+    buys = [w for w, _, x in took if sum(t[2] for t in took) > drawn / 2]
+    if buys:                                        # was the season paid for in advance last year, and is it again?
+        big = .03 * sum(t[2] for t in took)
+        was = [t for t in odd("in", min(buys) - 6, min(buys) - 1) if t[2] > big and len([1 for w in range(min(buys) - 6, min(buys)) for r in rs if r[:3] == (w, 'in', t[1])]) < 3]
+        has = [t for t in odd("in", min(buys) + YEAR - 6, now) if t[2] > big]
+        say = lambda v: ", ".join(f"{round(x)} from {who} in week {w}" for w, who, x in v[-3:])
+        if was or has:
+            out.append(f"ADVANCE: in the 6 weeks before last year's season purchases, {say(was) or 'nothing one-off'} came in. Before this year's: {say(has) or 'NOTHING, no buyer has paid in advance'}")
+    out.append(f"If the same weeks go as they did a year ago, it will need up to {dip} more than it owes today, {round(drawn + dip)} in all")
+    soon = max(season(rs, week, week + 2), round(-3 * pace) if pace < 0 else 0)      # what the next three weeks may take
+    return out, {"season_need": round(drawn + dip), "soon": round(drawn + soon), "pace": round(pace), "dip": dip}
+
+
+def links(all_rows, ids_by_name, week):
+    """What one file can't show: borrowers that trade with each other, and whether a shared payer has gone quiet for the others too. {borrower: [lines]}"""
+    out, payers, seen = {b: [] for b in all_rows}, {}, set()
+    now = max((r[0] for rs in all_rows.values() for r in rs), default=0)
+    for b, rs in all_rows.items():
+        for d, who in sorted({(r[1], r[2]) for r in rs}):
+            last4, year = _mean(rs, d, who, now - 3, now), _mean(rs, d, who, -59, -8)
+            other = ids_by_name.get(who.lower())
+            if other and other != b:
+                pair = (b, other) if d == "out" else (other, b)
+                if pair not in seen:
+                    seen.add(pair)
+                    out[pair[0]].append(f"pays {pair[1]} on our desk {round(last4)} a week ({round(year)} last year)")
+                    out.setdefault(pair[1], []).append(f"is paid by {pair[0]} on our desk {round(last4)} a week ({round(year)} last year)")
+            elif d == "in" and "sales" not in who.lower():      # "walk-in sales" names no payer
+                last = max(r[0] for r in rs if r[1] == d and r[2] == who)
+                payers.setdefault(who, {})[b] = (f"{b} {round(last4)} a week now, {round(year)} last year, last paid in week {last}", last4 < .7 * year)
+    for who, got in payers.items():
+        for b in got if len(got) > 1 else []:
+            others = [x for x in got if x != b]
+            quiet = " NOT PAYING OTHERS EITHER." if got[b][1] and all(got[x][1] for x in others) else " It still pays others." if got[b][1] else ""
+            out[b].append(f"{who} also pays " + "; ".join(got[x][0] for x in others) + "." + quiet)
     return out
 
 
