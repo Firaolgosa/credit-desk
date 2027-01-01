@@ -99,7 +99,8 @@ def test_the_quarter_in_the_brief_opens_over_its_funds():
 def test_room_nobody_needs_is_taken_back_before_room_that_is_needed():
     b = rules.Book({"B03": 5500, "B04": 4200}, {"B03": 1200, "B04": 2800}, funds=8000, cap=9000)
     assert rules.trim(b, b.limit, {"B03": 5, "B04": 10}, {"B03": 1500, "B04": 7000}) == {"B03": 3800}
-    assert rules.trim(b, b.limit, {"B03": 5, "B04": 10}) == {"B04": 2800, "B03": 5200}      # no need known: the likeliest to stop first
+    assert rules.trim(b, b.limit, {"B03": 5, "B04": 10}) == {}                                  # sound, and no need known: left alone
+    assert rules.trim(b, b.limit, {"B03": 60, "B04": 70}) == {"B04": 2800, "B03": 5200}     # shaky ones: the likeliest to stop first
 
 
 def test_a_visit_that_was_never_made_is_no_evidence():
@@ -155,3 +156,10 @@ def test_carrying_is_weighed_by_what_it_saves_against_what_it_risks():
 def test_in_the_last_week_a_limit_may_rise_to_what_is_owed():
     b = rules.Book({"B09": 4900}, {"B09": 5200}, 9000, 9000, week=13)
     assert rules.check(b, [{"borrower": "B09", "limit": 5200, "evidence": ["file", "statement"]}], {"B09": 97})[0] == {"B09": 5200}
+
+
+def test_a_sound_borrowers_season_room_is_not_taken_back_to_mend_the_funds():
+    """Practice run 3, weeks 5 and 6."""
+    b = rules.Book({"B04": 5242, "B06": 5051, "B03": 5691}, {"B04": 1478, "B06": 7230, "B03": 5691}, 18000, 20000)
+    ch = {"B04": 15, "B06": 75, "B03": 25}
+    assert trim(b, dict(b.limit), ch, {"B04": 5376}, raising=True) == {} and trim(b, dict(b.limit), ch, {"B04": 5376}, raising=False) == {}

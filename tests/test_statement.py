@@ -63,3 +63,25 @@ def test_facts_weigh_a_quiet_payer_by_its_share_and_price_the_season_as_it_is_th
     t = "\n".join(f)
     assert "It was 3% of all money in over the year" in t and "SEASON UNDER WAY: 1 purchases from Term stock this quarter, 1800 in all, about 1800 each against 1500" in t
     assert 3600 <= n["dip"] <= 3800
+
+
+def _coffee(extra=()):
+    rs = [(w, "in", "Local sales", 160.0) for w in range(-59, 1)] + [(w, "out", "Wages and rent", 180.0) for w in range(-59, 1)]
+    return rs + [(w, "out", "Unions", 1900.0) for w in range(-50, -44)] + [(w, "in", "Hamburg", 2300.0) for w in range(-43, -37)] + list(extra)
+
+
+def test_room_for_less_than_a_whole_lot_is_called_out_and_never_handed_out():
+    """Practice run 3, week 3: B03 had room for 1,461 and a coffee lot cost 2,461, so it bought nothing."""
+    f, n = reading.facts(_coffee(), 1, 3000, 4500, "Coffee export")
+    assert n["lot"] == round(1.05 * 1.3 * 1900) and "TOO LITTLE for one" in "\n".join(f)
+    b = rules.Book({"B03": 4500, "B04": 5000}, {"B03": 3000, "B04": 5000}, 12500, 18000)
+    note = {"need": 15000, "chance": 20, "evidence": ["file", "statement"]}
+    d = {w["borrower"]: w["limit"] for w in rules.draft(b, {"B03": note, "B04": {**note, "need": 5000, "chance": 5}}, {"B03": n}, {"B03": 2200, "B04": 2000})}
+    assert d == {"B03": 3000 + 1 * n["lot"]}                                  # money for 1.4 lots: room for one
+
+
+def test_a_buyer_that_pays_late_is_not_a_circle():
+    """Practice run 3: the wholesaler's own frozen buyers left it unpaid and it was called circular."""
+    rs = [(w, "in", "Mulu Business", 500.0) for w in range(-59, 4)] + [(2, "out", "Mulu Business", 366.0)]
+    f = "\n".join(reading.facts(rs, 4, 7000, 7800, "Steel wholesale", IDS)[0])
+    assert "PAID LATE: its buyer Mulu Business on our desk left 366" in f and "CIRCLE" not in f and "NEW since" not in f

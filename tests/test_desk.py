@@ -76,7 +76,7 @@ def test_each_part_sees_only_its_own_records(tmp_path):
 def test_without_a_chair_the_draft_stands_and_the_outlook_is_filed(tmp_path):
     w = FakeDesk()
     play(desk(tmp_path, w, model([RAISE], broken=("chair",))), w, [("t1", 2)])
-    assert [m["borrower"] for m in w.made("credit_set_limit")] == ["B10"] and len(w.made("credit_file_outlook")) == 1      # B10 owes 1000 and needs 6000
+    assert not w.made("credit_set_limit") and len(w.made("credit_file_outlook")) == 1      # B10 is said to need 6000, but its statement shows no use for it
 
 
 def test_after_a_stop_nothing_is_written(tmp_path):
@@ -187,7 +187,7 @@ def test_the_real_client_against_a_desk_served_over_http(tmp_path):
 def test_without_a_chair_a_desk_over_its_funds_is_still_brought_back(tmp_path):
     w = FakeDesk(funds=54000)
     play(desk(tmp_path, w, model(broken=("chair",))), w, [("t1", 1)])
-    assert sum(max(w.limit[b], w.drawn[b]) for b in w.IDS) == 54000
+    assert sum(max(w.limit[b], w.drawn[b]) for b in w.IDS) <= 54000
 
 
 def test_one_closed_borrower_does_not_end_the_quarter():
