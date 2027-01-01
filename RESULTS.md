@@ -13,7 +13,7 @@ Ten practice quarters so far. Amounts are in thousand birr. Each run's folder in
 | 7 `01a2d105` | 0.9.0 | 42 | Three stopped, one of them avoidable |
 | 8 `01a2d123` | 0.9.1 | 84 | One stopped, a borrower living on money sent in a circle |
 | 9 `01a2d140` | 0.9.1, unchanged | 56 | Two stopped: the circle, and an oil buyer in week 21, left with a limit equal to its debt |
-| 10 `01a2d15d` | 0.9.2 | *to fill* | |
+| 10 `01a2d15d` | 0.9.2 | 42 | Three stopped: a wholesaler and a builder the desk was winding down, and the wholesaler B09 in week 10, whose rescue the chair cancelled |
 
 ## The general agent's quarter, from the brief
 
@@ -88,4 +88,5 @@ Still open after run 9: a coffee buyer with an advance (B04) skipped its season 
 | 0.8.0 | Verdicts from the account: money in a circle, a main payer gone, a trial that worked or didn't | Run 4: B04 stopped owing 9,643 just as its new customers began to pay | 4: 0 | 5: 0, cut short by the internet | Carries over: seen in every book |
 | 0.9.0 | Peaks set aside in week 1; a payer's first silent week settles it | Runs 3 to 5: peaks met when no limit could rise | 5: 0 | 6: not played; 7: 42 | Carries over: run 8 too |
 | 0.9.1 | A growing borrower over its limit gets its debt and a week's growth; one that can't recover loses 3% a week | Run 7: B07 lost for want of about 740 | 7: 42 | 8: 84; 9: 56 | Carries over: runs 8 and 9 each lost only one borrower in the quarter itself |
-| 0.9.2 | The chair may add only money the plan left free; an oil buyer's room is measured from the most it has owed; late room follows how the debt really grows | Run 9: the chair's raise for B10 held up B04's next step for two weeks, and B08 stopped after the quarter with no room to buy | 9: 56 | 10: *to fill* | |
+| 0.9.2 | The chair may add only money the plan left free; an oil buyer's room is measured from the most it has owed; late room follows how the debt really grows | Run 9: the chair's raise for B10 held up B04's next step for two weeks, and B08 stopped after the quarter with no room to buy | 9: 56 | 10: 42 | A different book, so not a like-for-like comparison |
+| 0.9.3 | The chair can no longer take away what the plan set aside for a sound borrower | Run 10, week 10: the plan raised B09 from 8,611 to what it owed, 10,949, with the money there; the chair held it "to force collection from its buyers" and it stopped that week | 10: 42 | not played yet | |

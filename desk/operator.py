@@ -8,7 +8,7 @@ from .store import Store
 from .world import World, WorldError
 
 log = logging.getLogger("desk")
-VERSION = "0.9.2"
+VERSION = "0.9.3"
 OUTLOOK_WEEKS = (2, 6, 10)
 VISITS = 2                  # a week
 
@@ -304,7 +304,7 @@ class Desk:
         raised = {d["borrower"] for d in drafted if facts[d["borrower"]][1].get("step") in ("ask", "proven") and d["limit"] > book.limit[d["borrower"]]}
         plan["limits"] = [w for w in plan["limits"] if w.get("borrower") not in raised]      # the trial and the steps after it follow the closed files, not the week's mood
         changed = [w.get("borrower") for w in plan["limits"]]
-        plan["limits"], over = rules.merge(book, drafted, plan["limits"], {b: plan["chances"].get(b, n["chance"]) for b, n in notes.items()}, carry)
+        plan["limits"], over = rules.merge(book, drafted, plan["limits"], {b: plan["chances"].get(b, n["chance"]) for b, n in notes.items()}, carry, set_aside)
         for w in plan["limits"]:
             w["evidence"] = rules.held(w.get("evidence"), self.store.recall(run, str(w.get("borrower")), "visits"))
         unread = [w for w in plan["limits"] if w.get("borrower") in blind]      # practice run 2, week 1: no statement could be read, and every limit was cut

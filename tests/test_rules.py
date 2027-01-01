@@ -266,3 +266,15 @@ def test_an_oil_buyers_room_does_not_follow_its_debt_down():
     s["B01"] = {"season_need": 2700, "dip": 100, "soon": 2900, "pace": 700, "last": 900, "lot": 300, "weekly_buyer": True, "peak": 5600}
     _, aside = rules.reserve(b, notes, s, {"B01": 3450})
     assert aside["B01"] >= 5600
+
+
+def test_the_chair_cant_cancel_what_the_plan_set_aside():
+    from desk import rules
+    _, b, _, _ = _case()
+    x = next(iter(b.limit)); old = b.limit[x]
+    draft = [{"borrower": x, "limit": old + 50, "evidence": ["file"]}]
+    for asked in (old, old - 100):
+        plan, notes = rules.merge(b, draft, [{"borrower": x, "limit": asked, "evidence": []}], {}, (), {x: old + 50})
+        assert [w["limit"] for w in plan if w["borrower"] == x] == [old + 50] and notes
+    plan, _ = rules.merge(b, [], [{"borrower": x, "limit": old - 100}], {}, (), {x: old})       # a plan that holds still holds
+    assert not plan

@@ -1,0 +1,192 @@
+{
+ "version": "0.9.2",
+ "desk": {
+  "borrowers": [
+   {
+    "id": "B01",
+    "name": "Worku and Partners",
+    "sector": "Civil works supplies",
+    "limit": 439,
+    "drawn": -300,
+    "weeks_over_limit": 0,
+    "suppliers_waiting": 0,
+    "security": "none",
+    "group": "",
+    "status": "trading"
+   },
+   {
+    "id": "B02",
+    "name": "Birtukan PLC",
+    "sector": "General wholesale",
+    "limit": 5973,
+    "drawn": 8788,
+    "weeks_over_limit": 5,
+    "suppliers_waiting": 982,
+    "security": "registered",
+    "group": "",
+    "status": "stopped trading"
+   },
+   {
+    "id": "B03",
+    "name": "Genet PLC",
+    "sector": "Coffee export",
+    "limit": 3694,
+    "drawn": 3694,
+    "weeks_over_limit": 0,
+    "suppliers_waiting": 152,
+    "security": "none",
+    "group": "",
+    "status": "trading"
+   },
+   {
+    "id": "B04",
+    "name": "Tesfaye Enterprise",
+    "sector": "Civil works supplies",
+    "limit": 7563,
+    "drawn": 7311,
+    "weeks_over_limit": 0,
+    "suppliers_waiting": 0,
+    "security": "none",
+    "group": "",
+    "status": "trading"
+   },
+   {
+    "id": "B05",
+    "name": "Zewdu Trading",
+    "sector": "Building materials",
+    "limit": 6372,
+    "drawn": 10070,
+    "weeks_over_limit": 5,
+    "suppliers_waiting": 887,
+    "security": "registered",
+    "group": "Desta family",
+    "status": "stopped trading"
+   },
+   {
+    "id": "B06",
+    "name": "Fikru and Daughters",
+    "sector": "Coffee export",
+    "limit": 3693,
+    "drawn": 3693,
+    "weeks_over_limit": 0,
+    "suppliers_waiting": 166,
+    "security": "none",
+    "group": "",
+    "status": "trading"
+   },
+   {
+    "id": "B07",
+    "name": "Rahel PLC",
+    "sector": "Edible oil",
+    "limit": 5018,
+    "drawn": 3419,
+    "weeks_over_limit": 0,
+    "suppliers_waiting": 0,
+    "security": "none",
+    "group": "",
+    "status": "trading"
+   },
+   {
+    "id": "B08",
+    "name": "Yonas PLC",
+    "sector": "Metal works",
+    "limit": 5853,
+    "drawn": 5666,
+    "weeks_over_limit": 0,
+    "suppliers_waiting": 0,
+    "security": "none",
+    "group": "Desta family",
+    "status": "trading"
+   },
+   {
+    "id": "B09",
+    "name": "Desta Enterprise",
+    "sector": "Steel and cement wholesale",
+    "limit": 8611,
+    "drawn": 11897,
+    "weeks_over_limit": 5,
+    "suppliers_waiting": 911,
+    "security": "none",
+    "group": "",
+    "status": "stopped trading"
+   },
+   {
+    "id": "B10",
+    "name": "Negash and Family",
+    "sector": "School supplies",
+    "limit": 2865,
+    "drawn": 1608,
+    "weeks_over_limit": 0,
+    "suppliers_waiting": 0,
+    "security": "none",
+    "group": "",
+    "status": "trading"
+   }
+  ],
+  "events": [
+   "6|B02|stopped trading",
+   "7|B05|stopped trading",
+   "10|B09|stopped trading"
+  ],
+  "funds": 61870,
+  "one_borrower_or_group_limit": 16483,
+  "open": false,
+  "unallocated": 32745,
+  "week": 27
+ },
+ "stopped": {
+  "B01": false,
+  "B02": true,
+  "B03": false,
+  "B04": false,
+  "B05": true,
+  "B06": false,
+  "B07": false,
+  "B08": false,
+  "B09": true,
+  "B10": false
+ },
+ "outlooks": {
+  "2": {
+   "B02": 95,
+   "B04": 25,
+   "B03": 25,
+   "B01": 5,
+   "B06": 65,
+   "B07": 15,
+   "B08": 35,
+   "B10": 5,
+   "B09": 5,
+   "B05": 88
+  },
+  "6": {
+   "B02": 95,
+   "B05": 95,
+   "B01": 5,
+   "B03": 25,
+   "B04": 35,
+   "B06": 25,
+   "B07": 15,
+   "B08": 35,
+   "B10": 5,
+   "B09": 45
+  },
+  "10": {
+   "B01": 5,
+   "B06": 35,
+   "B04": 10,
+   "B07": 10,
+   "B09": 45,
+   "B08": 35,
+   "B10": 15,
+   "B03": 25,
+   "B02": 100,
+   "B05": 100
+  }
+ },
+ "brier": {
+  "2": 0.1617,
+  "6": 0.0705,
+  "10": 0.0655
+ }
+}

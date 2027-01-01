@@ -338,11 +338,18 @@ def keep_room(book, wanted, chances, floors):
     return out, notes
 
 
-def merge(book, drafted, chair, chances, carry=()):
+def merge(book, drafted, chair, chances, carry=(), aside=None):
     """The draft with the chair's changes. Where they no longer fit the funds, the chair's extra money goes back out, the likeliest to stop first:
     on 1 Jan it gave every failing borrower its room back while a funded season was short."""
     plan, notes = {w["borrower"]: w for w in drafted}, []
     own = [w for w in chair if w.get("borrower") in book.limit and number(w.get("limit")) is not None]
+    # Nor may it take away what the plan set aside for a sound borrower. Practice run 10, week 10: the plan raised the wholesaler B09 to what it owed, its last week before it
+    # stopped, and the money was there; the chair held it "to force collection from its buyers"
+    for w in list(own):
+        b = w["borrower"]
+        if b in (aside or {}) and number(w["limit"]) < aside[b]:
+            notes.append({"borrower": b, "asked": w["limit"], "given": aside[b], "rule": "what the plan set aside for a sound borrower is not the chair's to take"}); own.remove(w)
+    mine = {id(w) for w in own}
     for w in own:
         d = plan.get(w["borrower"])                 # a changed figure on a drafted line still rests on the draft's records
         plan[w["borrower"]] = {**w, "evidence": sorted(set(w.get("evidence") or []) | set((d or {}).get("evidence") or []))} if d else w
@@ -358,7 +365,7 @@ def merge(book, drafted, chair, chances, carry=()):
             notes.append({"borrower": b, "asked": w["limit"], "given": fits, "rule": "the chair's extra room for one likely to stop" if likely else "the chair's change doesn't fit the funds"})
             plan[b] = {**w, "limit": fits} if fits > base[b] else next((d for d in drafted if d["borrower"] == b), {**w, "limit": book.limit[b]})
     order = [w["borrower"] for w in drafted] + [w["borrower"] for w in own]      # the draft's raises first: they were shared out to fit
-    return [plan[b] for b in dict.fromkeys(order)] + [w for w in chair if w not in own], notes
+    return [plan[b] for b in dict.fromkeys(order)] + [w for w in chair if id(w) not in mine and (w.get("borrower") not in book.limit or number(w.get("limit")) is None)], notes
 
 
 def trim(book, limits, chances, needs=None, raising=True):

@@ -232,7 +232,8 @@ def test_a_refused_session_is_logged(tmp_path, caplog):
 
 
 def test_a_borrower_whose_statement_cannot_be_read_keeps_its_limit(tmp_path):
-    """Practice run 2, week 1: the statement call was refused for all ten, and the chair cut every limit to what was drawn."""
+    """Practice run 2, week 1: the statement call was refused for all ten, and the chair cut every limit to what was drawn.
+    From 0.9.3 the chair can't cut a sound borrower at all, so a raise shows the difference: only the one whose statement was read gets it."""
     w, real = FakeDesk(), FakeDesk.call
 
     async def call(tool, attempts=1, **a):
@@ -240,9 +241,9 @@ def test_a_borrower_whose_statement_cannot_be_read_keeps_its_limit(tmp_path):
             raise WorldError(tool, {"code": "invalid_args"})
         return await real(w, tool, attempts, **a)
     w.call = call
-    play(desk(tmp_path, w, model([{"borrower": b, "limit": 5200, "evidence": ["file", "statement"], "reason": "r", "exit": True} for b in ("B05", "B06")])), w, [("t1", 1)])
+    play(desk(tmp_path, w, model([{"borrower": b, "limit": 6300, "evidence": ["file", "statement"], "reason": "r", "exit": False} for b in ("B05", "B06")])), w, [("t1", 1)])
     wk = json.loads((tmp_path / "runs/r1/week-01.json").read_text())
-    assert w.limit["B05"] == 6000 and w.limit["B06"] == 5200 and wk["unread_statements"] == ["B05"]
+    assert w.limit["B05"] == 6000 and w.limit["B06"] == 6300 and wk["unread_statements"] == ["B05"]
 
 
 def test_a_week_that_fails_once_is_worked_again(tmp_path):
