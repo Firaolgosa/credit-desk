@@ -232,3 +232,37 @@ def test_a_payer_silent_from_the_first_week_settles_it():
     slow = dead + [(1, "in", "Water Works", 65.0)]
     f = {"sector": "Civil works supplies", "notes": "Asks for more until its main customer pays."}
     assert "hopeless" in reading.verdicts(dead, 2, f)[1] and "hopeless" not in reading.verdicts(slow, 2, f)[1]
+
+
+def test_a_growing_borrower_over_its_limit_gets_the_week_ahead_too():
+    rules, b, notes, s = _case()
+    b.limit["B01"], b.drawn["B01"], b.info = 5000, 5600, {"B01": {"weeks_over_limit": 2}}
+    s["B01"] = {"season_need": 5600, "dip": 0, "soon": 5700, "pace": -500}
+    plan, _ = rules.reserve(b, notes, s, {"B01": 4000})
+    assert next(w["limit"] for w in plan if w["borrower"] == "B01") >= 5600 + 600
+
+
+def test_one_that_cannot_recover_loses_three_percent_a_week_and_never_harshly():
+    rules, b, notes, s = _case()
+    b.limit["B03"] = 7200
+    plan, _ = rules.reserve(b, notes, s, {})
+    new = next(w["limit"] for w in plan if w["borrower"] == "B03")
+    assert new < 7200 and not rules.is_harsh(7200, 7200, new)
+
+
+def test_the_chair_cannot_spend_what_the_plan_gave_another():
+    from desk import rules
+    b = rules.Book({"B01": 5000, "B02": 3000}, {"B01": 5000, "B02": 3000}, funds=10000, cap=9000, week=4)
+    drafted = [{"borrower": "B01", "limit": 6200, "evidence": TWO}]
+    plan, notes = rules.merge(b, drafted, [{"borrower": "B02", "limit": 6000, "evidence": TWO}], {"B01": 25, "B02": 20})
+    got = {w["borrower"]: w["limit"] for w in plan}
+    assert got["B01"] == 6200 and got["B01"] + got["B02"] <= 10000
+
+
+def test_an_oil_buyers_room_does_not_follow_its_debt_down():
+    rules, b, notes, s = _case()
+    b.week, b.funds = 10, 24000
+    b.limit["B01"], b.drawn["B01"] = 2600, 2600
+    s["B01"] = {"season_need": 2700, "dip": 100, "soon": 2900, "pace": 700, "last": 900, "lot": 300, "weekly_buyer": True, "peak": 5600}
+    _, aside = rules.reserve(b, notes, s, {"B01": 3450})
+    assert aside["B01"] >= 5600

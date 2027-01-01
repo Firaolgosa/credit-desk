@@ -1,0 +1,192 @@
+{
+ "version": "0.9.0",
+ "desk": {
+  "borrowers": [
+   {
+    "id": "B01",
+    "name": "Getachew Trading",
+    "sector": "Edible oil",
+    "limit": 4683,
+    "drawn": 3663,
+    "weeks_over_limit": 0,
+    "suppliers_waiting": 0,
+    "security": "none",
+    "group": "",
+    "status": "trading"
+   },
+   {
+    "id": "B02",
+    "name": "Lemlem PLC",
+    "sector": "Civil works supplies",
+    "limit": 6032,
+    "drawn": 8605,
+    "weeks_over_limit": 5,
+    "suppliers_waiting": 875,
+    "security": "registered",
+    "group": "",
+    "status": "stopped trading"
+   },
+   {
+    "id": "B03",
+    "name": "Rahel PLC",
+    "sector": "Civil works supplies",
+    "limit": 544,
+    "drawn": -300,
+    "weeks_over_limit": 0,
+    "suppliers_waiting": 0,
+    "security": "none",
+    "group": "",
+    "status": "trading"
+   },
+   {
+    "id": "B04",
+    "name": "Yonas PLC",
+    "sector": "Metal works",
+    "limit": 5240,
+    "drawn": 5330,
+    "weeks_over_limit": 4,
+    "suppliers_waiting": 720,
+    "security": "none",
+    "group": "Wondimu family",
+    "status": "trading"
+   },
+   {
+    "id": "B05",
+    "name": "Desta Enterprise",
+    "sector": "Building materials",
+    "limit": 12464,
+    "drawn": 4888,
+    "weeks_over_limit": 0,
+    "suppliers_waiting": 0,
+    "security": "none",
+    "group": "Wondimu family",
+    "status": "trading"
+   },
+   {
+    "id": "B06",
+    "name": "Selam and Partners",
+    "sector": "General wholesale",
+    "limit": 8047,
+    "drawn": 9608,
+    "weeks_over_limit": 5,
+    "suppliers_waiting": 1055,
+    "security": "registered",
+    "group": "",
+    "status": "stopped trading"
+   },
+   {
+    "id": "B07",
+    "name": "Haile Brothers",
+    "sector": "Steel and cement wholesale",
+    "limit": 9715,
+    "drawn": 12207,
+    "weeks_over_limit": 5,
+    "suppliers_waiting": 978,
+    "security": "none",
+    "group": "",
+    "status": "stopped trading"
+   },
+   {
+    "id": "B08",
+    "name": "Mulu Business",
+    "sector": "Coffee export",
+    "limit": 3997,
+    "drawn": 3997,
+    "weeks_over_limit": 0,
+    "suppliers_waiting": 145,
+    "security": "none",
+    "group": "",
+    "status": "trading"
+   },
+   {
+    "id": "B09",
+    "name": "Tesfaye Enterprise",
+    "sector": "Coffee export",
+    "limit": 3978,
+    "drawn": 3978,
+    "weeks_over_limit": 0,
+    "suppliers_waiting": 180,
+    "security": "none",
+    "group": "",
+    "status": "trading"
+   },
+   {
+    "id": "B10",
+    "name": "Genet PLC",
+    "sector": "School supplies",
+    "limit": 3300,
+    "drawn": 1680,
+    "weeks_over_limit": 0,
+    "suppliers_waiting": 0,
+    "security": "none",
+    "group": "",
+    "status": "trading"
+   }
+  ],
+  "events": [
+   "7|B02|stopped trading",
+   "7|B06|stopped trading",
+   "9|B07|stopped trading"
+  ],
+  "funds": 64756,
+  "one_borrower_or_group_limit": 17704,
+  "open": false,
+  "unallocated": 30460,
+  "week": 27
+ },
+ "stopped": {
+  "B01": false,
+  "B02": true,
+  "B03": false,
+  "B04": false,
+  "B05": false,
+  "B06": true,
+  "B07": true,
+  "B08": false,
+  "B09": false,
+  "B10": false
+ },
+ "outlooks": {
+  "2": {
+   "B03": 25,
+   "B01": 22,
+   "B02": 88,
+   "B04": 25,
+   "B05": 42,
+   "B06": 88,
+   "B08": 50,
+   "B07": 5,
+   "B09": 25,
+   "B10": 12
+  },
+  "6": {
+   "B01": 10,
+   "B03": 25,
+   "B02": 88,
+   "B05": 25,
+   "B07": 22,
+   "B04": 35,
+   "B06": 88,
+   "B08": 25,
+   "B10": 12,
+   "B09": 25
+  },
+  "10": {
+   "B01": 10,
+   "B03": 10,
+   "B08": 25,
+   "B04": 35,
+   "B09": 25,
+   "B10": 24,
+   "B05": 15,
+   "B06": 100,
+   "B07": 100,
+   "B02": 100
+  }
+ },
+ "brier": {
+  "2": 0.1608,
+  "6": 0.1034,
+  "10": 0.0348
+ }
+}

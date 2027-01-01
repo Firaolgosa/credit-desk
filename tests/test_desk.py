@@ -54,7 +54,7 @@ def test_the_model_asks_for_too_much_and_is_corrected(tmp_path):
     w = FakeDesk()
     play(desk(tmp_path, w, model([RAISE])), w, [("t1", 1)])
     wk = json.loads((tmp_path / "runs/r1/week-01.json").read_text())
-    assert w.limit["B05"] == 7500 and [c["asked"] for c in wk["corrected_by_checks"] if c["borrower"] == "B05"] == [20000]
+    assert w.limit["B05"] == 7500 and sorted(c["asked"] for c in wk["corrected_by_checks"] if c["borrower"] == "B05") == [10880, 20000]      # first to the money the plan left free, then to one move
 
 
 def test_owners_come_from_the_file_and_join_a_group(tmp_path):

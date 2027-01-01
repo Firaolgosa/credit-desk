@@ -1,0 +1,191 @@
+{
+ "version": "0.9.1",
+ "desk": {
+  "borrowers": [
+   {
+    "id": "B01",
+    "name": "Haile Brothers",
+    "sector": "Coffee export",
+    "limit": 3596,
+    "drawn": 3596,
+    "weeks_over_limit": 0,
+    "suppliers_waiting": 124,
+    "security": "none",
+    "group": "",
+    "status": "trading"
+   },
+   {
+    "id": "B02",
+    "name": "Zewdu Trading",
+    "sector": "Steel and cement wholesale",
+    "limit": 7142,
+    "drawn": 3832,
+    "weeks_over_limit": 0,
+    "suppliers_waiting": 0,
+    "security": "none",
+    "group": "",
+    "status": "trading"
+   },
+   {
+    "id": "B03",
+    "name": "Kebede Enterprise",
+    "sector": "General wholesale",
+    "limit": 5933,
+    "drawn": 8465,
+    "weeks_over_limit": 5,
+    "suppliers_waiting": 946,
+    "security": "registered",
+    "group": "",
+    "status": "stopped trading"
+   },
+   {
+    "id": "B04",
+    "name": "Birtukan PLC",
+    "sector": "Building materials",
+    "limit": 10960,
+    "drawn": 5911,
+    "weeks_over_limit": 0,
+    "suppliers_waiting": 0,
+    "security": "none",
+    "group": "Wondimu family",
+    "status": "trading"
+   },
+   {
+    "id": "B05",
+    "name": "Lemlem PLC",
+    "sector": "Metal works",
+    "limit": 4856,
+    "drawn": 4856,
+    "weeks_over_limit": 0,
+    "suppliers_waiting": 615,
+    "security": "none",
+    "group": "Wondimu family",
+    "status": "trading"
+   },
+   {
+    "id": "B06",
+    "name": "Desta Enterprise",
+    "sector": "Civil works supplies",
+    "limit": 686,
+    "drawn": -300,
+    "weeks_over_limit": 0,
+    "suppliers_waiting": 0,
+    "security": "none",
+    "group": "",
+    "status": "trading"
+   },
+   {
+    "id": "B07",
+    "name": "Mulu Business",
+    "sector": "Civil works supplies",
+    "limit": 7628,
+    "drawn": 7041,
+    "weeks_over_limit": 0,
+    "suppliers_waiting": 0,
+    "security": "none",
+    "group": "",
+    "status": "trading"
+   },
+   {
+    "id": "B08",
+    "name": "Fikru and Daughters",
+    "sector": "Edible oil",
+    "limit": 1603,
+    "drawn": 2197,
+    "weeks_over_limit": 5,
+    "suppliers_waiting": 646,
+    "security": "none",
+    "group": "",
+    "status": "stopped trading"
+   },
+   {
+    "id": "B09",
+    "name": "Negash and Family",
+    "sector": "School supplies",
+    "limit": 5641,
+    "drawn": 1625,
+    "weeks_over_limit": 0,
+    "suppliers_waiting": 0,
+    "security": "none",
+    "group": "",
+    "status": "trading"
+   },
+   {
+    "id": "B10",
+    "name": "Yonas PLC",
+    "sector": "Coffee export",
+    "limit": 6455,
+    "drawn": 3322,
+    "weeks_over_limit": 0,
+    "suppliers_waiting": 0,
+    "security": "none",
+    "group": "",
+    "status": "trading"
+   }
+  ],
+  "events": [
+   "6|B03|stopped trading",
+   "21|B08|stopped trading"
+  ],
+  "funds": 57147,
+  "one_borrower_or_group_limit": 15873,
+  "open": false,
+  "unallocated": 7986,
+  "week": 27
+ },
+ "stopped": {
+  "B01": false,
+  "B02": false,
+  "B03": true,
+  "B04": false,
+  "B05": false,
+  "B06": false,
+  "B07": false,
+  "B08": true,
+  "B09": false,
+  "B10": false
+ },
+ "outlooks": {
+  "2": {
+   "B02": 3,
+   "B01": 45,
+   "B04": 40,
+   "B03": 88,
+   "B06": 15,
+   "B08": 15,
+   "B05": 35,
+   "B07": 15,
+   "B09": 5,
+   "B10": 25
+  },
+  "6": {
+   "B01": 15,
+   "B03": 90,
+   "B04": 25,
+   "B05": 35,
+   "B06": 15,
+   "B07": 35,
+   "B08": 5,
+   "B02": 3,
+   "B10": 20,
+   "B09": 10
+  },
+  "10": {
+   "B01": 5,
+   "B02": 10,
+   "B04": 15,
+   "B05": 35,
+   "B08": 10,
+   "B07": 15,
+   "B09": 15,
+   "B06": 5,
+   "B10": 20,
+   "B03": 100
+  }
+ },
+ "brier": {
+  "2": 0.1333,
+  "6": 0.1316,
+  "10": 0.1055
+ }
+}
