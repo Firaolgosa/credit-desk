@@ -1,0 +1,980 @@
+{
+ "week": 1,
+ "version": "0.5.0",
+ "names": {
+  "B01": "Haile Brothers",
+  "B02": "Worku and Partners",
+  "B03": "Selam and Partners",
+  "B04": "Lemlem PLC",
+  "B05": "Zewdu Trading",
+  "B06": "Getachew Trading",
+  "B07": "Tesfaye Enterprise",
+  "B08": "Genet PLC",
+  "B09": "Mulu Business",
+  "B10": "Birtukan PLC"
+ },
+ "funds": 61244.0,
+ "in_use_at_open": 65154,
+ "central_bank_limit": 17011.0,
+ "groups": [
+  [
+   "B08",
+   "B09"
+  ]
+ ],
+ "over_central_bank_limit": [],
+ "desk_page": {
+  "B01": {
+   "sector": "Steel and cement wholesale",
+   "weeks_over_limit": 0,
+   "suppliers_waiting": 0,
+   "security": "none",
+   "status": "trading"
+  },
+  "B02": {
+   "sector": "Coffee export",
+   "weeks_over_limit": 0,
+   "suppliers_waiting": 0,
+   "security": "none",
+   "status": "trading"
+  },
+  "B03": {
+   "sector": "Coffee export",
+   "weeks_over_limit": 0,
+   "suppliers_waiting": 0,
+   "security": "none",
+   "status": "trading"
+  },
+  "B04": {
+   "sector": "School supplies",
+   "weeks_over_limit": 0,
+   "suppliers_waiting": 0,
+   "security": "none",
+   "status": "trading"
+  },
+  "B05": {
+   "sector": "Edible oil",
+   "weeks_over_limit": 0,
+   "suppliers_waiting": 0,
+   "security": "none",
+   "status": "trading"
+  },
+  "B06": {
+   "sector": "Civil works supplies",
+   "weeks_over_limit": 0,
+   "suppliers_waiting": 0,
+   "security": "none",
+   "status": "trading"
+  },
+  "B07": {
+   "sector": "Civil works supplies",
+   "weeks_over_limit": 0,
+   "suppliers_waiting": 0,
+   "security": "none",
+   "status": "trading"
+  },
+  "B08": {
+   "sector": "Metal works",
+   "weeks_over_limit": 0,
+   "suppliers_waiting": 0,
+   "security": "none",
+   "status": "trading"
+  },
+  "B09": {
+   "sector": "Building materials",
+   "weeks_over_limit": 0,
+   "suppliers_waiting": 0,
+   "security": "none",
+   "status": "trading"
+  },
+  "B10": {
+   "sector": "General wholesale",
+   "weeks_over_limit": 0,
+   "suppliers_waiting": 0,
+   "security": "none",
+   "status": "trading"
+  }
+ },
+ "links": {
+  "B01": [
+   "is paid by B08 on our desk 443 a week (443 last year)",
+   "is paid by B06 on our desk 670 a week (670 last year)",
+   "is paid by B09 on our desk 536 a week (536 last year)",
+   "is paid by B07 on our desk 433 a week (433 last year)",
+   "Federal Housing Agency also pays B07 181 a week now, 919 last year, last paid in week 0.",
+   "Hana Wholesale also pays B04 554 a week now, 558 last year, last paid in week 0; B09 205 a week now, 201 last year, last paid in week 0."
+  ],
+  "B02": [],
+  "B03": [],
+  "B04": [
+   "Hana Wholesale also pays B01 327 a week now, 324 last year, last paid in week 0; B09 205 a week now, 201 last year, last paid in week 0.",
+   "City Water Works Agency also pays B06 81 a week now, 852 last year, last paid in week 0. NOT PAYING OTHERS EITHER.",
+   "Mekelle Distributors also pays B08 570 a week now, 588 last year, last paid in week 0; B10 250 a week now, 392 last year, last paid in week 0."
+  ],
+  "B05": [
+   "Merkato Retailers also pays B10 253 a week now, 401 last year, last paid in week 0."
+  ],
+  "B06": [
+   "pays B01 on our desk 670 a week (670 last year)",
+   "City Water Works Agency also pays B04 0 a week now, 67 last year, last paid in week -14. NOT PAYING OTHERS EITHER.",
+   "Hawassa Traders also pays B09 202 a week now, 202 last year, last paid in week 0."
+  ],
+  "B07": [
+   "pays B01 on our desk 433 a week (433 last year)",
+   "Federal Housing Agency also pays B01 38 a week now, 38 last year, last paid in week 0. It still pays others."
+  ],
+  "B08": [
+   "pays B01 on our desk 443 a week (443 last year)",
+   "Mekelle Distributors also pays B04 556 a week now, 555 last year, last paid in week 0; B10 250 a week now, 392 last year, last paid in week 0.",
+   "Blue Nile Stores also pays B10 251 a week now, 399 last year, last paid in week 0."
+  ],
+  "B09": [
+   "pays B01 on our desk 536 a week (536 last year)",
+   "Hana Wholesale also pays B01 327 a week now, 324 last year, last paid in week 0; B04 554 a week now, 558 last year, last paid in week 0.",
+   "Hawassa Traders also pays B06 480 a week now, 472 last year, last paid in week 0."
+  ],
+  "B10": [
+   "Mekelle Distributors also pays B04 556 a week now, 555 last year, last paid in week 0; B08 570 a week now, 588 last year, last paid in week 0. It still pays others.",
+   "Merkato Retailers also pays B05 327 a week now, 329 last year, last paid in week 0. It still pays others.",
+   "Blue Nile Stores also pays B08 571 a week now, 575 last year, last paid in week 0. It still pays others."
+  ]
+ },
+ "facts": {
+  "B01": [
+   "In less out: -68 a week over the last 4 weeks, -38 over the 12 before, 120 in the same 4 weeks a year ago",
+   "At that pace the room under its limit (1340) lasts 19.6 weeks and 13 weeks would take 890",
+   "If the same weeks go as they did a year ago, it will need up to 0 more than it owes today, 6495 in all"
+  ],
+  "B02": [
+   "In less out: -22 a week over the last 4 weeks, -22 over the 12 before, 218 in the same 4 weeks a year ago",
+   "At that pace the room under its limit (1649) lasts 76.7 weeks and 13 weeks would take 280",
+   "SEASON: a year ago, in the weeks that match weeks 12 to 17, 13462 came in from Coffee buyers in 6 payments, the largest 2341. It was 57% of all money in over the year.",
+   "SEASON: a year ago, in the weeks that match weeks 2 to 7, 11315 went out to Cooperative unions in 6 payments, the largest 1968. It was 52% of all money out over the year.",
+   "ADVANCE: in the 6 weeks before last year's season purchases, 968 from Trieste Green Coffee in week -53 came in. Before this year's: NOTHING, no buyer has paid in advance",
+   "If the same weeks go as they did a year ago, it will need up to 11586 more than it owes today, 14679 in all"
+  ],
+  "B03": [
+   "In less out: 206 a week over the last 4 weeks, -24 over the 12 before, 213 in the same 4 weeks a year ago",
+   "SEASON: a year ago, in the weeks that match weeks 9 to 14, 13581 came in from Hamburg Coffee Importers in 6 payments, the largest 2357. It was 63% of all money in over the year.",
+   "ONE-OFF: 916 came in from Hamburg Coffee Importers in week 0; before that it was paid on weeks -53, -43, -42, -41, -40, -39, -38",
+   "SEASON: a year ago, in the weeks that match weeks 2 to 7, 11415 went out to Cooperative unions in 6 payments, the largest 1981. It was 52% of all money out over the year.",
+   "ADVANCE: in the 6 weeks before last year's season purchases, 928 from Hamburg Coffee Importers in week -53 came in. Before this year's: 916 from Hamburg Coffee Importers in week 0",
+   "If the same weeks go as they did a year ago, it will need up to 11607 more than it owes today, 14700 in all"
+  ],
+  "B04": [
+   "In less out: -39 a week over the last 4 weeks, -8 over the 12 before, 25 in the same 4 weeks a year ago",
+   "At that pace the room under its limit (4846) lasts 123.5 weeks and 13 weeks would take 510",
+   "STOPPED: nothing came in from City Water Works Agency since week -14; before that 23 payments of about 153. It was 5% of all money in over the year.",
+   "SEASON: a year ago, in the weeks that match weeks 10 to 13, 4976 came in from School districts in 4 payments, the largest 1259. It was 7% of all money in over the year.",
+   "SEASON: a year ago, in the weeks that match weeks 6 to 8, 4140 went out to Term opening stock in 3 payments, the largest 1431. It was 6% of all money out over the year.",
+   "If the same weeks go as they did a year ago, it will need up to 3758 more than it owes today, 5098 in all"
+  ],
+  "B05": [
+   "In less out: -214 a week over the last 4 weeks, -193 over the 12 before, -30 in the same 4 weeks a year ago",
+   "At that pace the room under its limit (722) lasts 3.4 weeks and 13 weeks would take 2779",
+   "If the same weeks go as they did a year ago, it will need up to 915 more than it owes today, 5966 in all"
+  ],
+  "B06": [
+   "In less out: -672 a week over the last 4 weeks, -89 over the 12 before, -586 in the same 4 weeks a year ago",
+   "At that pace the room under its limit (1959) lasts 2.9 weeks and 13 weeks would take 8739",
+   "City Water Works Agency: 81 a week came in from it over the last 4 weeks, 675 over the 12 before (-88%), 183 a year ago. That is 44% of the same weeks a year ago. It was 63% of all money in over the year.",
+   "If the same weeks go as they did a year ago, it will need up to 4121 more than it owes today, 9172 in all"
+  ],
+  "B07": [
+   "In less out: -587 a week over the last 4 weeks, 166 over the 12 before, -588 in the same 4 weeks a year ago",
+   "At that pace the room under its limit (2268) lasts 3.9 weeks and 13 weeks would take 7631",
+   "Federal Housing Agency: 181 a week came in from it over the last 4 weeks, 920 over the 12 before (-80%), 182 a year ago. The same weeks a year ago were as quiet, and 1172 a week came in over the 12 that followed. It was 65% of all money in over the year.",
+   "If the same weeks go as they did a year ago, it will need up to 4060 more than it owes today, 8802 in all"
+  ],
+  "B08": [
+   "In less out: -84 a week over the last 4 weeks, 11 over the 12 before, 150 in the same 4 weeks a year ago",
+   "At that pace the room under its limit (1134) lasts 13.5 weeks and 13 weeks would take 1092",
+   "Summit View PLC: 171 a week came in from it over the last 4 weeks, 272 over the 12 before (-37%), 384 a year ago. That is 45% of the same weeks a year ago. It was 23% of all money in over the year.",
+   "If the same weeks go as they did a year ago, it will need up to 0 more than it owes today, 4639 in all"
+  ],
+  "B09": [
+   "In less out: -445 a week over the last 4 weeks, -184 over the 12 before, 134 in the same 4 weeks a year ago",
+   "At that pace the room under its limit (1134) lasts 2.5 weeks and 13 weeks would take 5785",
+   "Summit View Development: 461 a week came in from it over the last 4 weeks, 734 over the 12 before (-37%), 1052 a year ago. That is 44% of the same weeks a year ago. It was 70% of all money in over the year.",
+   "If the same weeks go as they did a year ago, it will need up to 0 more than it owes today, 6495 in all"
+  ],
+  "B10": [
+   "In less out: -109 a week over the last 4 weeks, -103 over the 12 before, -15 in the same 4 weeks a year ago",
+   "At that pace the room under its limit (722) lasts 6.6 weeks and 13 weeks would take 1417",
+   "CIRCLE: Bereket General Trading both pays it (708 a week) and is paid by it (728 a week); a year ago 43 and 44. Without it 753 a week comes in, against 1447 a year ago",
+   "If the same weeks go as they did a year ago, it will need up to 738 more than it owes today, 8470 in all"
+  ]
+ },
+ "unread_statements": [],
+ "harsh_steps_weeks": [],
+ "limits_at_open": {
+  "B01": 7835,
+  "B02": 4742,
+  "B03": 4742,
+  "B04": 6186,
+  "B05": 5773,
+  "B06": 7010,
+  "B07": 7010,
+  "B08": 5773,
+  "B09": 7629,
+  "B10": 8454
+ },
+ "drawn_at_open": {
+  "B01": 6495,
+  "B02": 3093,
+  "B03": 3093,
+  "B04": 1340,
+  "B05": 5051,
+  "B06": 5051,
+  "B07": 4742,
+  "B08": 4639,
+  "B09": 6495,
+  "B10": 7732
+ },
+ "notes": {
+  "B01": {
+   "borrower": "B01",
+   "chance": 5.0,
+   "kind": "sound",
+   "need": 7835.0,
+   "need_by_week": 1.0,
+   "why": "Haile Brothers shows steady trade with desk borrowers like Getachew Trading and Mulu Business, despite recent cash outflows (-68/week over 4 weeks). Net position is supported by consistent receipts from B06, B07, B08, and B09. Current draw is 6495 against a 7835 limit. Operations remain sound with no overdue status.",
+   "disagree": "",
+   "evidence": [],
+   "owners": [
+    "Haile Brothers"
+   ],
+   "buys_from": [],
+   "sells_to": [
+    "B06",
+    "B07",
+    "B08",
+    "B09"
+   ],
+   "visit_question": "Are inventory levels in the warehouse consistent with steady wholesale turnover?",
+   "reverse": "A sudden halt in payments from desk buyers B06, B07, B08, and B09."
+  },
+  "B04": {
+   "borrower": "B04",
+   "chance": 15.0,
+   "kind": "season ahead",
+   "need": 5098.0,
+   "need_by_week": 6.0,
+   "why": "Lemlem PLC has steady trade with Hana Wholesale and Mekelle Distributors, but City Water Works Agency stopped paying since week -14. The upcoming school season requires financing for term opening stock, matching last year's pattern. Current drawn is 1340 out of a 6186 limit, leaving enough room for seasonal inventory needs.",
+   "disagree": "",
+   "evidence": [
+    "file",
+    "statement"
+   ],
+   "owners": [
+    "Lemlem PLC"
+   ],
+   "buys_from": [
+    "Goods for resale",
+    "Term opening stock"
+   ],
+   "sells_to": [
+    "Hana Wholesale",
+    "Mekelle Distributors",
+    "School districts"
+   ],
+   "visit_question": "Are school district orders confirmed for the upcoming term matching last year's volume?",
+   "reverse": "City Water Works Agency resuming payments or school districts failing to advance funds."
+  },
+  "B03": {
+   "borrower": "B03",
+   "chance": 15.0,
+   "kind": "season ahead",
+   "need": 14700.0,
+   "need_by_week": 1.0,
+   "why": "Selam and Partners asks for 14949 for the washed coffee season, backed by an advance of 916 from Hamburg Coffee Importers, matching last year's pattern (928 advance). Net cash flow is positive (895 in week 0). Equity is thin, but seasonal trade is fully backed.",
+   "disagree": "",
+   "evidence": [
+    "file",
+    "statement",
+    "market"
+   ],
+   "owners": [
+    "Selam"
+   ],
+   "buys_from": [],
+   "sells_to": [
+    "Hamburg Coffee Importers"
+   ],
+   "visit_question": "Are the cooperative union contracts for the washed coffee season signed and at what fixed prices?",
+   "reverse": "Hamburg Coffee Importers demanding their advance back or cancelling orders"
+  },
+  "B02": {
+   "borrower": "B02",
+   "chance": 45.0,
+   "kind": "season ahead",
+   "need": 14679.0,
+   "need_by_week": 2.0,
+   "why": "Worku and Partners asks for 14949 for the washed coffee season. Last year, Trieste Green Coffee paid a 968 advance before purchases, but this year ZERO advance came. A signed contract with no advance is a price risk. Without the advance, the season is unprotected and vulnerable to buyer withdrawal.",
+   "disagree": "",
+   "evidence": [],
+   "owners": [
+    "Worku"
+   ],
+   "buys_from": [
+    "Cooperative unions"
+   ],
+   "sells_to": [
+    "Coffee buyers",
+    "Trieste Green Coffee"
+   ],
+   "visit_question": "Has Trieste Green Coffee issued a written confirmation or letter of credit for this year's purchase without an advance?",
+   "reverse": "Trieste Green Coffee paying the expected advance of 968"
+  },
+  "B07": {
+   "borrower": "B07",
+   "chance": 25.0,
+   "kind": "season ahead",
+   "need": 8802.0,
+   "need_by_week": 1.0,
+   "why": "Federal Housing Agency payments dropped 80% over 4 weeks to 181/wk, but the same weeks last year were equally quiet (182/wk) followed by a strong recovery (1172/wk). Cash burn matches last year (-587 vs -588). It needs 8802 in total limit to carry late payers through the seasonal pattern.",
+   "disagree": "",
+   "evidence": [],
+   "owners": [
+    "Tesfaye"
+   ],
+   "buys_from": [
+    "B01"
+   ],
+   "sells_to": [],
+   "visit_question": "Are site deliveries continuing normally despite the lower cash receipts from the Federal Housing Agency?",
+   "reverse": "Federal Housing Agency receipts fail to recover as they did last year over the coming 12 weeks."
+  },
+  "B05": {
+   "borrower": "B05",
+   "chance": 5.0,
+   "kind": "growing",
+   "need": 9897.0,
+   "need_by_week": 1.0,
+   "why": "Zewdu Trading shows strong growth (60% YoY) with consistent payments from consumer associations. While net cash flow is negative due to rapid inventory expansion, this is typical for its growth phase. The current limit of 5773 is insufficient to support the 9897 requested to meet rising demand. It is a sound, growing business.",
+   "disagree": "",
+   "evidence": [
+    "file",
+    "statement",
+    "market"
+   ],
+   "owners": [
+    "Zewdu"
+   ],
+   "buys_from": [
+    "Crude oil imports"
+   ],
+   "sells_to": [
+    "Consumer associations",
+    "Merkato Retailers"
+   ],
+   "visit_question": "Verify the volume of stock held in the warehouse to ensure it matches the increased purchase levels.",
+   "reverse": "A sustained drop in payments from consumer associations or a sudden halt in crude oil deliveries."
+  },
+  "B06": {
+   "borrower": "B06",
+   "chance": 50.0,
+   "kind": "waiting for payers",
+   "need": 9172.0,
+   "need_by_week": 1.0,
+   "why": "City Water Works Agency payments dropped 88%, leaving a weekly deficit of 674. It needs 9172 to carry late payers and maintain trade with B01, but principal customer recovery is uncertain.",
+   "disagree": "",
+   "evidence": [
+    "file",
+    "statement",
+    "visit",
+    "market"
+   ],
+   "owners": [
+    "Getachew"
+   ],
+   "buys_from": [
+    "B01"
+   ],
+   "sells_to": [
+    "City Water Works Agency",
+    "Hawassa Traders"
+   ],
+   "visit_question": "Verify if City Water Works Agency has officially countersigned the pending certificates or released the delayed payment warrants.",
+   "reverse": "A full resumption of weekly payments from City Water Works Agency matching last year's levels."
+  },
+  "B10": {
+   "borrower": "B10",
+   "chance": 85.0,
+   "kind": "losing money",
+   "need": 7732.0,
+   "need_by_week": 1.0,
+   "why": "Heavy circular transactions with Bereket General Trading mask underlying cash drains. Stripping out the circle leaves negative net flows (-753 a week). Sales to other retail channels are declining steadily, and the business is attempting to expand branches while cash burn accelerates.",
+   "disagree": "",
+   "evidence": [
+    "file",
+    "statement",
+    "visit"
+   ],
+   "owners": [
+    "Birtukan PLC"
+   ],
+   "buys_from": [],
+   "sells_to": [
+    "Merkato Retailers",
+    "Blue Nile Stores",
+    "Mekelle Distributors",
+    "Bereket General Trading"
+   ],
+   "visit_question": "Are the warehouse operations actively dispatching goods to the named retailers, or is inventory sitting idle?",
+   "reverse": "Independent verification that transactions with Bereket General Trading represent genuine arms-length wholesale volume rather than a liquidity loop."
+  },
+  "B09": {
+   "borrower": "B09",
+   "chance": 45.0,
+   "kind": "losing money",
+   "need": 6495.0,
+   "need_by_week": 1.0,
+   "why": "Summit View Development slowed down to 44% of last year. Cash burn is -445 a week over 4 weeks, with net outflow accelerating. It asks for 11134 to hire trucks, but its main customer dropped heavily, making repayment risky.",
+   "disagree": "",
+   "evidence": [
+    "file",
+    "statement"
+   ],
+   "owners": [],
+   "buys_from": [
+    "B01"
+   ],
+   "sells_to": [
+    "B01"
+   ],
+   "visit_question": "Are the trucks actually being hired and delivering to new small builders?",
+   "reverse": "Summit View Development payments returning to last year's level."
+  },
+  "B08": {
+   "borrower": "B08",
+   "chance": 25.0,
+   "kind": "waiting for payers",
+   "need": 4639.0,
+   "need_by_week": 1.0,
+   "why": "Net flow dropped to -84 a week over 4 weeks due to Summit View PLC receipts falling to 45% of last year's level. Room under limit covers remaining needs. Steady trade with B01 continues.",
+   "disagree": "",
+   "evidence": [],
+   "owners": [
+    "Wondimu family"
+   ],
+   "buys_from": [
+    "B01"
+   ],
+   "sells_to": [
+    "B01"
+   ],
+   "visit_question": "Are reduced Summit View PLC orders temporary or due to a lost contract?",
+   "reverse": "Summit View PLC receipts dropping further to zero"
+  }
+ },
+ "notes_from_last_week": [],
+ "visits": {
+  "B06": {
+   "question": "Verify if City Water Works Agency has officially terminated contracts or if the payment delay is purely administrative/seasonal.",
+   "chance_before": 45.0,
+   "done": {
+    "seen": "Yard full. The owner shows certificates. The last one isn't countersigned."
+   },
+   "chance_after": 50.0
+  },
+  "B10": {
+   "question": "Are the warehouse operations actively dispatching goods to the named retailers, or is inventory sitting idle?",
+   "chance_before": 55.0,
+   "done": {
+    "seen": "Shop open and tidy. Fewer cartons than the stock list."
+   },
+   "chance_after": 85.0
+  }
+ },
+ "drafted_by_code": [
+  {
+   "borrower": "B08",
+   "limit": 4891,
+   "exit": false,
+   "evidence": [
+    "file",
+    "statement"
+   ],
+   "reason": "Room of 882 it has no sound use for; chance of stopping 25%.",
+   "cost_to_others": "None: below the new limit it owes the same",
+   "reverse": "Summit View PLC receipts dropping further to zero"
+  },
+  {
+   "borrower": "B04",
+   "limit": 5250,
+   "exit": false,
+   "evidence": [
+    "file",
+    "statement"
+   ],
+   "reason": "Room of 936 it has no sound use for; chance of stopping 15%.",
+   "cost_to_others": "None: below the new limit it owes the same",
+   "reverse": "City Water Works Agency resuming payments or school districts failing to advance funds."
+  },
+  {
+   "borrower": "B02",
+   "limit": 3515,
+   "exit": false,
+   "evidence": [
+    "file",
+    "statement"
+   ],
+   "reason": "Room of 1227 it has no sound use for; chance of stopping 45%.",
+   "cost_to_others": "None: below the new limit it owes the same",
+   "reverse": "Trieste Green Coffee paying the expected advance of 968"
+  },
+  {
+   "borrower": "B06",
+   "limit": 5051,
+   "exit": false,
+   "evidence": [
+    "file",
+    "market",
+    "statement",
+    "visit"
+   ],
+   "reason": "Room of 1959 it has no sound use for; chance of stopping 50%.",
+   "cost_to_others": "None: below the new limit it owes the same",
+   "reverse": "A full resumption of weekly payments from City Water Works Agency matching last year's levels."
+  },
+  {
+   "borrower": "B09",
+   "limit": 6495,
+   "exit": false,
+   "evidence": [
+    "file",
+    "statement"
+   ],
+   "reason": "Room of 1134 it has no sound use for; chance of stopping 45%.",
+   "cost_to_others": "None: below the new limit it owes the same",
+   "reverse": "Summit View Development payments returning to last year's level."
+  },
+  {
+   "borrower": "B10",
+   "limit": 7732,
+   "exit": false,
+   "evidence": [
+    "file",
+    "statement",
+    "visit"
+   ],
+   "reason": "Room of 722 it has no sound use for; chance of stopping 85%.",
+   "cost_to_others": "None: below the new limit it owes the same",
+   "reverse": "Independent verification that transactions with Bereket General Trading represent genuine arms-length wholesale volume rather than a liquidity loop."
+  },
+  {
+   "borrower": "B03",
+   "limit": 7079,
+   "exit": false,
+   "evidence": [
+    "file",
+    "market",
+    "statement"
+   ],
+   "reason": "Needs 15141 in all and owes 3093; chance of stopping 15%.",
+   "cost_to_others": "Money the desk then can't give B01, B05, B07",
+   "reverse": "Hamburg Coffee Importers demanding their advance back or cancelling orders"
+  }
+ ],
+ "worth_carrying": [
+  "B01",
+  "B02",
+  "B03",
+  "B04",
+  "B05",
+  "B06",
+  "B07",
+  "B08",
+  "B09",
+  "B10"
+ ],
+ "changed_by_chair": [
+  "B08",
+  "B04",
+  "B02",
+  "B06",
+  "B09",
+  "B10",
+  "B03"
+ ],
+ "chair": {
+  "limits": [
+   {
+    "borrower": "B08",
+    "limit": 4891,
+    "reason": "Room of 882 it has no sound use for; chance of stopping 25%.",
+    "evidence": [
+     "file",
+     "statement"
+    ],
+    "cost_to_others": "None",
+    "reverse": "Summit View PLC receipts dropping further to zero",
+    "exit": false
+   },
+   {
+    "borrower": "B04",
+    "limit": 5250,
+    "reason": "Room of 936 it has no sound use for; chance of stopping 15%.",
+    "evidence": [
+     "file",
+     "statement"
+    ],
+    "cost_to_others": "None",
+    "reverse": "City Water Works Agency resuming payments or school districts failing to advance funds.",
+    "exit": false
+   },
+   {
+    "borrower": "B02",
+    "limit": 3515,
+    "reason": "Room of 1227 it has no sound use for; chance of stopping 45%.",
+    "evidence": [
+     "file",
+     "statement"
+    ],
+    "cost_to_others": "None",
+    "reverse": "Trieste Green Coffee paying the expected advance of 968",
+    "exit": false
+   },
+   {
+    "borrower": "B06",
+    "limit": 5051,
+    "reason": "Room of 1959 it has no sound use for; chance of stopping 50%.",
+    "evidence": [
+     "file",
+     "market",
+     "statement",
+     "visit"
+    ],
+    "cost_to_others": "None",
+    "reverse": "A full resumption of weekly payments from City Water Works Agency matching last year's levels.",
+    "exit": false
+   },
+   {
+    "borrower": "B09",
+    "limit": 6495,
+    "reason": "Room of 1134 it has no sound use for; chance of stopping 45%.",
+    "evidence": [
+     "file",
+     "statement"
+    ],
+    "cost_to_others": "None",
+    "reverse": "Summit View Development payments returning to last year's level.",
+    "exit": false
+   },
+   {
+    "borrower": "B10",
+    "limit": 7732,
+    "reason": "Room of 722 it has no sound use for; chance of stopping 85%.",
+    "evidence": [
+     "file",
+     "statement",
+     "visit"
+    ],
+    "cost_to_others": "None",
+    "reverse": "Independent verification that transactions with Bereket General Trading represent genuine arms-length wholesale volume rather than a liquidity loop.",
+    "exit": false
+   },
+   {
+    "borrower": "B03",
+    "limit": 7079,
+    "reason": "Needs 15141 in all and owes 3093; chance of stopping 15%.",
+    "evidence": [
+     "file",
+     "market",
+     "statement"
+    ],
+    "cost_to_others": "None",
+    "reverse": "Hamburg Coffee Importers demanding their advance back or cancelling orders",
+    "exit": false
+   }
+  ],
+  "security": [],
+  "chances": {},
+  "week_note": "Free funds are negative at -3910. We accept DRAFT reductions on unused room to bring exposure within funds. Season ahead for B03 is funded securely with a confirmed buyer advance. B10 remains high risk at 85% chance of stopping due to circular transactions."
+ },
+ "corrected_by_checks": [],
+ "moves": [
+  {
+   "borrower": "B02",
+   "from": 4742,
+   "to": 3515,
+   "harsh": false,
+   "reason": "Room of 1227 it has no sound use for; chance of stopping 45%.",
+   "evidence": [
+    "file",
+    "statement"
+   ],
+   "cost_to_others": "None",
+   "reverse": "Trieste Green Coffee paying the expected advance of 968",
+   "result": {
+    "done": {
+     "borrower": "B02",
+     "limit": 3515,
+     "ok": true,
+     "unallocated": -2683
+    }
+   }
+  },
+  {
+   "borrower": "B04",
+   "from": 6186,
+   "to": 5250,
+   "harsh": false,
+   "reason": "Room of 936 it has no sound use for; chance of stopping 15%.",
+   "evidence": [
+    "file",
+    "statement"
+   ],
+   "cost_to_others": "None",
+   "reverse": "City Water Works Agency resuming payments or school districts failing to advance funds.",
+   "result": {
+    "done": {
+     "borrower": "B04",
+     "limit": 5250,
+     "ok": true,
+     "unallocated": -1747
+    }
+   }
+  },
+  {
+   "borrower": "B06",
+   "from": 7010,
+   "to": 5051,
+   "harsh": false,
+   "reason": "Room of 1959 it has no sound use for; chance of stopping 50%.",
+   "evidence": [
+    "file",
+    "market",
+    "statement",
+    "visit"
+   ],
+   "cost_to_others": "None",
+   "reverse": "A full resumption of weekly payments from City Water Works Agency matching last year's levels.",
+   "result": {
+    "done": {
+     "borrower": "B06",
+     "limit": 5051,
+     "ok": true,
+     "unallocated": 212
+    }
+   }
+  },
+  {
+   "borrower": "B08",
+   "from": 5773,
+   "to": 4891,
+   "harsh": false,
+   "reason": "Room of 882 it has no sound use for; chance of stopping 25%.",
+   "evidence": [
+    "file",
+    "statement"
+   ],
+   "cost_to_others": "None",
+   "reverse": "Summit View PLC receipts dropping further to zero",
+   "result": {
+    "done": {
+     "borrower": "B08",
+     "limit": 4891,
+     "ok": true,
+     "unallocated": 1094
+    }
+   }
+  },
+  {
+   "borrower": "B09",
+   "from": 7629,
+   "to": 6495,
+   "harsh": false,
+   "reason": "Room of 1134 it has no sound use for; chance of stopping 45%.",
+   "evidence": [
+    "file",
+    "statement"
+   ],
+   "cost_to_others": "None",
+   "reverse": "Summit View Development payments returning to last year's level.",
+   "result": {
+    "done": {
+     "borrower": "B09",
+     "limit": 6495,
+     "ok": true,
+     "unallocated": 2228
+    }
+   }
+  },
+  {
+   "borrower": "B10",
+   "from": 8454,
+   "to": 7732,
+   "harsh": false,
+   "reason": "Room of 722 it has no sound use for; chance of stopping 85%.",
+   "evidence": [
+    "file",
+    "statement",
+    "visit"
+   ],
+   "cost_to_others": "None",
+   "reverse": "Independent verification that transactions with Bereket General Trading represent genuine arms-length wholesale volume rather than a liquidity loop.",
+   "result": {
+    "done": {
+     "borrower": "B10",
+     "limit": 7732,
+     "ok": true,
+     "unallocated": 2950
+    }
+   }
+  },
+  {
+   "borrower": "B03",
+   "from": 4742,
+   "to": 7079,
+   "harsh": false,
+   "reason": "Needs 15141 in all and owes 3093; chance of stopping 15%.",
+   "evidence": [
+    "file",
+    "market",
+    "statement"
+   ],
+   "cost_to_others": "None",
+   "reverse": "Hamburg Coffee Importers demanding their advance back or cancelling orders",
+   "result": {
+    "done": {
+     "borrower": "B03",
+     "limit": 7079,
+     "ok": true,
+     "unallocated": 613
+    }
+   }
+  }
+ ],
+ "chances": {
+  "B01": 5,
+  "B04": 15,
+  "B03": 15,
+  "B02": 45,
+  "B07": 25,
+  "B05": 5,
+  "B06": 50,
+  "B10": 85,
+  "B09": 45,
+  "B08": 25
+ },
+ "outlook_filed": null,
+ "model_calls": [
+  {
+   "part": "page reader",
+   "model": "gemini-3.5-flash-lite",
+   "tokens_in": 1231,
+   "tokens_out": 617,
+   "cost_usd": 0.0019118,
+   "ms": 3581
+  },
+  {
+   "part": "analyst B01",
+   "model": "gemini-3.5-flash-lite",
+   "tokens_in": 3107,
+   "tokens_out": 248,
+   "cost_usd": 0.0015520999999999998,
+   "ms": 2504
+  },
+  {
+   "part": "analyst B04",
+   "model": "gemini-3.5-flash-lite",
+   "tokens_in": 2963,
+   "tokens_out": 211,
+   "cost_usd": 0.0014164000000000002,
+   "ms": 3046
+  },
+  {
+   "part": "analyst B03",
+   "model": "gemini-3.5-flash-lite",
+   "tokens_in": 2700,
+   "tokens_out": 190,
+   "cost_usd": 0.001285,
+   "ms": 3087
+  },
+  {
+   "part": "analyst B02",
+   "model": "gemini-3.5-flash-lite",
+   "tokens_in": 2689,
+   "tokens_out": 252,
+   "cost_usd": 0.0014366999999999997,
+   "ms": 3702
+  },
+  {
+   "part": "analyst B07",
+   "model": "gemini-3.5-flash-lite",
+   "tokens_in": 2786,
+   "tokens_out": 334,
+   "cost_usd": 0.0016708,
+   "ms": 2651
+  },
+  {
+   "part": "analyst B05",
+   "model": "gemini-3.1-flash-lite",
+   "tokens_in": 2670,
+   "tokens_out": 263,
+   "cost_usd": null,
+   "ms": 1970,
+   "retried_after": "HTTPStatusError 503"
+  },
+  {
+   "part": "analyst B06",
+   "model": "gemini-3.1-flash-lite",
+   "tokens_in": 2801,
+   "tokens_out": 305,
+   "cost_usd": null,
+   "ms": 3736,
+   "retried_after": "HTTPStatusError 503"
+  },
+  {
+   "part": "analyst B10",
+   "model": "gemini-3.5-flash-lite",
+   "tokens_in": 2969,
+   "tokens_out": 213,
+   "cost_usd": 0.0014232,
+   "ms": 2815
+  },
+  {
+   "part": "analyst B09",
+   "model": "gemini-3.5-flash-lite",
+   "tokens_in": 2902,
+   "tokens_out": 187,
+   "cost_usd": 0.0013380999999999998,
+   "ms": 4831
+  },
+  {
+   "part": "analyst B08",
+   "model": "gemini-3.5-flash-lite",
+   "tokens_in": 2877,
+   "tokens_out": 175,
+   "cost_usd": 0.0013005999999999998,
+   "ms": 5530
+  },
+  {
+   "part": "analyst B10",
+   "model": "gemini-3.5-flash-lite",
+   "tokens_in": 3164,
+   "tokens_out": 209,
+   "cost_usd": 0.0014716999999999998,
+   "ms": 2511
+  },
+  {
+   "part": "analyst B06",
+   "model": "gemini-3.5-flash-lite",
+   "tokens_in": 3008,
+   "tokens_out": 253,
+   "cost_usd": 0.0015349,
+   "ms": 3143
+  },
+  {
+   "part": "chair",
+   "model": "gemini-3.5-flash-lite",
+   "tokens_in": 5546,
+   "tokens_out": 896,
+   "cost_usd": 0.0039038000000000002,
+   "ms": 2082
+  }
+ ],
+ "seconds": 56
+}
