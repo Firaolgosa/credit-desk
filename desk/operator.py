@@ -8,9 +8,14 @@ from .store import Store
 from .world import World, WorldError
 
 log = logging.getLogger("desk")
-VERSION = "0.2.0"
+VERSION = "0.5.0"
 OUTLOOK_WEEKS = (2, 6, 10)
 VISITS = 2                  # a week
+
+
+def world_key(world):
+    """Sim Hours sends the key to the run's tools as app_token (practice run 1, 1 Jan)."""
+    return next((world[k] for k in ("app_token", "operator_token", "token") if world.get(k)), None)
 
 
 class Desk:
@@ -31,8 +36,9 @@ class Desk:
 
     async def start_session(self, a):
         run, world = str(a.get("run_id") or ""), a.get("world") or {}
-        if not run or not world.get("mcp_url") or not (world.get("operator_token") or world.get("token")):
-            return {"accepted": False, "message": "run_id, world.mcp_url and world.operator_token are needed"}
+        if not run or not world.get("mcp_url") or not world_key(world):
+            log.error("session refused for run %r: world came with %s", run, sorted(world))     # names only, never values
+            return {"accepted": False, "message": "run_id, world.mcp_url and a world token are needed"}
         if self.store.open(run, a):
             self.write(run, "session.json", scrub({**a, "agent_version": VERSION, "models": (await self.describe({}))["models"]}))
             self.spawn(self.open_desk(run))
@@ -45,6 +51,15 @@ class Desk:
             return {**answer, "status": "ignored"}      # no such session
         if a.get("kind") not in (None, "tick"):
             return {**answer, "status": "ignored"}      # this desk works on ticks
+        if reading.is_over(None, a.get("payload")) and not self.store.stopped(run):
+            # The run closes as soon as this message is answered (practice run 2), so the valued desk is read before the answer.
+            if self.store.tick(run, event, a):
+                try:
+                    self.review(run, await asyncio.wait_for(self.world(run).call("credit_read_desk", attempts=3), 60))
+                except Exception as e:
+                    log.error("the valued desk could not be read: %r", e)
+                self.store.tick_state(run, event, "done")
+            return answer
         if self.store.tick(run, event, a):          # a repeat gets the same answer and starts nothing
             self.spawn(self.work(run))
         return answer
@@ -71,7 +86,7 @@ class Desk:
     # ---------------------------------------------------------------- plumbing
     def _world(self, run, body):
         w = body["world"]
-        return World(w["mcp_url"], w.get("operator_token") or w.get("token"), str(self.root / "run-data" / "logs"), run)
+        return World(w["mcp_url"], world_key(w), str(self.root / "run-data" / "logs"), run)
 
     def world(self, run):
         if run not in self.worlds:
@@ -119,6 +134,19 @@ class Desk:
             log.warning("%s %s: %s", tool, args, str(e.payload)[:200])
             return None
 
+    async def statement(self, run, b, week):
+        """Every row from week -59 to now, or None when the earlier weeks can't be read. The earlier weeks never change, so they are read once."""
+        before, now = reading.ranges(week)
+        old = self.store.recall(run, b, "rows")
+        if old is None:
+            got = await asyncio.gather(*[self.read(run, "credit_read_statement", borrower=b, from_week=a, to_week=z) for a, z in before])
+            if None in got:
+                return None
+            old = [r for g in got for r in reading.rows(g)]
+            self.store.keep(run, b, "rows", old, week)
+        got = await asyncio.gather(*[self.read(run, "credit_read_statement", borrower=b, from_week=a, to_week=z) for a, z in now])
+        return [tuple(r) for r in old] + [r for g in got for r in reading.rows(g)]
+
     async def read_book(self, run):
         """The desk as numbers. Polls while the books are being prepared."""
         raw = None
@@ -146,6 +174,7 @@ class Desk:
     # ---------------------------------------------------------------- the week
     async def work(self, run):
         async with self.locks.setdefault(run, asyncio.Lock()):
+            tries = {}
             while (todo := self.store.waiting(run)) and not self.store.stopped(run):
                 for t in todo[:-1]:                 # a newer week is open: the older one can't be decided any more
                     self.store.tick_state(run, t["event_id"], "superseded")
@@ -155,6 +184,9 @@ class Desk:
                     self.store.tick_state(run, t["event_id"], "done")
                 except Exception as e:
                     log.exception("week failed")
+                    tries[t["event_id"]] = tries.get(t["event_id"], 0) + 1
+                    if tries[t["event_id"]] < 3:        # the week is still open: work it again, no write is repeated
+                        await asyncio.sleep(self.ready_s); continue
                     self.store.tick_state(run, t["event_id"], "failed")
                     self.write(run, f"failed-{t['event_id'][:40].replace('/', '_')}.json", {"error": repr(e)})
 
@@ -176,8 +208,17 @@ class Desk:
 
         # 1. read, all at once
         market, *pages = await asyncio.gather(*[self.read(run, "credit_read_page", page=p) for p in ("market", "handbook", "closed-files")])
-        got = await asyncio.gather(*[self.read(run, tool, borrower=b) for b in ids for tool in ("credit_read_file", "credit_read_statement")])
-        recs = {b: {"file": got[2 * i], "statement": got[2 * i + 1], "signals": reading.signals(got[2 * i + 1])} for i, b in enumerate(ids)}
+        files = await asyncio.gather(*[self.read(run, "credit_read_file", borrower=b) for b in ids])
+        rows = dict(zip(ids, await asyncio.gather(*[self.statement(run, b, week) for b in ids])))
+        blind = [b for b in ids if rows[b] is None]
+        by_name = {n.lower(): b for b, n in book.names.items()}
+        links = reading.links({b: r or [] for b, r in rows.items()}, by_name, week)
+        facts = {b: reading.facts(rows[b], week, book.drawn[b], book.limit[b]) for b in ids}
+        season = {b: f[1].get("season_need", 0) for b, f in facts.items()}
+        drawn = self.store.recall(run, "desk", "drawn", {})
+        drawn[str(week)] = dict(book.drawn); self.store.keep(run, "desk", "drawn", drawn, week)
+        recs = {b: {"file": files[i], "statement": None if rows[b] is None else reading.ledger(rows[b], week, by_name), "links": links[b], "facts": facts[b][0],
+                    "desk": {"limit": book.limit[b], "drawn": book.drawn[b], "drawn_by_week": {w: d.get(b) for w, d in drawn.items()}, **book.info.get(b, {})}} for i, b in enumerate(ids)}
         self.write(run, f"raw/week-{week:02d}.json", {"tick": tick, "desk": raw, "market": market, "pages": pages if week <= 1 else None, "records": recs})
 
         # 2. the two long pages, once a quarter
@@ -197,14 +238,15 @@ class Desk:
             async with self.at_once:
                 try:
                     n, u = await parts.analyse(self.chat, b, recs[b], guide, market, self.store.recall(run, b, "note"), self.store.recall(run, b, "visits"), left(share))
-                    n["evidence"] = rules.held(n["evidence"], self.store.recall(run, b, "visits"))
+                    n["evidence"] = [e for e in rules.held(n["evidence"], self.store.recall(run, b, "visits")) if e != "statement" or b not in blind]
                     usage.append({"part": f"analyst {b}", **u}); notes[b] = n
                     self.store.keep(run, b, "note", n, week)
                 except Exception as e:
                     log.warning("analyst %s: %s", b, e); stale.append(b)
                     if old := self.store.recall(run, b, "note"):
                         notes.setdefault(b, old)
-        await asyncio.gather(*[one(b, .6) for b in ids])
+        await asyncio.gather(*[one(b, .6) for b in ids if b not in book.gone])
+        value = {b: rules.number((f or {}).get("valued_last_year")) for b, f in zip(ids, files) if isinstance(f, dict)}
 
         # 4. two visits, then the visited borrowers are judged again
         visits = {}
@@ -221,32 +263,46 @@ class Desk:
 
         # 5. the chair decides; without an answer nothing changes
         history, secured = self.store.recall(run, "desk", "history", []), self.store.recall(run, "desk", "secured", [])
+        chance = lambda b: notes[b]["chance"]
+        carry = {b for b in notes if rules.worth_carrying(chance(b), value.get(b), book.drawn[b], -facts[b][1].get("pace", 0) * 13)}
+        drafted = rules.draft(book, notes, {b: f[1] for b, f in facts.items()}, value, carry)
         try:
-            plan, u = await parts.allocate(self.chat, book, notes, guide, history[-3:], secured, left()); usage.append({"part": "chair", **u})
+            plan, u = await parts.allocate(self.chat, book, notes, guide, history[-3:], secured, left(), links, value, {b: f[1] for b, f in facts.items()}, drafted); usage.append({"part": "chair", **u})
         except Exception as e:
-            log.warning("chair: %s", e); plan = {"limits": [], "security": [], "chances": {}, "week_note": f"no decision: {e}"[:200]}
+            log.warning("chair: %s", e); plan = {"limits": [], "security": [], "chances": {}, "week_note": f"no chair, the drafted plan stands: {e}"[:200]}
+        changed = [w.get("borrower") for w in plan["limits"]]
+        plan["limits"], over = rules.merge(book, drafted, plan["limits"], {b: plan["chances"].get(b, n["chance"]) for b, n in notes.items()}, carry)
         for w in plan["limits"]:
             w["evidence"] = rules.held(w.get("evidence"), self.store.recall(run, str(w.get("borrower")), "visits"))
+        unread = [w for w in plan["limits"] if w.get("borrower") in blind]      # practice run 2, week 1: no statement could be read, and every limit was cut
+        plan["limits"] = [w for w in plan["limits"] if w not in unread]
         chances = {b: round(min(97, max(3, plan["chances"].get(b, notes[b]["chance"])))) for b in notes}
+        chances.update({b: 100 for b in book.gone})
+        harsh = self.store.recall(run, "desk", "harsh", [])                      # the week of each harsh step so far
 
         # 6. checks and writes: cuts first, then a fresh reading, then raises
-        moves, fixes = await self.apply(run, book, plan["limits"], chances, opened, {b: n["need"] for b, n in notes.items()})
+        moves, fixes = await self.apply(run, book, plan["limits"], chances, opened, {b: n["need"] for b, n in notes.items()}, rules.HARSH_FREE - sum(week - w < 4 for w in harsh), season, carry)
+        fixes += over + [{"borrower": w.get("borrower"), "asked": w.get("limit"), "given": None, "rule": "its statement could not be read, so its limit stays"} for w in unread]
+        harsh += [week for m in moves if m["harsh"] and "done" in m["result"]]
         for s in plan["security"][:2]:
             b = s.get("borrower")
-            if b in book.limit and b not in secured:
+            if b in book.limit and b not in secured and b not in book.gone and b not in blind:
+                if sum(week - w < 4 for w in harsh) >= rules.HARSH_FREE:
+                    fixes.append({"borrower": b, "asked": "security", "given": None, "rule": "a third harsh step in four weeks costs the desk funds"}); continue
                 r = await self.do(run, f"security:{b}", "credit_ask_security", borrower=b, reason=str(s.get("reason") or "")[:400])
                 s["result"] = r
                 if "done" in r:
-                    secured.append(b); self.store.keep(run, "desk", "secured", secured, week)
+                    secured.append(b); harsh.append(week); self.store.keep(run, "desk", "secured", secured, week)
+        self.store.keep(run, "desk", "harsh", harsh, week)
         filed = await self.file_outlook(run, week, chances)
         line = {"week": week, "moves": [{k: m[k] for k in ("borrower", "from", "to")} for m in moves if "done" in m["result"]], "note": plan["week_note"]}
         self.store.keep(run, "desk", "history", (history + [line])[-13:], week)
         self.write(run, f"week-{week:02d}.json", {
             "week": week, "version": VERSION, "names": book.names, "funds": book.funds, "in_use_at_open": book.total(), "central_bank_limit": book.cap, "groups": sorted({tuple(sorted(g)) for g in book.groups}),
-            "over_central_bank_limit": rules.over_cap(book), "limits_at_open": book.limit, "drawn_at_open": book.drawn, "notes": notes, "notes_from_last_week": stale, "visits": visits,
-            "chair": plan, "corrected_by_checks": fixes, "moves": moves, "chances": chances, "outlook_filed": filed, "model_calls": usage, "seconds": round(time.time() - t0)})
+            "over_central_bank_limit": rules.over_cap(book), "desk_page": book.info, "links": links, "facts": {b: f[0] for b, f in facts.items()}, "unread_statements": blind, "harsh_steps_weeks": harsh, "limits_at_open": book.limit, "drawn_at_open": book.drawn, "notes": notes, "notes_from_last_week": stale, "visits": visits,
+            "drafted_by_code": drafted, "worth_carrying": sorted(carry), "changed_by_chair": changed, "chair": plan, "corrected_by_checks": fixes, "moves": moves, "chances": chances, "outlook_filed": filed, "model_calls": usage, "seconds": round(time.time() - t0)})
 
-    async def apply(self, run, book, wanted, chances, opened, needs):
+    async def apply(self, run, book, wanted, chances, opened, needs, harsh_left=None, season=None, carry=()):
         moves, fixes, by = [], [], {w.get("borrower"): w for w in wanted}
 
         async def send(b, old, new, w):
@@ -254,7 +310,7 @@ class Desk:
             moves.append({"borrower": b, "from": old, "to": new, "harsh": rules.is_harsh(opened.get(b, old), book.drawn[b], new),
                           **{k: w.get(k) for k in ("reason", "evidence", "cost_to_others", "reverse")}, "result": r})
         cuts = [w for w in wanted if (rules.number(w.get("limit")) or 0) < book.limit.get(w.get("borrower"), 0)]
-        allowed, f = rules.check(book, cuts, chances, opened); fixes += f
+        allowed, f = rules.check(book, cuts, chances, opened, harsh_left); fixes += f
         trimmed = rules.trim(book, {**book.limit, **allowed}, chances, needs)
         fixes += [{"borrower": b, "asked": allowed.get(b, book.limit[b]), "given": v, "rule": "over the funds or the central bank's limit: unused room taken back"} for b, v in trimmed.items()]
         for b, v in {**allowed, **trimmed}.items():
@@ -265,7 +321,7 @@ class Desk:
             if not now:
                 return moves, fixes + [{"rule": "no fresh reading, so no raise"}]
             now.funds, now.cap, now.groups, now.week = now.funds or book.funds, now.cap or book.cap, now.groups + book.groups, book.week
-            allowed, f = rules.check(now, rest, chances, opened); fixes += f
+            allowed, f = rules.check(now, rest, chances, opened, season=season, carry=carry); fixes += f
             for b, v in allowed.items():
                 await send(b, now.limit[b], v, by[b])
         return moves, fixes
