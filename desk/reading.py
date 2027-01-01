@@ -249,7 +249,12 @@ def facts(rs, week, drawn, limit, sector="", desk_ids=()):
             out.append(f"WHOLE LOTS: one purchase takes about {lot}. Its room under the limit is {round(limit - drawn)}" + (": TOO LITTLE for one, so it skips the purchase and the sale; debt that falls for this reason is no sign that it needs less" if limit - drawn < lot else ""))
             if weekly or any(week <= w + YEAR <= week + 2 for w, d, who, x in rs if d == "out" and (d, who) not in steady):
                 soon = max(soon, lot)
-    return out, {"season_need": round(drawn + dip), "soon": round(drawn + soon), "lot": lot, "pace": round(pace), "dip": dip, "no_advance": bool(lots and unpaid),
+    # An oil buyer that has skipped for some weeks is still one. Practice run 9: its purchases were gone from the last weeks, its room was worked out as nobody's, and it stopped
+    steady_buy = [x for w, d, who, x in rs if lots and d == "out" and w < 1 and not re.search(r"wage|rent|pack", who, re.I)]
+    weekly_buyer = len(steady_buy) >= 40
+    if weekly_buyer:
+        lot = max(lot, round(.22 * sorted(steady_buy)[len(steady_buy) // 2]))      # what a purchase leaves it short: 300 on 1,400 in runs 2 to 9
+    return out, {"season_need": round(drawn + dip), "soon": round(drawn + soon), "lot": lot, "pace": round(pace), "last": round(net(now, now)), "dip": dip, "no_advance": bool(lots and unpaid and not weekly_buyer), "weekly_buyer": weekly_buyer,
                  "shown": round(drawn + max(dip, lot) + 6 * max(0, -pace))}        # the most the statement gives a reason for
 
 

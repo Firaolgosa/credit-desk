@@ -244,33 +244,50 @@ def reserve(book, notes, sums=None, value=None, carry=()):
         left = 26 - week if week >= 10 else 13 - week              # the quarter; from week 10 also the weeks the book stands
         if g(b, "step"):
             asks = max(D[b], notes[b].get("need") or 0)
-            t = min(max(asks, D[b]), 1.25 * max(D[b], L[b])) if sums[b]["step"] == "proven" else max(L[b], D[b]) * (1 + TRIAL if sums[b]["step"] == "ask" and week <= 8 else 1)
+            # once its new trade pays more than it spends it needs no further step: in practice run 7 B05 held 1,950 it didn't use while B04 was a week from stopping
+            t = D[b] + .03 * D[b] if sums[b]["step"] == "proven" and max(g(b, "pace"), g(b, "last")) > 0 and week >= 6 else min(max(asks, D[b]), 1.25 * max(D[b], L[b])) if sums[b]["step"] == "proven" else max(L[b], D[b]) * (1 + TRIAL if sums[b]["step"] == "ask" and week <= 8 else 1)
         elif coffee:
             t = D[b] + max(lot[b], min(600, drift[b] * (26 - week if week >= 9 else 3)) if drift[b] < 60 else 0)
         elif lot[b]:                                               # an oil buyer: room for its week, and for a dearer one
-            t = max(D[b] + 1.5 * lot[b], min(L[b], 1.03 * g(b, "season_need")))
+            # Its debt falls when it skips a purchase, which is no sign that it needs less. In every practice quarter to run 9 the desk followed the debt down and it skipped
+            # the next one too: in run 8 it bought in six weeks of thirteen. So the room is measured from the most it has owed this quarter
+            t = max(D[b], g(b, "peak")) + 1.5 * lot[b]
         elif g(b, "dip") > .2 * D[b]:                              # a season or a slow payer: last year shows how deep it goes
             # at the very top its suppliers wait two or three weeks, as they did in practice runs 3 to 5 without harm; the rest of that money carries another's season
             t = .92 * g(b, "season_need") if week < 10 else 1.03 * g(b, "season_need")
         else:
             t = D[b] + max(g(b, "dip"), min(.25 * D[b], drift[b] * left)) + g(b, "hub")
-            t = max(t, min(L[b], 1.25 * D[b]))                     # no reason to take it, and it can't be given back once the desk is over its funds
-        if week >= 10:
-            t = max(t, D[b] + min(g(b, "tail"), .3 * D[b]))
+            t = max(t, min(L[b], 1.25 * D[b]) if week < 10 else t)     # no reason to take it, and it can't be given back once the desk is over its funds
+        # The 13 weeks the book stands, at the pace its debt really grows. The statement alone misleads: in practice run 9 the wholesaler's debt fell by 400 a week while
+        # its weeks looked 370 short. One whose suppliers already wait is held by its limit, so there the statement's ordinary week counts
+        if week >= 10 and not lot[b]:
+            waits = number((book.info.get(b) or {}).get("suppliers_waiting")) or 0
+            rate = g(b, "tail") / 14 if waits > 0 else min(max(0, g(b, "grew")), drift[b])
+            calm = D[b] + min(.35 * D[b], rate * (26 - week))
+            t = max(calm, 1.03 * g(b, "season_need")) if g(b, "dip") > .2 * D[b] else calm + g(b, "hub") * (g(b, "grew") > 0) if not g(b, "step") or rate == 0 else max(t, calm)
+        if week >= 12:
+            t = max(t, D[b] + max(200, .03 * D[b]))                # these limits stand for 13 weeks with nobody to correct them
         target[b] = int(max(D[b], t))
-    worth = lambda b: (.5 * (value.get(b) or 0) if lot[b] > .15 * L[b] else (value.get(b) or 0) + LOSS * D[b]) * (1 - chance(b) / 100)
+    # a coffee exporter short of room skips its season and lives: at stake is up to two thirds of its worth. An oil buyer that can't buy stops in the end (practice run 9)
+    worth = lambda b: (.67 * (value.get(b) or 0) if lot[b] and not g(b, "weekly_buyer") else (value.get(b) or 0) + LOSS * D[b]) * (1 - chance(b) / 100)
     rank = lambda b: worth(b) / max(50, target[b] - D[b])
-    new = {**L, **{b: min(L[b], D[b]) if L[b] > D[b] else L[b] for b in lost}}
+    # One that can't recover loses its spare room, then 3% a week, which the handbook doesn't count as harsh. It keeps borrowing until five weeks over the limit, so the
+    # sooner they start the less it owes. Practice run 7: two such borrowers grew by 3,600 after the verdict, and in week 9 the desk was 740 short of saving a wholesaler
+    new = {**L, **{b: D[b] if L[b] > D[b] else _up(L[b] * (1 - HARSH)) if week < 13 else L[b] for b in lost}}
     free = funds - sum(D[b] for b in L)                            # what nobody owes yet
     if free < 0:                                                   # over the funds whatever is cut: no limit can rise, so nothing is taken from a sound one
         given = {b: L[b] for b in keep}
     else:
         given = {b: D[b] for b in keep}                            # a limit at what is owed uses no more funds and starts the five-week count again
-        soon = {b: min(target[b], int(D[b] + max(g(b, "soon") - D[b], 0)) if not lot[b] else target[b] if lot[b] <= .15 * L[b] else D[b]) for b in keep}
+        soon = {b: min(target[b], int(D[b] + max(g(b, "soon") - D[b], 0)) if not lot[b] else int(D[b] + 1.5 * lot[b]) if lot[b] <= .15 * L[b] else D[b]) for b in keep}
         # a season still to come: half of it first, whatever else is short, because it can't be given once the desk is over its funds
         # and the rest for a borrower whose new trade already pays: practice run 4 lost B04, owing 9,643, in the week its new customers began
         half = {b: target[b] if g(b, "step") == "proven" else int(D[b] + .5 * (target[b] - D[b])) if g(b, "dip") > D[b] and not lot[b] and not g(b, "no_advance") and week < 10 else D[b] for b in keep}
-        for stage in (half, soon, target):
+        # Over the limit, with no large payment due: room for what it owes and the week ahead. The weeks are counted at the close, so a limit at
+        # what is owed today resets nothing for one still growing (practice run 7: B07 was raised to its debt in weeks 6 and 7 and the count ran on)
+        rescue = {b: int(D[b] + max(1.3 * drift[b], .06 * D[b])) if weeks_over(b) >= 1 and g(b, "dip") <= .2 * D[b] or weeks_over(b) >= 4 else D[b] for b in keep}
+        target = {b: max(target[b], rescue[b]) for b in keep}
+        for stage in (rescue, half, soon, target):
             for b in sorted(keep, key=rank, reverse=True):
                 want = min(stage[b], int(L[b] * (1 + MAX_RAISE)) if stage[b] > L[b] * (1 + MAX_RAISE) and not g(b, "dip") else stage[b])
                 if book.cap is not None:
@@ -335,7 +352,8 @@ def merge(book, drafted, chair, chances, carry=()):
     for w in sorted(own, key=lambda w: -chances.get(w["borrower"], 50)):
         b = w["borrower"]
         likely = chances.get(b, 50) >= TRIAL_BELOW and b not in carry
-        if number(w["limit"]) > base[b] and (likely or number(w["limit"]) <= book.limit[b] and over() > 0):      # a true raise is measured by check()
+        # the chair may add only money the plan left free. Practice run 9, weeks 4 and 5: it raised a coffee exporter past the plan and B04, whose new trade already paid, was refused for want of funds
+        if number(w["limit"]) > base[b] and (likely or over() > 0):
             fits = base[b] if likely else max(base[b], int(number(w["limit"]) - over()))
             notes.append({"borrower": b, "asked": w["limit"], "given": fits, "rule": "the chair's extra room for one likely to stop" if likely else "the chair's change doesn't fit the funds"})
             plan[b] = {**w, "limit": fits} if fits > base[b] else next((d for d in drafted if d["borrower"] == b), {**w, "limit": book.limit[b]})

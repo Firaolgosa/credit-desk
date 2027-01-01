@@ -8,7 +8,7 @@ from .store import Store
 from .world import World, WorldError
 
 log = logging.getLogger("desk")
-VERSION = "0.9.0"
+VERSION = "0.9.2"
 OUTLOOK_WEEKS = (2, 6, 10)
 VISITS = 2                  # a week
 
@@ -287,8 +287,13 @@ class Desk:
             if b in facts and facts[b][1]:
                 facts[b][1]["hub"] = round(shaky)
         for b in facts:                                 # the most it has owed this quarter: what its trade takes at the top of its round
+            past = drawn.get(str(week - 3)) or {}
+            facts[b][1]["grew"] = round((book.drawn[b] - past[b]) / 3) if past.get(b) is not None else 0      # a week, over the last three
             facts[b][1]["peak"] = max([book.drawn[b]] + [d[b] for d in drawn.values() if d.get(b) is not None])
         season = {b: max(season[b], facts[b][1].get("soon", 0), book.drawn[b] + facts[b][1].get("hub", 0), 1.03 * season[b]) for b in facts}
+        for b in facts:                                 # an oil buyer's room can come back in one step to where it was
+            if facts[b][1].get("weekly_buyer"):
+                season[b] = max(season[b], facts[b][1]["peak"] + 1.5 * facts[b][1]["lot"])
         drafted, set_aside = rules.reserve(book, notes, {b: f[1] for b, f in facts.items()}, value, carry)
         try:
             plan, u = await parts.allocate(self.chat, book, notes, guide, history[-3:], secured, left(), links, value, {b: f[1] for b, f in facts.items()}, drafted); usage.append({"part": "chair", **u})

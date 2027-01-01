@@ -1,6 +1,6 @@
 # Credit desk
 
-An operator agent (`operator@1.0.0`) that runs Debre Selam Bank's business credit desk for one quarter in Sim Hours.
+An operator agent (`operator@1.1.0`) that runs Debre Selam Bank's business credit desk for one quarter in Sim Hours.
 
 ## Start it
 
@@ -10,7 +10,7 @@ cp .env.example .env      # then fill it in
 .venv/bin/python run.py
 ```
 
-It connects out to Sim Hours through the relay, so it needs no public address. Keep one copy running for the whole quarter. A restart picks up where it stopped.
+It connects out to Sim Hours through the relay, so it needs no public address. Keep one copy running for the whole quarter, with the laptop open and online: a closed lid cost practice run 6. A restart picks up where it stopped.
 
 ```bash
 .venv/bin/python -m pytest -q                                          # tests: a made-up desk and a made-up model
@@ -22,8 +22,8 @@ It connects out to Sim Hours through the relay, so it needs no public address. K
 
 - `desk/operator.py`: the front door and the week's work
 - `desk/parts.py`: the model parts and what each one sees
-- `desk/rules.py`: funds, central bank's limit, size of one move
-- `desk/reading.py`: turns the desk's answers into figures
+- `desk/reading.py`: turns the desk's answers into figures, compares them with last year, and says what the account alone settles
+- `desk/rules.py`: the weekly plan (`reserve`), and the checks: funds, central bank's limit, size of one move
 - `desk/store.py`: what survives a restart
 - [CREDIT_POLICY.md](CREDIT_POLICY.md) is read by the chair every week, so changing it changes the desk
 - [DESIGN.md](DESIGN.md), [RESULTS.md](RESULTS.md), [LESSONS.md](LESSONS.md)
@@ -41,6 +41,9 @@ It connects out to Sim Hours through the relay, so it needs no public address. K
 | Same owners count together under the central bank's limit | `test_owners_are_counted_together`, `test_owners_come_from_the_file_and_join_a_group` |
 | Size of one move | `test_raise_is_cut_to_the_size_of_one_move`, `test_an_exit_is_allowed_but_not_all_at_once` |
 | A raise can't rest on a visit that never happened | `test_a_raise_resting_on_an_invented_visit_is_refused` |
+| A sound borrower's peak is set aside while limits can still rise | `test_peaks_are_set_aside_while_limits_can_rise` |
+| A payer silent from the first week is told apart from a slow one | `test_a_payer_silent_from_the_first_week_settles_it` |
+| A borrower that can't recover is never cut harshly by the plan | `test_one_that_cannot_recover_loses_three_percent_a_week_and_never_harshly` |
 | Nothing is written after a stop, or twice after a restart | `test_after_a_stop_nothing_is_written`, `test_a_restart_finishes_the_open_tick_and_repeats_no_write` |
 
 The tests are in `tests/test_desk.py` and `tests/test_rules.py`.
