@@ -154,20 +154,28 @@ def draft(book, notes, sums=None, value=None, carry=()):
     live = [b for b in book.limit if b in notes and b not in book.gone]
     sound = [b for b in live if chance(b) < NO_RAISE_FROM]
     late = (book.week or 0) >= 12                      # what we leave stands for 13 more weeks
-    full = {b: int(max(book.drawn[b], 1.03 * (notes[b].get("need") or 0), sums.get(b, {}).get("soon", 0), sums.get(b, {}).get("season_need", 0) if late else 0)) for b in sound}
-    soon = {b: min(full[b], max(book.drawn[b], sums.get(b, {}).get("soon", 0))) for b in sound}
+    says = lambda b: min(1.03 * (notes[b].get("need") or 0), sums.get(b, {}).get("shown", 1e9)) + sums.get(b, {}).get("hub", 0)
+    lot = {b: sums.get(b, {}).get("lot", 0) for b in live}
+    full = {b: int(max(book.drawn[b], says(b), sums.get(b, {}).get("soon", 0), sums.get(b, {}).get("season_need", 0) if late else 0)) for b in sound}
+    soon = {b: min(full[b], max(book.drawn[b], sums.get(b, {}).get("soon", 0) + sums.get(b, {}).get("hub", 0))) for b in sound}
     keep = {b: book.drawn[b] if b not in sound else min(book.limit[b], full[b]) if book.limit[b] > book.drawn[b] else book.limit[b] for b in live}
     new = {**book.limit, **{b: min(book.limit[b], max(keep[b], book.drawn[b])) for b in live}}      # everything spare handed in
     left = (book.funds or 0) * (1 - RESERVE) - book.total(new)
-    worth = lambda b: (1 - chance(b) / 100) * ((value.get(b) or 0) + .6 * book.drawn[b] + 1) / max(1, full.get(b, 0) - book.limit[b])
+    left -= sum(5 * max(0, -sums.get(b, {}).get("pace", 0)) for b in live if b not in sound and b not in carry)     # they go over the limit whatever we say, until they stop
+    # kept alive, a borrower saves its worth and its debt; one that buys whole lots only skips purchases, which costs up to two thirds of its worth (handbook)
+    saves = lambda b: .67 * (value.get(b) or 0) if lot[b] else (value.get(b) or 0) + LOSS * book.drawn[b]
+    worth = lambda b: (1 - chance(b) / 100) * (saves(b) + 1) / max(1, full.get(b, 0) - book.limit[b])
 
     def give(b, to):
         nonlocal left
         cap = to if book.cap is None else min(to, int(book.cap - sum(book.use(x, new[x]) for x in book.group(b) if x != b)))
         more = min(cap - book.use(b, new[b]), int(left))
+        if lot.get(b) and more > 0 and b in full:      # whole lots or nothing: room for half a lot buys nothing
+            top = book.use(b, new[b]) + more
+            more = book.drawn[b] + int((top - book.drawn[b]) / lot[b]) * lot[b] - book.use(b, new[b]) if top < to else more
         if more > 0:
             new[b] = book.use(b, new[b]) + more; left -= more
-    trial = {b: book.drawn[b] + int(TRIAL * book.limit[b]) for b in live if b in carry and b not in sound}      # a small step at a time
+    trial = {b: book.drawn[b] + int(TRIAL * book.limit[b]) for b in live if b in carry and b not in sound and not lot[b]}      # a small step at a time
     for target, who in ((soon, sound), (trial, trial), (full, sound)):
         for b in sorted(who, key=worth if who is sound else chance, reverse=who is sound):
             give(b, target[b])
@@ -212,7 +220,7 @@ def merge(book, drafted, chair, chances, carry=()):
     return [plan[b] for b in dict.fromkeys(order)] + [w for w in chair if w not in own], notes
 
 
-def trim(book, limits, chances, needs=None):
+def trim(book, limits, chances, needs=None, raising=True):
     """What the chair left above the funds or the central bank's limit is taken from unused room: first room beyond what the analyst says
     the trade needs, the largest first; then the rest, the likeliest to stop first. Never below what is drawn, so never a harsh step."""
     out, needs = {}, needs or {}
@@ -230,7 +238,15 @@ def trim(book, limits, chances, needs=None):
         for g in {frozenset(book.group(b)) for b in limits}:
             take([b for b in limits if b in g], sum(book.use(b, now(b)) for b in g) - book.cap)
     if book.funds is not None:
-        take(list(limits), book.total({**limits, **out}) - book.funds)
+        over = book.total({**limits, **out}) - book.funds
+        # Over the funds no limit can rise, and that is all it costs (handbook). So room is taken only to let a raise through, and never a sound borrower's
+        # that it will need: in practice run 3 this cut B04 from 5,242 to 2,362 two weeks before its season, and B04 went over its limit.
+        room = {b: unused(b) if chances.get(b, 50) >= NO_RAISE_FROM else spare(b) for b in limits}
+        if raising and over > 0 and sum(room.values()) >= over:
+            for b in sorted(limits, key=lambda b: chances.get(b, 50), reverse=True):
+                cut = min(room[b], max(0, _up(over)))
+                if cut:
+                    out[b] = now(b) - cut; over -= cut
     return out
 
 

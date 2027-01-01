@@ -8,7 +8,7 @@ from .store import Store
 from .world import World, WorldError
 
 log = logging.getLogger("desk")
-VERSION = "0.5.0"
+VERSION = "0.6.0"
 OUTLOOK_WEEKS = (2, 6, 10)
 VISITS = 2                  # a week
 
@@ -213,7 +213,7 @@ class Desk:
         blind = [b for b in ids if rows[b] is None]
         by_name = {n.lower(): b for b, n in book.names.items()}
         links = reading.links({b: r or [] for b, r in rows.items()}, by_name, week)
-        facts = {b: reading.facts(rows[b], week, book.drawn[b], book.limit[b]) for b in ids}
+        facts = {b: reading.facts(rows[b], week, book.drawn[b], book.limit[b], book.info.get(b, {}).get("sector"), by_name) for b in ids}
         season = {b: f[1].get("season_need", 0) for b, f in facts.items()}
         drawn = self.store.recall(run, "desk", "drawn", {})
         drawn[str(week)] = dict(book.drawn); self.store.keep(run, "desk", "drawn", drawn, week)
@@ -265,6 +265,12 @@ class Desk:
         history, secured = self.store.recall(run, "desk", "history", []), self.store.recall(run, "desk", "secured", [])
         chance = lambda b: notes[b]["chance"]
         carry = {b for b in notes if rules.worth_carrying(chance(b), value.get(b), book.drawn[b], -facts[b][1].get("pace", 0) * 13)}
+        for b, who in reading.buyers({b: r or [] for b, r in rows.items()}, by_name, week).items():
+            # closed file 4: a buyer that stops leaves three weeks of deliveries unpaid
+            shaky = sum(3 * x * (1 if b2 in book.gone else chance(b2) / 100) for b2, x in who.items() if b2 in notes and chance(b2) >= rules.NO_RAISE_FROM)
+            if b in facts and facts[b][1]:
+                facts[b][1]["hub"] = round(shaky)
+        season = {b: max(season[b], facts[b][1].get("soon", 0), book.drawn[b] + facts[b][1].get("hub", 0)) for b in facts}
         drafted = rules.draft(book, notes, {b: f[1] for b, f in facts.items()}, value, carry)
         try:
             plan, u = await parts.allocate(self.chat, book, notes, guide, history[-3:], secured, left(), links, value, {b: f[1] for b, f in facts.items()}, drafted); usage.append({"part": "chair", **u})
@@ -281,7 +287,7 @@ class Desk:
         harsh = self.store.recall(run, "desk", "harsh", [])                      # the week of each harsh step so far
 
         # 6. checks and writes: cuts first, then a fresh reading, then raises
-        moves, fixes = await self.apply(run, book, plan["limits"], chances, opened, {b: n["need"] for b, n in notes.items()}, rules.HARSH_FREE - sum(week - w < 4 for w in harsh), season, carry)
+        moves, fixes = await self.apply(run, book, plan["limits"], chances, opened, {b: max(n["need"] or 0, facts[b][1].get("soon", 0), facts[b][1].get("season_need", 0)) for b, n in notes.items()}, rules.HARSH_FREE - sum(week - w < 4 for w in harsh), season, carry)
         fixes += over + [{"borrower": w.get("borrower"), "asked": w.get("limit"), "given": None, "rule": "its statement could not be read, so its limit stays"} for w in unread]
         harsh += [week for m in moves if m["harsh"] and "done" in m["result"]]
         for s in plan["security"][:2]:
@@ -311,7 +317,8 @@ class Desk:
                           **{k: w.get(k) for k in ("reason", "evidence", "cost_to_others", "reverse")}, "result": r})
         cuts = [w for w in wanted if (rules.number(w.get("limit")) or 0) < book.limit.get(w.get("borrower"), 0)]
         allowed, f = rules.check(book, cuts, chances, opened, harsh_left); fixes += f
-        trimmed = rules.trim(book, {**book.limit, **allowed}, chances, needs)
+        raising = any((rules.number(w.get("limit")) or 0) > book.limit.get(w.get("borrower"), 1e12) for w in wanted)
+        trimmed = rules.trim(book, {**book.limit, **allowed}, chances, needs, raising)
         fixes += [{"borrower": b, "asked": allowed.get(b, book.limit[b]), "given": v, "rule": "over the funds or the central bank's limit: unused room taken back"} for b, v in trimmed.items()]
         for b, v in {**allowed, **trimmed}.items():
             await send(b, book.limit[b], v, by.get(b) or {"reason": "The desk is over its funds or the central bank's limit; this room was unused.", "evidence": ["desk"]})

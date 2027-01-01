@@ -139,6 +139,8 @@ def ledger(rs, week, ids_by_name):
 
 
 YEAR = 52
+WHOLE_LOTS = re.compile(r"coffee|oil", re.I)     # handbook: these are bought in whole lots, and one that doesn't fit under the limit is skipped
+DEARER = 1.3                                      # a coffee lot cost 2,589 against 1,990 (practice run 2) and 2,461 against 1,902 (run 3)
 
 
 def _mean(rs, d, who, a, z):
@@ -157,7 +159,7 @@ def season(rs, week, last=26):
     return round(-low)
 
 
-def facts(rs, week, drawn, limit):
+def facts(rs, week, drawn, limit, sector="", desk_ids=()):
     """Comparisons a model gets wrong when it has to make them itself. Each line is arithmetic on the statement, never a judgement."""
     if not rs:
         return [], {}
@@ -175,7 +177,7 @@ def facts(rs, week, drawn, limit):
         m, b = _mean(rs, d, who, now - 3, now), _mean(rs, d, who, now - 15, now - 4)
         regular = len([w for w, _ in v if w > now - 16]) >= 6
         verb = "came in from" if d == "in" else "went out to"
-        if min(w for w, _ in v) >= 1:
+        if min(w for w, _ in v) >= 1 and who.lower() not in desk_ids:
             out.append(f"NEW since the quarter began: {round(sum(x for _, x in v))} {verb} {who}, first in week {min(w for w, _ in v)}")
         elif regular and b and abs(m / b - 1) >= .15:
             y = _mean(rs, d, who, now - 3 - YEAR, now - YEAR) if now - 3 - YEAR >= -59 else None
@@ -194,18 +196,23 @@ def facts(rs, week, drawn, limit):
                 out.append(f"ONE-OFF: {round(sum(x for _, x in new))} {verb} {who} in week {new[-1][0]}" + (f"; before that it was paid on weeks {', '.join(str(w) for w, _ in before[-8:])}" if before else ""))
             elif often or not ahead and v[-1][0] > now - 30:
                 out.append(f"STOPPED: nothing {verb} {who} since week {v[-1][0]}; before that {len(v)} payments of about {round(sum(x for _, x in v) / len(v))}." + share(d, who))
-        if d == "in" and ("out", who) in sides:
+        if d == "in" and ("out", who) in sides and who.lower() in desk_ids:
+            owed = sum(r[3] for r in rs if r[1:3] == ("out", who) and r[0] > now - 6)
+            if owed:
+                out.append(f"PAID LATE: its buyer {who} on our desk left {round(owed)} of what it bought unpaid in the last 6 weeks. These are real sales, not a circle; the trouble is the buyer's")
+        elif d == "in" and ("out", who) in sides:
             a, z = _mean(rs, "in", who, now - 7, now), _mean(rs, "out", who, now - 7, now)
             if a and z:
                 out.append(f"CIRCLE: {who} both pays it ({round(a)} a week) and is paid by it ({round(z)} a week); a year ago {round(_mean(rs, 'in', who, -59, -52))} and {round(_mean(rs, 'out', who, -59, -52))}. Without it {round(sum(r[3] for r in rs if r[1] == 'in' and r[2] != who and r[0] > now - 4) / 4)} a week comes in, against {round(sum(r[3] for r in rs if r[1] == 'in' and r[2] != who and r[0] <= -52) / 8)} a year ago")
     steady = {(d, who) for d, who in sides if len([1 for r in rs if r[1:3] == (d, who) and r[0] > now - 16]) >= 6}
     dip = season(rs, week)
-    dearer = 1                                      # this year's season purchases against last year's, once the first one is made
+    lots = WHOLE_LOTS.search(sector or "")
+    dearer = DEARER if lots and dip > drawn / 2 else 1      # this year's season purchases against last year's, once the first one is made
     for d, who in sides - steady:
         new = [x for w, dd, n, x in rs if (dd, n) == (d, who) and w >= 1]
         old = [x for w, dd, n, x in rs if (dd, n) == (d, who) and w < 1]
         if d == "out" and new and old and sum(new) > drawn / 10:
-            dearer = max(dearer, min(1.5, (sum(new) / len(new)) / (sum(old) / len(old))))
+            dearer = max(1, min(1.6, (sum(new) / len(new)) / (sum(old) / len(old))))
             out.append(f"SEASON UNDER WAY: {len(new)} purchases from {who} this quarter, {round(sum(new))} in all, about {round(sum(new) / len(new))} each against {round(sum(old) / len(old))} last year, when there were {len(old)}")
     dip = round(dip * dearer)
     odd = lambda d, a, z: [(w, who, x) for w, dd, who, x in rs if dd == d and a <= w <= z and (d, who) not in steady]
@@ -219,8 +226,29 @@ def facts(rs, week, drawn, limit):
         if was or has:
             out.append(f"ADVANCE: in the 6 weeks before last year's season purchases, {say(was) or 'nothing one-off'} came in. Before this year's: {say(has) or 'NOTHING, no buyer has paid in advance'}")
     out.append(f"If the same weeks go as they did a year ago, it will need up to {dip} more than it owes today, {round(drawn + dip)} in all")
-    soon = max(season(rs, week, week + 2), round(-3 * pace) if pace < 0 else 0)      # what the next three weeks may take
-    return out, {"season_need": round(drawn + dip), "soon": round(drawn + soon), "pace": round(pace), "dip": dip}
+    soon = max(round(season(rs, week, week + 2) * dearer), round(-3 * pace) if pace < 0 else 0)      # what the next three weeks may take
+    lot = 0
+    if lots:                                        # the largest purchase it makes at one go
+        weekly = [(who, x) for w, d, who, x in rs if d == "out" and w > now - 5 and not re.search(r"wage|rent|pack", who, re.I)]
+        ahead = [x * dearer for w, d, who, x in rs if d == "out" and (d, who) not in steady and week <= w + YEAR <= week + 8]
+        lot = round(1.05 * max([x for _, x in weekly] + ahead, default=0))
+        if lot:
+            out.append(f"WHOLE LOTS: one purchase takes about {lot}. Its room under the limit is {round(limit - drawn)}" + (": TOO LITTLE for one, so it skips the purchase and the sale; debt that falls for this reason is no sign that it needs less" if limit - drawn < lot else ""))
+            if weekly or any(week <= w + YEAR <= week + 2 for w, d, who, x in rs if d == "out" and (d, who) not in steady):
+                soon = max(soon, lot)
+    return out, {"season_need": round(drawn + dip), "soon": round(drawn + soon), "lot": lot, "pace": round(pace), "dip": dip,
+                 "shown": round(drawn + max(dip, lot) + 6 * max(0, -pace))}        # the most the statement gives a reason for
+
+
+def buyers(all_rows, ids_by_name, week):
+    """{borrower: {borrower that buys from it: a week's receipts, last year's pace}}"""
+    out = {}
+    for b, rs in all_rows.items():
+        for who in {r[2] for r in rs if r[1] == "in"}:
+            x = ids_by_name.get(who.lower())
+            if x and x != b:
+                out.setdefault(b, {})[x] = _mean(rs, "in", who, -59, 0)
+    return out
 
 
 def links(all_rows, ids_by_name, week):

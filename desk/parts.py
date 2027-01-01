@@ -92,6 +92,7 @@ async def allocate(chat, book, notes, guide, history, secured, budget, links=Non
               "Your work is what arithmetic can't see. Change a line, or add one, only for a reason in the records: an analyst's chance or need that its own figures don't support; "
               "two borrowers hit by the same trouble and judged differently; a supplier on our desk whose buyers are failing; a season whose money must arrive before its first purchase; a borrower named to lose room that it will need. "
               "A borrower owing more than its limit for five weeks stops trading, so holding one at what it owes ends it: DRAFT carries those of 40 or more in steps of a tenth where that is worth more than it risks. If you raise one, name who you take it from in the same answer. "
+              "Where one_lot is given, room above what is drawn is worth something only in whole lots. Over the funds no limit can rise, but room already given to a sound borrower costs nothing: leave it. "
               "A borrower that can't repay is not saved by more money; a sound one that waits for its payers may be. Before a cut, name who sells to that borrower or waits for it. "
               "A step below what is drawn and more than 3% under the old limit is harsh: set exit true only if you mean to end the relationship. "
               "Asking security goes on a public register that suppliers read, and they cut deliveries; it is worth about a tenth of what the borrower owes, and only if it stops. Ask it only of one at 75 or more. Changing nothing is a decision too.\n"
@@ -99,7 +100,8 @@ async def allocate(chat, book, notes, guide, history, secured, budget, links=Non
               "\"evidence\": [records, from file, statement, visit, market, closed-files, desk], \"cost_to_others\": who goes short or is hurt, \"reverse\": what would undo it, \"exit\": true|false}], "
               "\"security\": [{\"borrower\", \"reason\"}], \"chances\": {borrower id: percent, only where another borrower's trouble changes the analyst's figure}, \"week_note\": at most 60 words for next week}.")
     room = None if book.funds is None else round(book.funds - book.total())
-    rows = [{"id": b, "limit": book.limit[b], "drawn": book.drawn[b], "unused": max(0, book.limit[b] - book.drawn[b]), "group": sorted(book.group(b) - {b}), "secured": b in secured, "valued_last_year": (value or {}).get(b), "net_a_week": (sums or {}).get(b, {}).get("pace"), "same_weeks_last_year_took": (sums or {}).get(b, {}).get("dip"), "links": (links or {}).get(b, [])[:4],
+    rows = [{"id": b, "limit": book.limit[b], "drawn": book.drawn[b], "unused": max(0, book.limit[b] - book.drawn[b]), "group": sorted(book.group(b) - {b}), "secured": b in secured, "valued_last_year": (value or {}).get(b), "net_a_week": (sums or {}).get(b, {}).get("pace"), "same_weeks_last_year_took": (sums or {}).get(b, {}).get("dip"),
+             **{k: v for k, v in (("one_lot", (sums or {}).get(b, {}).get("lot")), ("its_shaky_buyers_may_leave_unpaid", (sums or {}).get(b, {}).get("hub"))) if v}, "links": (links or {}).get(b, [])[:4],
              **{k: v for k, v in book.info.get(b, {}).items() if k in ("weeks_over_limit", "suppliers_waiting", "status")},
              **{k: v for k, v in notes.get(b, {}).items() if k in ("chance", "kind", "need", "need_by_week", "why", "disagree", "evidence", "buys_from", "sells_to", "reverse")}} for b in book.limit]
     user = "\n\n".join(["POLICY\n" + text("CREDIT_POLICY.md", SIZES["policy"]), "LESSONS THAT CARRY OVER\n" + text("LESSONS.md", SIZES["lessons"]),
