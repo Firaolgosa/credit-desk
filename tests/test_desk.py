@@ -273,3 +273,22 @@ def test_the_valued_desk_is_read_before_the_last_message_is_answered(tmp_path):
         return out, (tmp_path / "runs/r1/outcome.json").exists()
     out, written = asyncio.run(go())
     assert out == {"event_id": "CD-END", "status": "accepted"} and written
+
+
+def test_a_statement_that_times_out_falls_back_on_the_last_good_copy(tmp_path):
+    """Practice run 11, week 5: the newest weeks timed out, and a contractor nobody paid any more looked sound again."""
+    import asyncio
+    w = FakeDesk()
+    d = desk(tmp_path, w, model([]))
+    seen = {"fail": False}
+
+    async def read(run, tool, **a):
+        if seen["fail"] and a["to_week"] >= 0:
+            return None
+        return {"rows": [f"{k}|in|Payer|{100 + k}" for k in range(a["from_week"], a["to_week"] + 1)]}
+    d.read = read
+    good = asyncio.run(d.statement("r1", "B05", 4))
+    seen["fail"] = True
+    later = asyncio.run(d.statement("r1", "B05", 5))
+    assert max(r[0] for r in good) >= 3 and sorted(later) == sorted(good)
+    assert asyncio.run(d.statement("r2", "B05", 5)) is None        # nothing good to fall back on: unread, and its limit stays

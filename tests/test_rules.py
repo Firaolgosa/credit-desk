@@ -214,7 +214,7 @@ def test_peaks_are_set_aside_while_limits_can_rise():
     plan, aside = rules.reserve(b, notes, s, {"B01": 2600, "B02": 1800, "B03": 2900})
     new = {**b.limit, **{w["borrower"]: w["limit"] for w in plan}}
     assert new["B01"] > 7000 and new["B02"] > 3000      # the contractor's peak and at least half the season
-    assert new["B03"] == 7200                           # one that can't recover keeps no room
+    assert new["B03"] == 5760                           # one that can't recover goes under the 7,200 it owes at once
     assert b.total(new) <= b.funds
 
 
@@ -242,12 +242,29 @@ def test_a_growing_borrower_over_its_limit_gets_the_week_ahead_too():
     assert next(w["limit"] for w in plan if w["borrower"] == "B01") >= 5600 + 600
 
 
-def test_one_that_cannot_recover_loses_three_percent_a_week_and_never_harshly():
+def test_one_that_cannot_recover_is_cut_hard_once_then_gently():
+    """From 0.9.4. The five weeks start at once, so it stops owing less and its money is back before the seasons peak."""
     rules, b, notes, s = _case()
     b.limit["B03"] = 7200
     plan, _ = rules.reserve(b, notes, s, {})
+    got, fixes = rules.check(b, plan, {x: n["chance"] for x, n in notes.items()}, None, 2)
+    assert got["B03"] == 5760 and rules.is_harsh(7200, 7200, got["B03"])
+    got, fixes = rules.check(b, plan, {x: n["chance"] for x, n in notes.items()}, None, 0)      # a third harsh step in four weeks costs the desk funds
+    assert not rules.is_harsh(7200, 7200, got["B03"])
+    b.limit["B03"], b.info["B03"] = 5760, {"weeks_over_limit": 1}
+    plan, _ = rules.reserve(b, notes, s, {})
     new = next(w["limit"] for w in plan if w["borrower"] == "B03")
-    assert new < 7200 and not rules.is_harsh(7200, 7200, new)
+    assert new < 5760 and not rules.is_harsh(5760, 7200, new)
+
+
+def test_a_growing_wholesaler_keeps_room_for_the_weeks_ahead():
+    """Practice runs 7 and 10: its room went to others in weeks 4 to 6, it couldn't be given back, and it stopped."""
+    rules, b, notes, s = _case()
+    b.week, b.funds, b.limit["B02"], b.drawn["B02"] = 5, 20100, 8800, 7000
+    s["B01"] = {"season_need": 6500, "dip": 2100, "soon": 6500, "pace": -540}
+    s["B02"] = {"season_need": 7000, "dip": 0, "soon": 7000, "pace": -400, "grew": 500}
+    plan, aside = rules.reserve(b, notes, s, {"B01": 2600, "B02": 3600})
+    assert aside["B02"] > 8000
 
 
 def test_the_chair_cannot_spend_what_the_plan_gave_another():
@@ -278,3 +295,14 @@ def test_the_chair_cant_cancel_what_the_plan_set_aside():
         assert [w["limit"] for w in plan if w["borrower"] == x] == [old + 50] and notes
     plan, _ = rules.merge(b, [], [{"borrower": x, "limit": old - 100}], {}, (), {x: old})       # a plan that holds still holds
     assert not plan
+
+
+def test_a_wholesaler_paid_late_by_others_comes_first():
+    """Practice run 11, week 6: its large need put it last by rank, and a smaller, calmer maker got the money."""
+    rules, b, notes, s = _case()
+    b.week, b.funds = 6, 19700
+    b.limit, b.drawn = {"B01": 5400, "B02": 10300, "B03": 5800}, {"B01": 5000, "B02": 8000, "B03": 5900}
+    s["B01"] = {"season_need": 5000, "dip": 0, "pace": -110, "grew": 140}
+    s["B02"] = {"season_need": 8000, "dip": 0, "pace": -430, "grew": 530, "hub": 3200}
+    plan, aside = rules.reserve(b, notes, s, {"B01": 2800, "B02": 3600})
+    assert aside["B02"] >= 8600 and aside["B01"] == 5000
