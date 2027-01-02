@@ -294,8 +294,8 @@ def reserve(book, notes, sums=None, value=None, carry=()):
         target = {b: max(target[b], rescue[b]) for b in keep}
         # One more week over and it stops: before anything else
         last = {b: rescue[b] if weeks_over(b) >= 3 else D[b] for b in keep}
-        # A growing wholesaler or maker sells on credit to others here, and its debt jumps when they pay late. Practice runs 7 and 10 each lost one that way (42 points both times):
-        # its room had been taken back weeks before. Eight recorded quarters played again with these rules: 0.71 sound borrowers lost a quarter before, 0.58 after
+        # A growing wholesaler or maker sells on credit to others here, and its debt jumps when they pay late. One with steady counter sales
+        # lives through that if it has the room (practice run 11).
         grows = {b: min(target[b], int(D[b] + GROW_WEEKS * max(g(b, "grew"), drift[b]))) if not lot[b] and not g(b, "no_advance") and not g(b, "step") and g(b, "dip") <= .2 * D[b] and g(b, "grew") > 0 else D[b] for b in keep}
         for stage in (last, rescue, half, grows, soon, target):
             # a wholesaler other borrowers pay late comes first here: its whole need is large, so by rank it came last (practice run 11, week 6: 10,326 taken down to 8,130)

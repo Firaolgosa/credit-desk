@@ -8,7 +8,7 @@ from .store import Store
 from .world import World, WorldError
 
 log = logging.getLogger("desk")
-VERSION = "0.9.5"
+VERSION = "0.9.6"
 OUTLOOK_WEEKS = (2, 6, 10)
 VISITS = 2                  # a week
 
@@ -218,13 +218,18 @@ class Desk:
         # 1. read, all at once
         market, *pages = await asyncio.gather(*[self.read(run, "credit_read_page", page=p) for p in ("market", "handbook", "closed-files")])
         files = await asyncio.gather(*[self.read(run, "credit_read_file", borrower=b) for b in ids])
+        for i, b in enumerate(ids):                     # a file that times out (practice run 12, week 1): the copy of an earlier week, for what a builder asked for is only written there
+            if files[i]:
+                self.store.keep(run, b, "file", files[i], week)
+            else:
+                files[i] = self.store.recall(run, b, "file")
         rows = dict(zip(ids, await asyncio.gather(*[self.statement(run, b, week) for b in ids])))
         blind = [b for b in ids if rows[b] is None]
         by_name = {n.lower(): b for b, n in book.names.items()}
         links = reading.links({b: r or [] for b, r in rows.items()}, by_name, week)
         facts = {b: reading.facts(rows[b], week, book.drawn[b], book.limit[b], book.info.get(b, {}).get("sector"), by_name) for b in ids}
         for i, b in enumerate(ids):                     # what the account settles by itself
-            lines, v = reading.verdicts(rows[b], week, files[i] if isinstance(files[i], dict) else {}, by_name)
+            lines, v = reading.verdicts(rows[b], week, {"sector": book.info.get(b, {}).get("sector"), **(files[i] if isinstance(files[i], dict) else {})}, by_name)
             facts[b][0].extend(lines); facts[b][1].update(v)
         season = {b: f[1].get("season_need", 0) for b, f in facts.items()}
         drawn = self.store.recall(run, "desk", "drawn", {})
@@ -333,6 +338,10 @@ class Desk:
         plan["security"] = [s for s in plan["security"] if facts.get(s.get("borrower"), ([], {}))[1].get("hopeless")]      # closed files 1 and 5: it costs a borrower that could live a quarter of its sales, and brings back ten points more from one that can't
         named = {s.get("borrower") for s in plan["security"]}
         plan["security"] += [{"borrower": b, "reason": f"It can't recover: {facts[b][1]['hopeless']}. Stock and vehicles registered two weeks before it stops bring back about ten points in a hundred more.", "by": "code"} for b in sorted(notes, key=lambda b: -book.drawn[b]) if facts[b][1].get("hopeless") and b not in named and b not in secured and week <= 11]
+        # Two harsh steps in four weeks are free, and the early cut of one that can't recover is worth more than its security. Most verdicts come in weeks 1 and 2, so security
+        # waits until week 3: practice run 12 spent both steps on B08 in week 1, and B04, given up in week 2, could only be cut by 3%
+        if week < 3:
+            plan["security"] = []
         for s in plan["security"][:2]:
             b = s.get("borrower")
             if b in book.limit and b not in secured and b not in book.gone and b not in blind:

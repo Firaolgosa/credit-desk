@@ -262,6 +262,9 @@ ASKS_TO_CHANGE = re.compile(r"\b(truck|van|small (builder|shop|customer)|deliver
 TAKEN_OUT = re.compile(r"cash|withdr|head office|owner|director", re.I)
 
 
+COUNTER = re.compile(r"counter sales|walk-?in|till", re.I)
+
+
 def verdicts(rs, week, file, desk_ids=()):
     """What the account itself settles, whatever an analyst thinks of it. Returns (fact lines, {step | hopeless, tail}).
     step: where a borrower that lost its main customer stands with the small trial of closed files 2 and 3 (ask, wait, proven).
@@ -284,6 +287,13 @@ def verdicts(rs, week, file, desk_ids=()):
         fallen = paid(-3, 0) / 4 < .33 * paid(-51, -4) / 48
         if share >= .4 and weeks >= 45 and (now >= 3 and not paid(now - 2, now) or now >= 1 and fallen and not paid(1, now)) and not WHOLE_LOTS.search(str((file or {}).get("sector") or "")):
             got["lost"] = f"{who}, {round(100 * share)}% of its income over the year, has paid nothing for {now - max(r[0] for r in rs if r[1] == 'in' and r[2] == who)} weeks"
+    # A wholesaler's walk-in trade. In practice runs 2 to 12 it stood in week 1 at 0.99 or more of the year before for six and at 0.73 to 0.75 for
+    # five. Where the end is known, all four of the first were trading and all four of the second had stopped, not even the one lent 21,248 (run 12). The officer's words for them: two of the four tills are closed
+    for who in sorted({who for d, who in sides if d == "in" and COUNTER.search(who)}):
+        till = lambda a, z: sum(x for w, d, n, x in rs if d == "in" and n == who and a <= w <= z)
+        before = till(-55, -52)
+        if before and re.search(r"wholesale|steel|cement", str((file or {}).get("sector") or ""), re.I) and till(-3, 0) < .85 * before and till(-3, 0) < .92 * till(-25, -13) * 4 / 13:
+            got.setdefault("hopeless", f"its {who.lower()} are {round(100 * till(-3, 0) / before)}% of a year ago and still falling")
     new = lambda d: [r for r in rs if r[1] == d and r[2].lower() not in desk_ids and min(w for w, e, n, _ in rs if (e, n) == (d, r[2])) >= 1]
     if ASKS_TO_CHANGE.search(str((file or {}).get("notes") or "")):
         taken = [r for r in new("out") if TAKEN_OUT.search(r[2])]
