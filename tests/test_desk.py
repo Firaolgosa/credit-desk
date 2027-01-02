@@ -292,3 +292,22 @@ def test_a_statement_that_times_out_falls_back_on_the_last_good_copy(tmp_path):
     later = asyncio.run(d.statement("r1", "B05", 5))
     assert max(r[0] for r in good) >= 3 and sorted(later) == sorted(good)
     assert asyncio.run(d.statement("r2", "B05", 5)) is None        # nothing good to fall back on: unread, and its limit stays
+
+
+def test_a_file_that_times_out_falls_back_on_last_weeks_copy(tmp_path):
+    """Practice run 12, week 1: one file could not be read."""
+    w, real, seen = FakeDesk(), FakeDesk.call, {"week": 0}
+    d = desk(tmp_path, w, model([]))
+    inner = d.read
+
+    async def read(run, tool, **a):
+        if tool == "credit_read_file" and a["borrower"] == "B05" and seen["week"]:
+            return None
+        return await inner(run, tool, **a)
+    d.read = read
+    play(d, w, [("t1", 1)])
+    first = d.store.recall("r1", "B05", "file")
+    seen["week"] = 1
+    play(d, w, [("t2", 2)])
+    raw = json.loads((tmp_path / "runs/r1/raw/week-02.json").read_text())
+    assert first and raw["records"]["B05"]["file"] == first

@@ -306,3 +306,14 @@ def test_a_wholesaler_paid_late_by_others_comes_first():
     s["B02"] = {"season_need": 8000, "dip": 0, "pace": -430, "grew": 530, "hub": 3200}
     plan, aside = rules.reserve(b, notes, s, {"B01": 2800, "B02": 3600})
     assert aside["B02"] >= 8600 and aside["B01"] == 5000
+
+
+def test_a_wholesaler_whose_tills_fade_cannot_recover():
+    """Practice run 12: the desk lent one 21,248 and it stopped all the same. Its counter sales were at 75% of the year before in week 1."""
+    from desk import reading
+    f = {"sector": "Steel and cement wholesale", "notes": "Never late. Steady profit. No request."}
+    steady = [(w, "in", "Counter sales", 870.0) for w in range(-59, 2)] + [(w, "in", "Hana Wholesale", 310.0) for w in range(-59, 2)]
+    fading = [(w, d, n, x * (1 if w < -30 else 1 - .009 * (w + 30)) if n == "Counter sales" else x) for w, d, n, x in steady]
+    assert "hopeless" not in reading.verdicts(steady, 1, f)[1]
+    assert "counter sales" in reading.verdicts(fading, 1, f)[1]["hopeless"]
+    assert "hopeless" not in reading.verdicts(fading, 1, {"sector": "Civil works supplies"})[1]
