@@ -224,6 +224,9 @@ def draft(book, notes, sums=None, value=None, carry=()):
 
 
 SEASON_PART = .92        # of a season's peak, set aside before week 10
+STOCK_ROOM = 1.2          # weeks of an oil buyer's purchases set aside ahead of others. 216 replays: 2.15 loads skipped a quarter against 2.6 at .35 plus .2 for each week before week 10, and no more sound borrowers lost
+SECURE_FROM = 3                                                # the first two weeks' harsh steps go to the cuts
+SECURE_FIRST = 2                                               # with this many that can't recover, both free harsh steps go to security, not to deeper cuts: 77 in practice run 11 against 70 in run 14
 GROW_WEEKS = 4           # weeks of growth set aside for a wholesaler or maker whose debt is rising
 HOPE_CUT = .8            # one that can't recover: its first cut, as a share of what it owes. Two such steps in four weeks are free (handbook)
 
@@ -278,7 +281,7 @@ def reserve(book, notes, sums=None, value=None, carry=()):
     rank = lambda b: worth(b) / max(50, target[b] - D[b])
     # One that can't recover goes under what it owes at once, then loses 3% a week, which the handbook doesn't count as harsh. It keeps borrowing until five weeks over the limit, so the
     # sooner they start the less it owes. Practice run 7: two such borrowers grew by 3,600 after the verdict, and in week 9 the desk was 740 short of saving a wholesaler
-    new = {**L, **{b: max(1, min(int(D[b] * HOPE_CUT), L[b])) if week < 13 and not weeks_over(b) else D[b] if L[b] > D[b] else _up(L[b] * (1 - HARSH)) if week < 13 else L[b] for b in lost}}
+    new = {**L, **{b: max(1, min(int(D[b] * HOPE_CUT), L[b])) if week < 13 and not weeks_over(b) and len(lost) < SECURE_FIRST else D[b] if L[b] > D[b] else _up(L[b] * (1 - HARSH)) if week < 13 else L[b] for b in lost}}
     free = funds - sum(D[b] for b in L)                            # what nobody owes yet
     if free < 0:                                                   # over the funds whatever is cut: no limit can rise, so nothing is taken from a sound one
         given = {b: L[b] for b in keep}
@@ -297,7 +300,10 @@ def reserve(book, notes, sums=None, value=None, carry=()):
         # A growing wholesaler or maker sells on credit to others here, and its debt jumps when they pay late. One with steady counter sales
         # lives through that if it has the room (practice run 11).
         grows = {b: min(target[b], int(D[b] + GROW_WEEKS * max(g(b, "grew"), drift[b]))) if not lot[b] and not g(b, "no_advance") and not g(b, "step") and g(b, "dip") <= .2 * D[b] and g(b, "grew") > 0 else D[b] for b in keep}
-        for stage in (last, rescue, half, grows, soon, target):
+        # An oil buyer's next loads come before anything but a stop: its debt grows by about one `lot` a week while it buys, and a load that doesn't fit is a sale lost
+        stock = {b: int(D[b] + STOCK_ROOM * lot[b]) if g(b, "weekly_buyer") else D[b] for b in keep}
+        target = {b: max(target[b], stock[b]) for b in keep}
+        for stage in (last, stock, rescue, half, grows, soon, target):
             # a wholesaler other borrowers pay late comes first here: its whole need is large, so by rank it came last (practice run 11, week 6: 10,326 taken down to 8,130)
             first = (lambda b: (g(b, "hub") > 0, rank(b))) if stage is grows else rank
             for b in sorted(keep, key=first, reverse=True):
@@ -329,6 +335,12 @@ def reserve(book, notes, sums=None, value=None, carry=()):
                     "cost_to_others": ("Money the desk then can't give " + ", ".join(x for x in short if x != b) if up and [x for x in short if x != b] else "None goes short this week" if up else "None: below the new limit it owes the same"),
                     "reverse": str(notes[b].get("reverse") or "")})
     return out, {b: new[b] for b in keep}
+
+
+def to_secure(hopeless, drawn, weeks_over, week, done):
+    """Whose stock and vehicles to register, largest debt first: only one with two weeks still to go before its cheques are returned, or it brings nothing back."""
+    left = lambda b: 5 - (weeks_over.get(b) or 0)
+    return [b for b in sorted(hopeless, key=lambda b: -drawn[b]) if b not in done and left(b) >= 2] if (SECURE_FROM if len(hopeless) < SECURE_FIRST else 1) <= week <= 11 else []
 
 
 def keep_room(book, wanted, chances, floors):

@@ -8,7 +8,8 @@ from .store import Store
 from .world import World, WorldError
 
 log = logging.getLogger("desk")
-VERSION = "0.9.6"
+VERSION = "0.9.12"
+STRONG = 70          # a model's chance from here up is acted on even where the account shows nothing
 OUTLOOK_WEEKS = (2, 6, 10)
 VISITS = 2                  # a week
 
@@ -288,7 +289,7 @@ class Desk:
                 n.update(chance=min(25, n["chance"]), need=max(n["need"] or 0, rules.number((files[ids.index(b)] or {}).get("asks_for")) or 0)); f["shown"] = max(f.get("shown", 0), n["need"])
             elif f.get("step"):
                 n["chance"] = min(60, max(40, n["chance"]))      # open until the trial answers it
-            elif book.drawn[b] and not f.get("no_advance"):
+            elif book.drawn[b]:
                 n["chance"] = min(35, n["chance"])              # its account shows nothing it can't come back from: so far those stopped only where the desk left them short
 
         # 5. the chair decides; without an answer nothing changes
@@ -315,6 +316,10 @@ class Desk:
             log.warning("chair: %s", e); plan = {"limits": [], "security": [], "chances": {}, "week_note": f"no chair, the drafted plan stands: {e}"[:200]}
         settled = {b for b, f in facts.items() if f[1].get("hopeless") or f[1].get("step") == "proven"}
         plan["chances"] = {b: c for b, c in plan["chances"].items() if b not in settled}
+        # A middling fear doesn't block a raise: of the outlooks from 36 to 69 on accounts that showed nothing wrong, 2 of 14 stopped. A strong one stands, in case a book holds a kind of failure not met so far
+        plan["chances"] = {b: c if facts[b][1].get("step") or c >= STRONG else min(35, c) for b, c in plan["chances"].items() if b in facts}
+        # a season no buyer has paid an advance for isn't the chair's to fund; the plan gives such an exporter what its ordinary weeks take
+        plan["limits"] = [w for w in plan["limits"] if not (facts.get(w.get("borrower"), ([], {}))[1].get("no_advance") and (rules.number(w.get("limit")) or 0) > book.limit[w["borrower"]])]
         raised = {d["borrower"] for d in drafted if facts[d["borrower"]][1].get("step") in ("ask", "proven") and d["limit"] > book.limit[d["borrower"]]}
         # Nor the exit from one that can't recover: practice run 11, week 1, the chair rewrote that line without saying exit, and the cut was refused
         raised |= {d["borrower"] for d in drafted if facts[d["borrower"]][1].get("hopeless")}
@@ -335,13 +340,12 @@ class Desk:
         moves, fixes = await self.apply(run, book, plan["limits"], chances, opened, floor, rules.HARSH_FREE - sum(week - w < 4 for w in harsh), season, carry)
         fixes += over + [{"borrower": w.get("borrower"), "asked": w.get("limit"), "given": None, "rule": "its statement could not be read, so its limit stays"} for w in unread]
         harsh += [week for m in moves if m["harsh"] and "done" in m["result"]]
-        plan["security"] = [s for s in plan["security"] if facts.get(s.get("borrower"), ([], {}))[1].get("hopeless")]      # closed files 1 and 5: it costs a borrower that could live a quarter of its sales, and brings back ten points more from one that can't
-        named = {s.get("borrower") for s in plan["security"]}
-        plan["security"] += [{"borrower": b, "reason": f"It can't recover: {facts[b][1]['hopeless']}. Stock and vehicles registered two weeks before it stops bring back about ten points in a hundred more.", "by": "code"} for b in sorted(notes, key=lambda b: -book.drawn[b]) if facts[b][1].get("hopeless") and b not in named and b not in secured and week <= 11]
-        # Two harsh steps in four weeks are free, and the early cut of one that can't recover is worth more than its security. Most verdicts come in weeks 1 and 2, so security
-        # waits until week 3: practice run 12 spent both steps on B08 in week 1, and B04, given up in week 2, could only be cut by 3%
-        if week < 3:
-            plan["security"] = []
+        # closed files 1 and 5: security costs a borrower that could live a quarter of its sales, and brings back ten points more from one that can't. Two harsh steps in four weeks are
+        # free: with one such borrower the early cut comes first and this waits until week 3, with more of them both steps go here at once. Practice run 13 registered two in week 5 that stopped in week 6, which counts for nothing, and the third never
+        hopeless = {b: facts[b][1]["hopeless"] for b in notes if facts[b][1].get("hopeless")}
+        over_for = {b: rules.number((book.info.get(b) or {}).get("weeks_over_limit")) for b in hopeless}
+        plan["security"] = [{"borrower": b, "reason": f"It can't recover: {hopeless[b]}. Stock and vehicles registered two weeks before it stops bring back about ten points in a hundred more.", "by": "code"}
+                            for b in rules.to_secure(hopeless, book.drawn, over_for, week, set(secured) | set(book.gone))]
         for s in plan["security"][:2]:
             b = s.get("borrower")
             if b in book.limit and b not in secured and b not in book.gone and b not in blind:
@@ -352,11 +356,11 @@ class Desk:
                 if "done" in r:
                     secured.append(b); harsh.append(week); self.store.keep(run, "desk", "secured", secured, week)
         self.store.keep(run, "desk", "harsh", harsh, week)
-        filed = await self.file_outlook(run, week, chances)
+        filed = await self.file_outlook(run, week, {b: self.outlook(c, facts.get(b, ([], {}))[1], b in book.gone) for b, c in chances.items()})
         line = {"week": week, "moves": [{k: m[k] for k in ("borrower", "from", "to")} for m in moves if "done" in m["result"]], "note": plan["week_note"]}
         self.store.keep(run, "desk", "history", (history + [line])[-13:], week)
         self.write(run, f"week-{week:02d}.json", {
-            "week": week, "version": VERSION, "names": book.names, "funds": book.funds, "in_use_at_open": book.total(), "central_bank_limit": book.cap, "groups": sorted({tuple(sorted(g)) for g in book.groups}),
+            "week": week, "version": VERSION, "names": book.names, "funds": book.funds, "in_use_at_open": book.total(), "unallocated_at_open": round((book.funds or 0) - book.total()), "central_bank_limit": book.cap, "groups": sorted({tuple(sorted(g)) for g in book.groups}),
             "over_central_bank_limit": rules.over_cap(book), "desk_page": book.info, "links": links, "facts": {b: f[0] for b, f in facts.items()}, "unread_statements": blind, "harsh_steps_weeks": harsh, "limits_at_open": book.limit, "drawn_at_open": book.drawn, "notes": notes, "notes_from_last_week": stale, "visits": visits,
             "drafted_by_code": drafted, "worth_carrying": sorted(carry), "changed_by_chair": changed, "chair": plan, "corrected_by_checks": fixes, "moves": moves, "chances": chances, "outlook_filed": filed, "model_calls": usage, "seconds": round(time.time() - t0)})
 
@@ -384,6 +388,15 @@ class Desk:
             for b, v in allowed.items():
                 await send(b, now.limit[b], v, by[b])
         return moves, fixes
+
+    @staticmethod
+    def outlook(chance, facts, gone):
+        """What is filed. In practice runs 3 to 12 all 39 outlooks on borrowers the account had settled against came true, and 15 of 168 on those whose account showed nothing."""
+        if gone:
+            return 100
+        if facts.get("hopeless"):
+            return 97
+        return chance if facts.get("step") in ("ask", "wait") or chance >= STRONG else min(20, chance)
 
     async def file_outlook(self, run, week, chances):
         due = next((w for w in OUTLOOK_WEEKS if w == week), None)

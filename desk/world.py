@@ -13,7 +13,9 @@ from typing import Any, Dict, Optional
 from mcp import ClientSession
 from contextlib import asynccontextmanager
 
-from mcp.client.streamable_http import create_mcp_http_client, streamable_http_client
+from mcp.client.streamable_http import streamable_http_client
+
+from . import net
 
 log = logging.getLogger("world")
 
@@ -140,7 +142,7 @@ class World:
 
     @asynccontextmanager
     async def _client(self):
-        async with create_mcp_http_client(headers={"Authorization": f"Bearer {self.token}"}) as http:
+        async with net.client({"Authorization": f"Bearer {self.token}"}) as http:
             async with streamable_http_client(self.url, http_client=http) as streams:
                 yield streams[0], streams[1], None
 

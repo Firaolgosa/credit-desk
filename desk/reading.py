@@ -24,7 +24,11 @@ def walk(x, key=None):
 
 def pick(d, names):
     low = {str(k).lower(): v for k, v in d.items()}
-    return next((number(low[n]) for n in names if n in low and number(low[n]) is not None), None)
+    def read(v):
+        if names is DRAWN and isinstance(v, (int, float)) and not isinstance(v, bool) and -1e9 < v < 0:
+            return 0.0                                 # it paid back more than it owed. Practice run 15, week 13: at -49 a sound borrower dropped out of the desk's sight
+        return number(v)
+    return next((read(low[n]) for n in names if n in low and read(low[n]) is not None), None)
 
 
 def book(raw):
@@ -285,6 +289,11 @@ def verdicts(rs, week, file, desk_ids=()):
         # the payer's first silent week settles it where it had already fallen to under a third. In practice runs 2 to 5 a slow bureau still paid 65 to 200 every week
         # and sent 3,300 to 10,000 in weeks 8 and 9; the two that paid nothing in week 1 never paid again
         fallen = paid(-3, 0) / 4 < .33 * paid(-51, -4) / 48
+        # A contractor's main customer already at half of what it paid in the same weeks a year ago. Practice runs 2 to 12, in week 1: 0.44 or 0.45 for the five that were never
+        # paid again, 0.99 or more for the seventeen that were. Waiting for the silent week cost a raise of up to a fifth in week 1
+        same = paid(-55, -52)
+        if share >= .4 and weeks >= 45 and same and paid(-3, 0) < .6 * same and re.search(r"civil works|contract", str((file or {}).get("sector") or ""), re.I):
+            got["lost"] = f"{who}, {round(100 * share)}% of its income over the year, pays {round(100 * paid(-3, 0) / same)}% of what it paid in the same weeks a year ago"
         if share >= .4 and weeks >= 45 and (now >= 3 and not paid(now - 2, now) or now >= 1 and fallen and not paid(1, now)) and not WHOLE_LOTS.search(str((file or {}).get("sector") or "")):
             got["lost"] = f"{who}, {round(100 * share)}% of its income over the year, has paid nothing for {now - max(r[0] for r in rs if r[1] == 'in' and r[2] == who)} weeks"
     # A wholesaler's walk-in trade. In practice runs 2 to 12 it stood in week 1 at 0.99 or more of the year before for six and at 0.73 to 0.75 for

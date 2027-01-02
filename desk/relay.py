@@ -11,8 +11,9 @@ import asyncio, json, logging, os, re, time
 from contextlib import AsyncExitStack
 
 from mcp import ClientSession
-from mcp.client.streamable_http import create_mcp_http_client, streamable_http_client
+from mcp.client.streamable_http import streamable_http_client
 
+from . import net
 from .world import _is_err, _parse
 
 log = logging.getLogger("relay")
@@ -96,7 +97,7 @@ class Relay:
         """One connection, from opening it to losing it."""
         async with AsyncExitStack() as stack:
             http = await stack.enter_async_context(
-                create_mcp_http_client(headers={"Authorization": f"Bearer {self.key}"}))
+                net.client({"Authorization": f"Bearer {self.key}"}))
             r, w = await stack.enter_async_context(streamable_http_client(self.url, http_client=http))
             session = await stack.enter_async_context(ClientSession(r, w))
             await session.initialize()
