@@ -21,6 +21,7 @@ Twelve practice quarters so far. Amounts are in thousand birr. Each run's folder
 | 15 `01a2d677` | 0.9.11 | 92 | 13 of 14 cases. Only one borrower couldn't recover; it was given up in week 1, its security registered in week 3, and it stopped owing 7,905. No sound borrower stopped. Forecasts 0.054, 0.030, 0.031. A book with one such borrower is easier: compare with runs 8 (84) and 9 (56), not with 11 to 14 |
 | 16 `01a2d69a` | 0.9.12 | 84 | A hard book: three borrowers couldn't recover, and all three had security registered (weeks 1, 1 and 5). No sound borrower stopped. Weeks 11 and 13 were not played: the Mac's lid was closed at 16:56 and it slept for 205 and 416 seconds. The three outlooks were filed before that. Books with two or three such borrowers had scored 77 at most |
 | 17 `01a2d6cb` | 0.9.12 | 92 | The same kind of book as run 15 (92): one borrower that couldn't recover, given up in week 1, security in week 3. All 13 weeks played, no sound borrower stopped |
+| Graded 1 `01a2d732` | 0.9.12 | 92 | 13 of 14 cases. Two borrowers couldn't recover, both given up and their security registered in week 1. All 13 weeks played, no sound borrower stopped |
 
 ## The general agent's quarter, from the brief
 
