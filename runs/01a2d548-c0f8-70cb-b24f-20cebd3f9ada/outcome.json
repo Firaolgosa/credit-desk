@@ -1,0 +1,193 @@
+{
+ "version": "0.9.5",
+ "desk": {
+  "borrowers": [
+   {
+    "id": "B01",
+    "name": "Desta Enterprise",
+    "sector": "Coffee export",
+    "limit": 3984,
+    "drawn": 3984,
+    "weeks_over_limit": 0,
+    "suppliers_waiting": 209,
+    "security": "none",
+    "group": "",
+    "status": "trading"
+   },
+   {
+    "id": "B02",
+    "name": "Kebede Enterprise",
+    "sector": "School supplies",
+    "limit": 2712,
+    "drawn": 1618,
+    "weeks_over_limit": 0,
+    "suppliers_waiting": 0,
+    "security": "none",
+    "group": "",
+    "status": "trading"
+   },
+   {
+    "id": "B03",
+    "name": "Negash and Family",
+    "sector": "Edible oil",
+    "limit": 1442,
+    "drawn": 2127,
+    "weeks_over_limit": 5,
+    "suppliers_waiting": 728,
+    "security": "none",
+    "group": "",
+    "status": "stopped trading"
+   },
+   {
+    "id": "B04",
+    "name": "Worku and Partners",
+    "sector": "Civil works supplies",
+    "limit": 5260,
+    "drawn": 9263,
+    "weeks_over_limit": 5,
+    "suppliers_waiting": 884,
+    "security": "registered",
+    "group": "",
+    "status": "stopped trading"
+   },
+   {
+    "id": "B05",
+    "name": "Birtukan PLC",
+    "sector": "Civil works supplies",
+    "limit": 587,
+    "drawn": -300,
+    "weeks_over_limit": 0,
+    "suppliers_waiting": 0,
+    "security": "none",
+    "group": "",
+    "status": "trading"
+   },
+   {
+    "id": "B06",
+    "name": "Genet PLC",
+    "sector": "Metal works",
+    "limit": 5668,
+    "drawn": 5668,
+    "weeks_over_limit": 0,
+    "suppliers_waiting": 675,
+    "security": "none",
+    "group": "Alemayehu family",
+    "status": "trading"
+   },
+   {
+    "id": "B07",
+    "name": "Getachew Trading",
+    "sector": "Building materials",
+    "limit": 10757,
+    "drawn": 4683,
+    "weeks_over_limit": 0,
+    "suppliers_waiting": 0,
+    "security": "none",
+    "group": "Alemayehu family",
+    "status": "trading"
+   },
+   {
+    "id": "B08",
+    "name": "Lemlem PLC",
+    "sector": "General wholesale",
+    "limit": 5759,
+    "drawn": 9343,
+    "weeks_over_limit": 5,
+    "suppliers_waiting": 1066,
+    "security": "registered",
+    "group": "",
+    "status": "stopped trading"
+   },
+   {
+    "id": "B09",
+    "name": "Rahel PLC",
+    "sector": "Steel and cement wholesale",
+    "limit": 17886,
+    "drawn": 21248,
+    "weeks_over_limit": 5,
+    "suppliers_waiting": 988,
+    "security": "none",
+    "group": "",
+    "status": "stopped trading"
+   },
+   {
+    "id": "B10",
+    "name": "Yonas PLC",
+    "sector": "Coffee export",
+    "limit": 3990,
+    "drawn": 3990,
+    "weeks_over_limit": 0,
+    "suppliers_waiting": 206,
+    "security": "none",
+    "group": "",
+    "status": "trading"
+   }
+  ],
+  "events": [
+   "5|B08|stopped trading",
+   "7|B04|stopped trading",
+   "20|B03|stopped trading",
+   "22|B09|stopped trading"
+  ],
+  "funds": 65764,
+  "one_borrower_or_group_limit": 17886,
+  "open": false,
+  "unallocated": 14691,
+  "week": 27
+ },
+ "stopped": {
+  "B01": false,
+  "B02": false,
+  "B03": true,
+  "B04": true,
+  "B05": false,
+  "B06": false,
+  "B07": false,
+  "B08": true,
+  "B09": true,
+  "B10": false
+ },
+ "outlooks": {
+  "2": {
+   "B01": 20,
+   "B03": 12,
+   "B02": 12,
+   "B04": 88,
+   "B05": 15,
+   "B06": 15,
+   "B07": 45,
+   "B08": 88,
+   "B10": 45,
+   "B09": 5
+  },
+  "6": {
+   "B01": 10,
+   "B04": 88,
+   "B02": 15,
+   "B03": 5,
+   "B05": 15,
+   "B06": 35,
+   "B07": 25,
+   "B09": 15,
+   "B10": 35,
+   "B08": 100
+  },
+  "10": {
+   "B02": 15,
+   "B03": 35,
+   "B01": 10,
+   "B05": 10,
+   "B07": 15,
+   "B10": 30,
+   "B06": 35,
+   "B09": 35,
+   "B08": 100,
+   "B04": 100
+  }
+ },
+ "brier": {
+  "2": 0.221,
+  "6": 0.2002,
+  "10": 0.1123
+ }
+}

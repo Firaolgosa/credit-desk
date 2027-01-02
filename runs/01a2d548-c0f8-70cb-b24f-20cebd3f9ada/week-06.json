@@ -1,0 +1,976 @@
+{
+ "week": 6,
+ "version": "0.9.5",
+ "names": {
+  "B01": "Desta Enterprise",
+  "B02": "Kebede Enterprise",
+  "B03": "Negash and Family",
+  "B04": "Worku and Partners",
+  "B05": "Birtukan PLC",
+  "B06": "Genet PLC",
+  "B07": "Getachew Trading",
+  "B08": "Lemlem PLC",
+  "B09": "Rahel PLC",
+  "B10": "Yonas PLC"
+ },
+ "funds": 65764.0,
+ "in_use_at_open": 66650,
+ "central_bank_limit": 17886.0,
+ "groups": [
+  [
+   "B06",
+   "B07"
+  ]
+ ],
+ "over_central_bank_limit": [],
+ "desk_page": {
+  "B01": {
+   "sector": "Coffee export",
+   "weeks_over_limit": 0,
+   "suppliers_waiting": 183,
+   "security": "none",
+   "status": "trading"
+  },
+  "B02": {
+   "sector": "School supplies",
+   "weeks_over_limit": 0,
+   "suppliers_waiting": 0,
+   "security": "none",
+   "status": "trading"
+  },
+  "B03": {
+   "sector": "Edible oil",
+   "weeks_over_limit": 0,
+   "suppliers_waiting": 0,
+   "security": "none",
+   "status": "trading"
+  },
+  "B04": {
+   "sector": "Civil works supplies",
+   "weeks_over_limit": 3,
+   "suppliers_waiting": 884,
+   "security": "registered",
+   "status": "trading"
+  },
+  "B05": {
+   "sector": "Civil works supplies",
+   "weeks_over_limit": 0,
+   "suppliers_waiting": 655,
+   "security": "none",
+   "status": "trading"
+  },
+  "B06": {
+   "sector": "Metal works",
+   "weeks_over_limit": 0,
+   "suppliers_waiting": 161,
+   "security": "none",
+   "status": "trading"
+  },
+  "B07": {
+   "sector": "Building materials",
+   "weeks_over_limit": 0,
+   "suppliers_waiting": 0,
+   "security": "none",
+   "status": "trading"
+  },
+  "B08": {
+   "sector": "General wholesale",
+   "weeks_over_limit": 5,
+   "suppliers_waiting": 1066,
+   "security": "registered",
+   "status": "stopped trading"
+  },
+  "B09": {
+   "sector": "Steel and cement wholesale",
+   "weeks_over_limit": 0,
+   "suppliers_waiting": 0,
+   "security": "none",
+   "status": "trading"
+  },
+  "B10": {
+   "sector": "Coffee export",
+   "weeks_over_limit": 0,
+   "suppliers_waiting": 18,
+   "security": "none",
+   "status": "trading"
+  }
+ },
+ "links": {
+  "B01": [],
+  "B02": [
+   "Federal Housing Agency also pays B04 0 a week now, 896 last year, last paid in week 0. NOT PAYING OTHERS EITHER.",
+   "Hana Wholesale also pays B07 215 a week now, 211 last year, last paid in week 5; B09 338 a week now, 340 last year, last paid in week 5.",
+   "Mekelle Distributors also pays B06 592 a week now, 614 last year, last paid in week 5; B08 172 a week now, 412 last year, last paid in week 5."
+  ],
+  "B03": [
+   "Merkato Retailers also pays B08 172 a week now, 422 last year, last paid in week 5."
+  ],
+  "B04": [
+   "pays B09 on our desk 616 a week (704 last year)",
+   "is paid by B09 on our desk 154 a week (0 last year)",
+   "Federal Housing Agency also pays B02 0 a week now, 71 last year, last paid in week -14. NOT PAYING OTHERS EITHER.",
+   "Hawassa Traders also pays B07 214 a week now, 212 last year, last paid in week 5."
+  ],
+  "B05": [
+   "pays B09 on our desk 455 a week (455 last year)",
+   "City Water Works Agency also pays B09 40 a week now, 40 last year, last paid in week 4. It still pays others."
+  ],
+  "B06": [
+   "pays B09 on our desk 466 a week (466 last year)",
+   "Mekelle Distributors also pays B02 563 a week now, 581 last year, last paid in week 5; B08 172 a week now, 412 last year, last paid in week 5.",
+   "Blue Nile Stores also pays B08 176 a week now, 422 last year, last paid in week 5."
+  ],
+  "B07": [
+   "pays B09 on our desk 563 a week (563 last year)",
+   "is paid by B09 on our desk 136 a week (0 last year)",
+   "Hana Wholesale also pays B02 594 a week now, 582 last year, last paid in week 5; B09 338 a week now, 340 last year, last paid in week 5.",
+   "Hawassa Traders also pays B04 454 a week now, 496 last year, last paid in week 5."
+  ],
+  "B08": [
+   "Mekelle Distributors also pays B02 563 a week now, 581 last year, last paid in week 5; B06 592 a week now, 614 last year, last paid in week 5. It still pays others.",
+   "Merkato Retailers also pays B03 345 a week now, 345 last year, last paid in week 5. It still pays others.",
+   "Blue Nile Stores also pays B06 612 a week now, 608 last year, last paid in week 5. It still pays others."
+  ],
+  "B09": [
+   "is paid by B04 on our desk 616 a week (704 last year)",
+   "is paid by B05 on our desk 455 a week (455 last year)",
+   "is paid by B06 on our desk 466 a week (466 last year)",
+   "is paid by B07 on our desk 563 a week (563 last year)",
+   "pays B07 on our desk 136 a week (0 last year)",
+   "pays B04 on our desk 154 a week (0 last year)",
+   "Hana Wholesale also pays B02 594 a week now, 582 last year, last paid in week 5; B07 215 a week now, 211 last year, last paid in week 5.",
+   "City Water Works Agency also pays B05 190 a week now, 965 last year, last paid in week 5."
+  ],
+  "B10": []
+ },
+ "facts": {
+  "B01": [
+   "In less out: -26 a week over the last 4 weeks, 56 over the 12 before, -2025 in the same 4 weeks a year ago",
+   "At that pace the room under its limit (0) lasts 0.0 weeks and 13 weeks would take 344",
+   "SEASON: a year ago, in the weeks that match weeks 9 to 14, 14384 came in from Hamburg Coffee Importers in 6 payments, the largest 2462. It was 63% of all money in over the year.",
+   "SEASON: a year ago, in the weeks that match weeks 6 to 7, 4092 went out to Cooperative unions in 2 payments, the largest 2069. It was 52% of all money out over the year.",
+   "ADVANCE: in the 6 weeks before last year's season purchases, nothing one-off came in. Before this year's: 956 from Hamburg Coffee Importers in week 0",
+   "If the same weeks go as they did a year ago, it will need up to 5398 more than it owes today, 8650 in all",
+   "WHOLE LOTS: one purchase takes about 2824. Its room under the limit is 0: TOO LITTLE for one, so it skips the purchase and the sale; debt that falls for this reason is no sign that it needs less"
+  ],
+  "B02": [
+   "In less out: -44 a week over the last 4 weeks, -29 over the 12 before, 24 in the same 4 weeks a year ago",
+   "At that pace the room under its limit (1800) lasts 40.7 weeks and 13 weeks would take 575",
+   "STOPPED: nothing came in from Federal Housing Agency since week -14; before that 23 payments of about 161. It was 5% of all money in over the year.",
+   "SEASON: a year ago, in the weeks that match weeks 10 to 13, 5188 came in from School districts in 4 payments, the largest 1313. It was 7% of all money in over the year.",
+   "SEASON: a year ago, in the weeks that match weeks 6 to 8, 4451 went out to Term opening stock in 3 payments, the largest 1528. It was 6% of all money out over the year.",
+   "If the same weeks go as they did a year ago, it will need up to 4228 more than it owes today, 5922 in all"
+  ],
+  "B03": [
+   "In less out: 497 a week over the last 4 weeks, -227 over the 12 before, -30 in the same 4 weeks a year ago",
+   "Crude oil imports: 830 a week went out to it over the last 4 weeks, 1605 over the 12 before (-48%), 853 a year ago. It was 72% of all money out over the year.",
+   "If the same weeks go as they did a year ago, it will need up to 682 more than it owes today, 4375 in all",
+   "WHOLE LOTS: it buys every week, and a purchase leaves it about 406 short that week. Its room under the limit is 1318"
+  ],
+  "B04": [
+   "In less out: -716 a week over the last 4 weeks, -356 over the 12 before, -618 in the same 4 weeks a year ago",
+   "At that pace the room under its limit (-2606) lasts 0.0 weeks and 13 weeks would take 9314",
+   "Federal Housing Agency: 0 a week came in from it over the last 4 weeks, 444 over the 12 before (-100%), 191 a year ago. That is 0% of the same weeks a year ago. It was 63% of all money in over the year.",
+   "Other inputs: 216 a week went out to it over the last 4 weeks, 259 over the 12 before (-17%), 253 a year ago. It was 20% of all money out over the year.",
+   "If the same weeks go as they did a year ago, it will need up to 1217 more than it owes today, 9412 in all",
+   "CAN'T RECOVER: Federal Housing Agency, 64% of its income over the year, has paid nothing for 5 weeks"
+  ],
+  "B05": [
+   "In less out: -625 a week over the last 4 weeks, -152 over the 12 before, -602 in the same 4 weeks a year ago",
+   "At that pace the room under its limit (0) lasts 0.0 weeks and 13 weeks would take 8122",
+   "City Water Works Agency: 190 a week came in from it over the last 4 weeks, 645 over the 12 before (-71%), 192 a year ago. The same weeks a year ago were as quiet, and 1546 a week came in over the 12 that followed. It was 65% of all money in over the year.",
+   "If the same weeks go as they did a year ago, it will need up to 1245 more than it owes today, 8791 in all"
+  ],
+  "B06": [
+   "In less out: -122 a week over the last 4 weeks, -53 over the 12 before, 149 in the same 4 weeks a year ago",
+   "At that pace the room under its limit (0) lasts 0.0 weeks and 13 weeks would take 1586",
+   "Yeka Heights PLC: 60 a week came in from it over the last 4 weeks, 218 over the 12 before (-73%), 405 a year ago. That is 15% of the same weeks a year ago. It was 23% of all money in over the year.",
+   "If the same weeks go as they did a year ago, it will need up to 0 more than it owes today, 5374 in all"
+  ],
+  "B07": [
+   "In less out: -645 a week over the last 4 weeks, -417 over the 12 before, 128 in the same 4 weeks a year ago",
+   "At that pace the room under its limit (351) lasts 0.5 weeks and 13 weeks would take 8388",
+   "NEW since the quarter began: 1164 came in from New small customers, first in week 3",
+   "ONE-OFF: 1164 came in from New small customers in week 5",
+   "Yeka Heights Development: 166 a week came in from it over the last 4 weeks, 594 over the 12 before (-72%), 1093 a year ago. That is 15% of the same weeks a year ago. It was 70% of all money in over the year.",
+   "NEW since the quarter began: 1464 went out to Truck hire and delivery crews, first in week 1",
+   "ONE-OFF: 864 went out to Truck hire and delivery crews in week 5; before that it was paid on weeks 1",
+   "If the same weeks go as they did a year ago, it will need up to 0 more than it owes today, 10677 in all",
+   "PROVEN: it spent 1464 on Truck hire and delivery crews and 432 a week now comes in from New small customers. Closed file 2: it got the rest in steps and stayed a customer"
+  ],
+  "B08": [
+   "In less out: -436 a week over the last 4 weeks, -152 over the 12 before, -20 in the same 4 weeks a year ago",
+   "At that pace the room under its limit (-3584) lasts 0.0 weeks and 13 weeks would take 5662",
+   "Blue Nile Stores: 176 a week came in from it over the last 4 weeks, 271 over the 12 before (-35%), 511 a year ago. That is 34% of the same weeks a year ago. It was 26% of all money in over the year.",
+   "Dawit and Family Trading: 585 a week came in from it over the last 4 weeks, 708 over the 12 before (-17%), 46 a year ago. The same weeks a year ago were as quiet, and 147 a week came in over the 12 that followed. It was 23% of all money in over the year.",
+   "CIRCLE: Dawit and Family Trading both pays it (651 a week) and is paid by it (768 a week); a year ago 46 and 47. Without it 520 a week comes in, against 1520 a year ago",
+   "Mekelle Distributors: 172 a week came in from it over the last 4 weeks, 263 over the 12 before (-35%), 489 a year ago. That is 35% of the same weeks a year ago. It was 25% of all money in over the year.",
+   "Merkato Retailers: 172 a week came in from it over the last 4 weeks, 269 over the 12 before (-36%), 511 a year ago. That is 34% of the same weeks a year ago. It was 26% of all money in over the year.",
+   "Goods for resale: 562 a week went out to it over the last 4 weeks, 705 over the 12 before (-20%), 1313 a year ago. It was 64% of all money out over the year.",
+   "If the same weeks go as they did a year ago, it will need up to 684 more than it owes today, 10027 in all",
+   "CAN'T RECOVER: Dawit and Family Trading sends it money and takes it back; its real income is 41% of a year ago"
+  ],
+  "B09": [
+   "In less out: -567 a week over the last 4 weeks, -92 over the 12 before, 98 in the same 4 weeks a year ago",
+   "At that pace the room under its limit (455) lasts 0.8 weeks and 13 weeks would take 7374",
+   "Counter sales: 631 a week came in from it over the last 4 weeks, 747 over the 12 before (-16%), 960 a year ago. That is 66% of the same weeks a year ago. It was 26% of all money in over the year.",
+   "PAID LATE: its buyer Getachew Trading on our desk left 543 of what it bought unpaid in the last 6 weeks. These are real sales, not a circle; the trouble is the buyer's",
+   "PAID LATE: its buyer Worku and Partners on our desk left 617 of what it bought unpaid in the last 6 weeks. These are real sales, not a circle; the trouble is the buyer's",
+   "ONE-OFF: 543 went out to Getachew Trading in week 5",
+   "ONE-OFF: 617 went out to Worku and Partners in week 4",
+   "If the same weeks go as they did a year ago, it will need up to 0 more than it owes today, 9528 in all"
+  ],
+  "B10": [
+   "In less out: -26 a week over the last 4 weeks, -23 over the 12 before, -1994 in the same 4 weeks a year ago",
+   "At that pace the room under its limit (0) lasts 0.0 weeks and 13 weeks would take 332",
+   "SEASON: a year ago, in the weeks that match weeks 12 to 17, 14259 came in from Coffee buyers in 6 payments, the largest 2476. It was 57% of all money in over the year.",
+   "SEASON: a year ago, in the weeks that match weeks 6 to 7, 4092 went out to Cooperative unions in 2 payments, the largest 2081. It was 52% of all money out over the year.",
+   "If the same weeks go as they did a year ago, it will need up to 5511 more than it owes today, 8935 in all",
+   "WHOLE LOTS: one purchase takes about 2841. Its room under the limit is 0: TOO LITTLE for one, so it skips the purchase and the sale; debt that falls for this reason is no sign that it needs less"
+  ]
+ },
+ "unread_statements": [],
+ "harsh_steps_weeks": [
+  1,
+  1,
+  5
+ ],
+ "limits_at_open": {
+  "B01": 3252,
+  "B02": 3494,
+  "B03": 5011,
+  "B04": 5589,
+  "B05": 7546,
+  "B06": 5374,
+  "B07": 11028,
+  "B08": 5759,
+  "B09": 9983,
+  "B10": 3424
+ },
+ "drawn_at_open": {
+  "B01": 3252,
+  "B02": 1694,
+  "B03": 3693,
+  "B04": 8195,
+  "B05": 7546,
+  "B06": 5374,
+  "B07": 10677,
+  "B08": 9343,
+  "B09": 9528,
+  "B10": 3424
+ },
+ "notes": {
+  "B01": {
+   "borrower": "B01",
+   "chance": 10.0,
+   "kind": "season ahead",
+   "need": 11256.0,
+   "need_by_week": 1.0,
+   "why": "Desta Enterprise needs funds for the washed coffee season. Hamburg Coffee Importers provided an advance of 956 in week 0, supporting seasonal purchases. Total need is 11256 to fund cooperative union purchases and carry operations through the season.",
+   "disagree": "",
+   "evidence": [
+    "file",
+    "statement",
+    "market"
+   ],
+   "owners": [],
+   "buys_from": [],
+   "sells_to": [
+    "Hamburg Coffee Importers"
+   ],
+   "visit_question": "Have cooperative unions confirmed fixed pricing and delivery volumes for the upcoming washed coffee season?",
+   "reverse": "Hamburg Coffee Importers failing to disburse the remaining seasonal advance",
+   "analyst_chance": 10.0
+  },
+  "B04": {
+   "borrower": "B04",
+   "chance": 88,
+   "kind": "losing money",
+   "need": 8195,
+   "need_by_week": 1.0,
+   "why": "Federal Housing Agency, 64% of annual income, has paid nothing for 5 weeks and pays nobody. Weekly net burn is around -770. Current debt is 8195 with 884 in waiting suppliers and 3 weeks over the limit.",
+   "disagree": "",
+   "evidence": [
+    "file",
+    "statement",
+    "visit",
+    "market"
+   ],
+   "owners": [
+    "Worku"
+   ],
+   "buys_from": [
+    "Rahel PLC"
+   ],
+   "sells_to": [
+    "Rahel PLC"
+   ],
+   "visit_question": "Has work on Federal Housing Agency sites completely stopped following the cessation of payments?",
+   "reverse": "Federal Housing Agency resumes full weekly payments.",
+   "analyst_chance": 85.0
+  },
+  "B02": {
+   "borrower": "B02",
+   "chance": 15.0,
+   "kind": "season ahead",
+   "need": 5922.0,
+   "need_by_week": 1.0,
+   "why": "Federal Housing Agency stopped paying 5%, but core trade with Mekelle and Hana remains steady and seasonal school supplies need inventory funding. Needs up to 4228 more than it owes, totaling 5922.",
+   "disagree": "",
+   "evidence": [
+    "file",
+    "statement",
+    "market"
+   ],
+   "owners": [
+    "Kebede Enterprise"
+   ],
+   "buys_from": [],
+   "sells_to": [
+    "B04",
+    "B06",
+    "B07",
+    "B08",
+    "B09"
+   ],
+   "visit_question": "Are term opening stock deliveries arriving as scheduled for the upcoming school season?",
+   "reverse": "If Mekelle and Hana also stop payments.",
+   "analyst_chance": 15.0
+  },
+  "B03": {
+   "borrower": "B03",
+   "chance": 5.0,
+   "kind": "growing",
+   "need": 4375.0,
+   "need_by_week": 1.0,
+   "why": "Sales up 60% with steady inflows from Consumer associations and Merkato Retailers. Net inflows positive recently (+1275 in week 3, +1335 in week 5). Current drawn 3693 against limit 5011 leaves room 1318. Expanding trade requires 4375 limit based on last year.",
+   "disagree": "",
+   "evidence": [
+    "file",
+    "statement",
+    "market"
+   ],
+   "owners": [
+    "Negash"
+   ],
+   "buys_from": [
+    "Crude oil imports"
+   ],
+   "sells_to": [
+    "Consumer associations",
+    "Merkato Retailers"
+   ],
+   "visit_question": "Are the expanded crude oil shipments arriving as scheduled to fulfill Consumer associations orders?",
+   "reverse": "Consumer associations cutting orders by half",
+   "analyst_chance": 5.0
+  },
+  "B05": {
+   "borrower": "B05",
+   "chance": 15.0,
+   "kind": "season ahead",
+   "need": 8791.0,
+   "need_by_week": 1.0,
+   "why": "City Water Works receipts mirror last year's seasonal dip before expected recovery. Net outflows average -625 a week. It needs 8791 total limit to cover operations until seasonal receipts resume.",
+   "disagree": "",
+   "evidence": [
+    "file",
+    "statement",
+    "visit"
+   ],
+   "owners": [
+    "Birtukan PLC"
+   ],
+   "buys_from": [
+    "Rahel PLC"
+   ],
+   "sells_to": [
+    "City Water Works Agency",
+    "Rahel PLC"
+   ],
+   "visit_question": "Are City Water Works contract deliveries proceeding normally despite the slower cash receipts?",
+   "reverse": "City Water Works confirming they have permanently cancelled orders rather than seasonal delay.",
+   "analyst_chance": 15.0
+  },
+  "B06": {
+   "borrower": "B06",
+   "chance": 35,
+   "kind": "waiting for payers",
+   "need": 5374.0,
+   "need_by_week": 1.0,
+   "why": "Net flow worsened to -143. Yeka Heights receipts are zero. Drawn is at 5374 with 161 suppliers waiting. Workshop busy but a large job remains stopped.",
+   "disagree": "",
+   "evidence": [
+    "file",
+    "statement",
+    "visit",
+    "market"
+   ],
+   "owners": [
+    "Alemayehu family"
+   ],
+   "buys_from": [
+    "Rahel PLC [B09 on our desk]"
+   ],
+   "sells_to": [
+    "Yeka Heights PLC",
+    "Mekelle Distributors",
+    "Blue Nile Stores"
+   ],
+   "visit_question": "Did the stopped large job at the gate resume delivery or find a new buyer?",
+   "reverse": "If Yeka Heights resumes payments and suppliers waiting are cleared.",
+   "analyst_chance": 45.0
+  },
+  "B07": {
+   "borrower": "B07",
+   "chance": 25,
+   "kind": "changing its trade",
+   "need": 11707.0,
+   "need_by_week": 1.0,
+   "why": "Getachew Trading lost 72% from main customer Yeka Heights, burning cash. Spent 1464 on truck hire to reach small builders, with new customer receipts of 1164 appearing. It owes 10677 and needs 11707 to sustain the shift in trade.",
+   "disagree": "",
+   "evidence": [
+    "file",
+    "statement",
+    "visit",
+    "market"
+   ],
+   "owners": [
+    "Alemayehu family"
+   ],
+   "buys_from": [
+    "B09"
+   ],
+   "sells_to": [
+    "B09"
+   ],
+   "visit_question": "Are the truck hire and delivery crews actively serving the new small builders?",
+   "reverse": "Yeka Heights receipts returning to last year's level",
+   "analyst_chance": 35.0
+  },
+  "B09": {
+   "borrower": "B09",
+   "chance": 15.0,
+   "kind": "waiting for payers",
+   "need": 11134.0,
+   "need_by_week": 4.0,
+   "why": "Rahel PLC is carrying delayed payments from desk buyers Worku and Partners and Getachew Trading. Net outflows widened, but historical patterns and steady trade with other desk borrowers indicate they are late rather than defaulted. It needs temporary headroom to bridge the gap.",
+   "disagree": "",
+   "evidence": [
+    "file",
+    "statement",
+    "visit"
+   ],
+   "owners": [
+    "Rahel"
+   ],
+   "buys_from": [],
+   "sells_to": [
+    "B04",
+    "B05",
+    "B06",
+    "B07"
+   ],
+   "visit_question": "Check warehouse inventory of steel and cement to confirm volume matches ongoing wholesale commitments.",
+   "reverse": "Worku and Partners permanently defaults on its entire balance while other buyers stop paying.",
+   "analyst_chance": 15.0
+  },
+  "B10": {
+   "borrower": "B10",
+   "chance": 35,
+   "kind": "season ahead",
+   "need": 8935.0,
+   "need_by_week": 1.0,
+   "why": "Yonas PLC asks for 15.7m for the coffee season. Room under the limit is 0, too small for a 2.8m purchase. Trieste Green Coffee paid no advance, presenting a price risk. Net cash is negative, but the washed coffee season matches last year's historical inflows.",
+   "disagree": "",
+   "evidence": [
+    "file",
+    "statement",
+    "visit",
+    "market"
+   ],
+   "owners": [
+    "Yonas"
+   ],
+   "buys_from": [
+    "Cooperative unions"
+   ],
+   "sells_to": [
+    "Trieste Green Coffee",
+    "Coffee buyers"
+   ],
+   "visit_question": "Have any coffee buyers committed to advance payments or contracts for the upcoming washed coffee season?",
+   "reverse": "Trieste Green Coffee paying the expected seasonal advance.",
+   "analyst_chance": 35.0
+  }
+ },
+ "notes_from_last_week": [],
+ "visits": {
+  "B06": {
+   "question": "Did the stopped large job at the gate resume delivery or find a new buyer?",
+   "chance_before": 45.0,
+   "done": {
+    "seen": "Workshop busy with three jobs. One large job is stopped at the gate."
+   },
+   "chance_after": 45.0
+  },
+  "B04": {
+   "question": "Has work on Federal Housing Agency sites completely stopped following the cessation of payments?",
+   "chance_before": 85.0,
+   "done": {
+    "seen": "Yard full. The owner shows certificates. The last one isn't countersigned."
+   },
+   "chance_after": 85.0
+  }
+ },
+ "drafted_by_code": [
+  {
+   "borrower": "B09",
+   "limit": 9528,
+   "exit": false,
+   "evidence": [
+    "file",
+    "statement",
+    "visit"
+   ],
+   "reason": "Its peak is 13769, so 455 of room goes to others. Chance of stopping 15%.",
+   "cost_to_others": "None: below the new limit it owes the same",
+   "reverse": "Worku and Partners permanently defaults on its entire balance while other buyers stop paying."
+  },
+  {
+   "borrower": "B03",
+   "limit": 3693,
+   "exit": false,
+   "evidence": [
+    "file",
+    "market",
+    "statement"
+   ],
+   "reason": "Its peak is 6538, so 1318 of room goes to others. Chance of stopping 5%.",
+   "cost_to_others": "None: below the new limit it owes the same",
+   "reverse": "Consumer associations cutting orders by half"
+  },
+  {
+   "borrower": "B04",
+   "limit": 5422,
+   "exit": true,
+   "evidence": [
+    "file",
+    "market",
+    "statement",
+    "visit"
+   ],
+   "reason": "It can't recover: Federal Housing Agency, 64% of its income over the year, has paid nothing for 5 weeks. It gets no more room.",
+   "cost_to_others": "None: below the new limit it owes the same",
+   "reverse": "Federal Housing Agency resumes full weekly payments."
+  },
+  {
+   "borrower": "B07",
+   "limit": 11707,
+   "exit": false,
+   "evidence": [
+    "file",
+    "market",
+    "statement",
+    "visit"
+   ],
+   "reason": "Owes 10677 and by its own statement needs 11707 at its peak; set aside now, while limits can rise. Chance of stopping 25%.",
+   "cost_to_others": "Money the desk then can't give B01, B02, B03, B05, B06, B09, B10",
+   "reverse": "Yeka Heights receipts returning to last year's level"
+  },
+  {
+   "borrower": "B02",
+   "limit": 3570,
+   "exit": false,
+   "evidence": [
+    "file",
+    "market",
+    "statement"
+   ],
+   "reason": "Owes 1694 and by its own statement needs 5448 at its peak; set aside now, while limits can rise. Chance of stopping 15%.",
+   "cost_to_others": "Money the desk then can't give B01, B03, B05, B06, B09, B10",
+   "reverse": "If Mekelle and Hana also stop payments."
+  }
+ ],
+ "worth_carrying": [
+  "B01",
+  "B02",
+  "B03",
+  "B05",
+  "B06",
+  "B07",
+  "B09",
+  "B10"
+ ],
+ "changed_by_chair": [
+  "B08",
+  "B03"
+ ],
+ "chair": {
+  "limits": [
+   {
+    "borrower": "B09",
+    "limit": 9528,
+    "exit": false,
+    "evidence": [
+     "file",
+     "statement",
+     "visit"
+    ],
+    "reason": "Its peak is 13769, so 455 of room goes to others. Chance of stopping 15%.",
+    "cost_to_others": "None: below the new limit it owes the same",
+    "reverse": "Worku and Partners permanently defaults on its entire balance while other buyers stop paying."
+   },
+   {
+    "borrower": "B03",
+    "limit": 3693,
+    "exit": false,
+    "evidence": [
+     "file",
+     "market",
+     "statement"
+    ],
+    "reason": "Its peak is 6538, so 1318 of room goes to others. Chance of stopping 5%.",
+    "cost_to_others": "None: below the new limit it owes the same",
+    "reverse": "Consumer associations cutting orders by half"
+   },
+   {
+    "borrower": "B04",
+    "limit": 5422,
+    "exit": true,
+    "evidence": [
+     "file",
+     "market",
+     "statement",
+     "visit"
+    ],
+    "reason": "It can't recover: Federal Housing Agency, 64% of its income over the year, has paid nothing for 5 weeks. It gets no more room.",
+    "cost_to_others": "None: below the new limit it owes the same",
+    "reverse": "Federal Housing Agency resumes full weekly payments."
+   },
+   {
+    "borrower": "B07",
+    "limit": 11707,
+    "exit": false,
+    "evidence": [
+     "file",
+     "market",
+     "statement",
+     "visit"
+    ],
+    "reason": "Owes 10677 and by its own statement needs 11707 at its peak; set aside now, while limits can rise. Chance of stopping 25%.",
+    "cost_to_others": "Money the desk then can't give B01, B02, B03, B05, B06, B09, B10",
+    "reverse": "Yeka Heights receipts returning to last year's level"
+   },
+   {
+    "borrower": "B02",
+    "limit": 3570,
+    "exit": false,
+    "evidence": [
+     "file",
+     "market",
+     "statement"
+    ],
+    "reason": "Owes 1694 and by its own statement needs 5448 at its peak; set aside now, while limits can rise. Chance of stopping 15%.",
+    "cost_to_others": "Money the desk then can't give B01, B03, B05, B06, B09, B10",
+    "reverse": "If Mekelle and Hana also stop payments."
+   },
+   {
+    "borrower": "B08",
+    "limit": 7646,
+    "reason": "At 5 weeks over limit, B08 stops trading per rules unless brought under debt or stepped. Brought to 8328 to clear 5 weeks status, backed by registered stock.",
+    "evidence": [
+     "file",
+     "statement"
+    ],
+    "cost_to_others": "B03",
+    "reverse": "B08 failing to resume trading and clear suppliers waiting.",
+    "exit": false
+   }
+  ],
+  "security": [
+   {
+    "borrower": "B08",
+    "reason": "Registered stock to back holding at 8328 after 5 weeks over limit."
+   }
+  ],
+  "chances": {},
+  "week_note": "Focused on resolving B08's 5-week limit breach safely using registered stock while supporting B03's growth. Maintained seasonal lines for B01, B07, and B10 while keeping a tight rein on failing borrowers like B04."
+ },
+ "corrected_by_checks": [
+  {
+   "borrower": "B08",
+   "asked": 7646.0,
+   "given": 5759,
+   "rule": "no longer trading"
+  },
+  {
+   "borrower": "B08",
+   "asked": 8328,
+   "given": 7646,
+   "rule": "the chair's change doesn't fit the funds"
+  },
+  {
+   "borrower": "B03",
+   "asked": 4375,
+   "given": 3693,
+   "rule": "the chair's change doesn't fit the funds"
+  }
+ ],
+ "moves": [
+  {
+   "borrower": "B03",
+   "from": 5011,
+   "to": 3693,
+   "harsh": false,
+   "reason": "Its peak is 6538, so 1318 of room goes to others. Chance of stopping 5%.",
+   "evidence": [
+    "file",
+    "market",
+    "statement"
+   ],
+   "cost_to_others": "None: below the new limit it owes the same",
+   "reverse": "Consumer associations cutting orders by half",
+   "result": {
+    "done": {
+     "borrower": "B03",
+     "limit": 3693,
+     "ok": true,
+     "unallocated": 432
+    }
+   }
+  },
+  {
+   "borrower": "B04",
+   "from": 5589,
+   "to": 5422,
+   "harsh": false,
+   "reason": "It can't recover: Federal Housing Agency, 64% of its income over the year, has paid nothing for 5 weeks. It gets no more room.",
+   "evidence": [
+    "file",
+    "market",
+    "statement",
+    "visit"
+   ],
+   "cost_to_others": "None: below the new limit it owes the same",
+   "reverse": "Federal Housing Agency resumes full weekly payments.",
+   "result": {
+    "done": {
+     "borrower": "B04",
+     "limit": 5422,
+     "ok": true,
+     "unallocated": 432
+    }
+   }
+  },
+  {
+   "borrower": "B09",
+   "from": 9983,
+   "to": 9528,
+   "harsh": false,
+   "reason": "Its peak is 13769, so 455 of room goes to others. Chance of stopping 15%.",
+   "evidence": [
+    "file",
+    "statement",
+    "visit"
+   ],
+   "cost_to_others": "None: below the new limit it owes the same",
+   "reverse": "Worku and Partners permanently defaults on its entire balance while other buyers stop paying.",
+   "result": {
+    "done": {
+     "borrower": "B09",
+     "limit": 9528,
+     "ok": true,
+     "unallocated": 887
+    }
+   }
+  },
+  {
+   "borrower": "B02",
+   "from": 3494,
+   "to": 3570,
+   "harsh": false,
+   "reason": "Owes 1694 and by its own statement needs 5448 at its peak; set aside now, while limits can rise. Chance of stopping 15%.",
+   "evidence": [
+    "file",
+    "market",
+    "statement"
+   ],
+   "cost_to_others": "Money the desk then can't give B01, B03, B05, B06, B09, B10",
+   "reverse": "If Mekelle and Hana also stop payments.",
+   "result": {
+    "done": {
+     "borrower": "B02",
+     "limit": 3570,
+     "ok": true,
+     "unallocated": 811
+    }
+   }
+  },
+  {
+   "borrower": "B07",
+   "from": 11028,
+   "to": 11707,
+   "harsh": false,
+   "reason": "Owes 10677 and by its own statement needs 11707 at its peak; set aside now, while limits can rise. Chance of stopping 25%.",
+   "evidence": [
+    "file",
+    "market",
+    "statement",
+    "visit"
+   ],
+   "cost_to_others": "Money the desk then can't give B01, B02, B03, B05, B06, B09, B10",
+   "reverse": "Yeka Heights receipts returning to last year's level",
+   "result": {
+    "done": {
+     "borrower": "B07",
+     "limit": 11707,
+     "ok": true,
+     "unallocated": 132
+    }
+   }
+  }
+ ],
+ "chances": {
+  "B01": 10,
+  "B04": 88,
+  "B02": 15,
+  "B03": 5,
+  "B05": 15,
+  "B06": 35,
+  "B07": 25,
+  "B09": 15,
+  "B10": 35,
+  "B08": 100
+ },
+ "outlook_filed": {
+  "chances": {
+   "B01": 10,
+   "B04": 88,
+   "B02": 15,
+   "B03": 5,
+   "B05": 15,
+   "B06": 35,
+   "B07": 25,
+   "B09": 15,
+   "B10": 35,
+   "B08": 100
+  },
+  "result": {
+   "done": {
+    "ok": true,
+    "week": 6
+   }
+  }
+ },
+ "model_calls": [
+  {
+   "part": "analyst B01",
+   "model": "google/gemini-3.5-flash-lite",
+   "tokens_in": 2864,
+   "tokens_out": 176,
+   "cost_usd": 0.0012992,
+   "ms": 2367,
+   "retried_after": "daily limit"
+  },
+  {
+   "part": "analyst B04",
+   "model": "google/gemini-3.5-flash-lite",
+   "tokens_in": 3118,
+   "tokens_out": 184,
+   "cost_usd": 0.0013954,
+   "ms": 2813,
+   "retried_after": "daily limit"
+  },
+  {
+   "part": "analyst B02",
+   "model": "google/gemini-3.5-flash-lite",
+   "tokens_in": 3166,
+   "tokens_out": 186,
+   "cost_usd": 0.0014148,
+   "ms": 3362,
+   "retried_after": "daily limit"
+  },
+  {
+   "part": "analyst B03",
+   "model": "google/gemini-3.5-flash-lite",
+   "tokens_in": 2951,
+   "tokens_out": 260,
+   "cost_usd": 0.0015353,
+   "ms": 3519,
+   "retried_after": "daily limit"
+  },
+  {
+   "part": "analyst B05",
+   "model": "google/gemini-3.5-flash-lite",
+   "tokens_in": 3020,
+   "tokens_out": 178,
+   "cost_usd": 0.001351,
+   "ms": 4881,
+   "retried_after": "daily limit"
+  },
+  {
+   "part": "analyst B06",
+   "model": "google/gemini-3.5-flash-lite",
+   "tokens_in": 3137,
+   "tokens_out": 213,
+   "cost_usd": 0.0014736,
+   "ms": 2594,
+   "retried_after": "daily limit"
+  },
+  {
+   "part": "analyst B07",
+   "model": "google/gemini-3.5-flash-lite",
+   "tokens_in": 3459,
+   "tokens_out": 201,
+   "cost_usd": 0.0015402,
+   "ms": 2277,
+   "retried_after": "daily limit"
+  },
+  {
+   "part": "analyst B09",
+   "model": "google/gemini-3.5-flash-lite",
+   "tokens_in": 3798,
+   "tokens_out": 195,
+   "cost_usd": 0.0016269,
+   "ms": 2761,
+   "retried_after": "daily limit"
+  },
+  {
+   "part": "analyst B10",
+   "model": "google/gemini-3.5-flash-lite",
+   "tokens_in": 2904,
+   "tokens_out": 200,
+   "cost_usd": 0.0013712,
+   "ms": 3299,
+   "retried_after": "daily limit"
+  },
+  {
+   "part": "analyst B06",
+   "model": "google/gemini-3.5-flash-lite",
+   "tokens_in": 3175,
+   "tokens_out": 196,
+   "cost_usd": 0.0014425,
+   "ms": 2582,
+   "retried_after": "daily limit"
+  },
+  {
+   "part": "analyst B04",
+   "model": "google/gemini-3.5-flash-lite",
+   "tokens_in": 3151,
+   "tokens_out": 240,
+   "cost_usd": 0.0015453,
+   "ms": 2600,
+   "retried_after": "daily limit"
+  },
+  {
+   "part": "chair",
+   "model": "google/gemini-3.5-flash-lite",
+   "tokens_in": 6385,
+   "tokens_out": 284,
+   "cost_usd": 0.0026255,
+   "ms": 3090,
+   "retried_after": "daily limit"
+  }
+ ],
+ "seconds": 38
+}
