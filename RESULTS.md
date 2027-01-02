@@ -1,6 +1,6 @@
 # Results
 
-Ten practice quarters so far. Amounts are in thousand birr. Each run's folder in `runs/` holds its weekly decisions, evidence and outlooks.
+Eleven practice quarters so far. Amounts are in thousand birr. Each run's folder in `runs/` holds its weekly decisions, evidence and outlooks.
 
 | Practice run | Version | Score | What happened |
 |---|---|---|---|
@@ -14,6 +14,7 @@ Ten practice quarters so far. Amounts are in thousand birr. Each run's folder in
 | 8 `01a2d123` | 0.9.1 | 84 | One stopped, a borrower living on money sent in a circle |
 | 9 `01a2d140` | 0.9.1, unchanged | 56 | Two stopped: the circle, and an oil buyer in week 21, left with a limit equal to its debt |
 | 10 `01a2d15d` | 0.9.2 | 42 | Three stopped: a wholesaler and a builder the desk was winding down, and the wholesaler B09 in week 10, whose rescue the chair cancelled |
+| 11 `01a2d528` | 0.9.4 | 77 | Only the three that could not recover stopped; the wholesaler B04, four weeks over its limit, was saved in week 11. Slow internet: two statements timed out |
 
 ## The general agent's quarter, from the brief
 
@@ -90,3 +91,5 @@ Still open after run 9: a coffee buyer with an advance (B04) skipped its season 
 | 0.9.1 | A growing borrower over its limit gets its debt and a week's growth; one that can't recover loses 3% a week | Run 7: B07 lost for want of about 740 | 7: 42 | 8: 84; 9: 56 | Carries over: runs 8 and 9 each lost only one borrower in the quarter itself |
 | 0.9.2 | The chair may add only money the plan left free; an oil buyer's room is measured from the most it has owed; late room follows how the debt really grows | Run 9: the chair's raise for B10 held up B04's next step for two weeks, and B08 stopped after the quarter with no room to buy | 9: 56 | 10: 42 | A different book, so not a like-for-like comparison |
 | 0.9.3 | The chair can no longer take away what the plan set aside for a sound borrower | Run 10, week 10: the plan raised B09 from 8,611 to what it owed, 10,949, with the money there; the chair held it "to force collection from its buyers" and it stopped that week | 10: 42 | not played yet | |
+| 0.9.4 | One that can't recover goes to 80% of what it owes at the first verdict; a wholesaler or maker whose debt is rising gets four weeks of growth set aside | Runs 7 and 10 each lost a wholesaler. Eight recorded quarters, six variations each, played again offline: 0.71 sound borrowers lost a quarter with the old rules, 0.58 with the new; run 10's book 0.7 to none | 10: 42 | 11: 77 | Another book, and the hard cut itself was refused in this run because the chair rewrote the line |
+| 0.9.5 | The chair can't touch the limit of one that can't recover; a statement that times out falls back on the last good copy; a wholesaler paid late by others comes first for growth room | Run 11: the cut of B01 to 80% was refused in week 1; B09, already given up, was given 1,687 in week 5 after a read failed; B04's room was taken in week 6. Replays: 0.58 to 0.54 sound borrowers lost a quarter | 11: 77 | not played yet | |
