@@ -317,3 +317,21 @@ def test_a_wholesaler_whose_tills_fade_cannot_recover():
     assert "hopeless" not in reading.verdicts(steady, 1, f)[1]
     assert "counter sales" in reading.verdicts(fading, 1, f)[1]["hopeless"]
     assert "hopeless" not in reading.verdicts(fading, 1, {"sector": "Civil works supplies"})[1]
+
+
+def test_a_contractor_whose_customer_pays_half_of_last_year_is_settled_in_week_one():
+    """Practice runs 2 to 12: five such contractors, all at 0.44 or 0.45 in week 1, none paid again."""
+    from desk import reading
+    f = {"sector": "Civil works supplies", "notes": "Asks for more until its main customer pays."}
+    year = lambda last: [(w, "in", "Water Works", 180.0) for w in range(-59, -51)] + [(w, "in", "Water Works", 700.0) for w in range(-51, -3)] + [(w, "in", "Water Works", last) for w in range(-3, 1)] + [(w, "in", "Traders", 300.0) for w in range(-59, 1)]
+    assert "hopeless" in reading.verdicts(year(80.0), 1, f)[1]
+    assert "hopeless" not in reading.verdicts(year(178.0), 1, f)[1]        # the same slow weeks as last year: its season is still to come
+    assert "hopeless" not in reading.verdicts(year(80.0), 1, {"sector": "Metal works"})[1]
+
+
+def test_security_only_where_two_weeks_are_left():
+    """Practice run 13: two registered in week 5 stopped in week 6."""
+    why, owed = {"B02": "x", "B06": "x", "B07": "x"}, {"B02": 7500, "B06": 7700, "B07": 7400}
+    assert rules.to_secure(why, owed, {"B02": 4, "B06": 4, "B07": 2}, 5, set()) == ["B07"]
+    assert rules.to_secure(why, owed, {}, 1, set()) == ["B06", "B02", "B07"]          # several: at once (practice run 11)
+    assert rules.to_secure({"B02": "x"}, owed, {}, 1, set()) == []                     # only one: its early cut comes first

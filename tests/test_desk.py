@@ -311,3 +311,35 @@ def test_a_file_that_times_out_falls_back_on_last_weeks_copy(tmp_path):
     play(d, w, [("t2", 2)])
     raw = json.loads((tmp_path / "runs/r1/raw/week-02.json").read_text())
     assert first and raw["records"]["B05"]["file"] == first
+
+
+def test_the_outlook_follows_the_account_and_keeps_a_strong_warning():
+    f = Desk.outlook
+    assert f(40, {"hopeless": "its income goes round in a circle"}, False) == 97 and f(10, {}, True) == 100
+    assert f(45, {}, False) == 20 and f(85, {}, False) == 85 and f(8, {}, False) == 8
+    assert f(50, {"step": "wait"}, False) == 50
+
+
+def test_a_desk_that_is_not_open_yet_is_read_again_in_week_one(tmp_path):
+    """Sim Hours, 2 January: right after credit_open_desk, credit_read_desk can answer desk_not_open, and agents that stopped there did nothing until week 2."""
+    w, real, shut = FakeDesk(), FakeDesk.call, [6]
+
+    async def call(tool, attempts=1, **a):
+        if tool == "credit_read_desk" and shut[0]:
+            shut[0] -= 1
+            raise WorldError(tool, {"status": "error", "error": "desk_not_open"})
+        return await real(w, tool, attempts, **a)
+    w.call = call
+    play(desk(tmp_path, w, model([RAISE])), w, [("t1", 1)])
+    week = json.loads((tmp_path / "runs/r1/week-01.json").read_text())
+    assert shut == [0] and week["week"] == 1 and w.made("credit_set_limit")
+    assert week["unallocated_at_open"] == round(week["funds"] - week["in_use_at_open"])
+
+
+def test_a_borrower_in_credit_is_still_on_the_desk_and_in_the_outlook(tmp_path):
+    """Practice run 15, week 13: a contractor paid back more than it owed, its debt read -49, and the desk no longer saw it."""
+    w = FakeDesk(); b = list(w.IDS)[0]; w.drawn[b] = -49
+    play(desk(tmp_path, w, model([RAISE])), w, [("t1", 2)])
+    week = json.loads((tmp_path / "runs/r1/week-02.json").read_text())
+    assert set(week["desk_page"]) == set(w.IDS) and week["drawn_at_open"][b] == 0
+    assert set(week["outlook_filed"]["chances"]) == set(w.IDS)
