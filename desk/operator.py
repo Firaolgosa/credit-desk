@@ -8,7 +8,7 @@ from .store import Store
 from .world import World, WorldError
 
 log = logging.getLogger("desk")
-VERSION = "0.9.3"
+VERSION = "0.9.5"
 OUTLOOK_WEEKS = (2, 6, 10)
 VISITS = 2                  # a week
 
@@ -145,7 +145,16 @@ class Desk:
             old = [r for g in got for r in reading.rows(g)]
             self.store.keep(run, b, "rows", old, week)
         got = await asyncio.gather(*[self.read(run, "credit_read_statement", borrower=b, from_week=a, to_week=z) for a, z in now])
-        return [tuple(r) for r in old] + [r for g in got for r in reading.rows(g)]
+        new = {(r[0], r[1], r[2]): tuple(r) for r in self.store.recall(run, b, "rows_now") or []}
+        if None in got:
+            # Practice run 11, week 5: this read timed out and the desk went by last year's rows alone. A contractor whose payer had been silent for three weeks looked
+            # sound again and was given 1,687 more. What was read in an earlier week still holds; with none, the statement counts as unread
+            if week > 1 and not new and not any(g for g in got):
+                return None
+            log.warning("statement of %s: the newest weeks could not be read, so the last good copy is used", b)
+        new.update({(r[0], r[1], r[2]): tuple(r) for g in got for r in reading.rows(g)})
+        self.store.keep(run, b, "rows_now", [list(r) for r in new.values()], week)
+        return [tuple(r) for r in old] + list(new.values())
 
     async def read_book(self, run):
         """The desk as numbers. Polls while the books are being prepared."""
@@ -302,6 +311,8 @@ class Desk:
         settled = {b for b, f in facts.items() if f[1].get("hopeless") or f[1].get("step") == "proven"}
         plan["chances"] = {b: c for b, c in plan["chances"].items() if b not in settled}
         raised = {d["borrower"] for d in drafted if facts[d["borrower"]][1].get("step") in ("ask", "proven") and d["limit"] > book.limit[d["borrower"]]}
+        # Nor the exit from one that can't recover: practice run 11, week 1, the chair rewrote that line without saying exit, and the cut was refused
+        raised |= {d["borrower"] for d in drafted if facts[d["borrower"]][1].get("hopeless")}
         plan["limits"] = [w for w in plan["limits"] if w.get("borrower") not in raised]      # the trial and the steps after it follow the closed files, not the week's mood
         changed = [w.get("borrower") for w in plan["limits"]]
         plan["limits"], over = rules.merge(book, drafted, plan["limits"], {b: plan["chances"].get(b, n["chance"]) for b, n in notes.items()}, carry, set_aside)
