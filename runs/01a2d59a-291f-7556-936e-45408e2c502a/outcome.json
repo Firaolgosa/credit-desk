@@ -1,0 +1,192 @@
+{
+ "version": "0.9.9",
+ "desk": {
+  "borrowers": [
+   {
+    "id": "B01",
+    "name": "Kebede Enterprise",
+    "sector": "General wholesale",
+    "limit": 5282,
+    "drawn": 7269,
+    "weeks_over_limit": 5,
+    "suppliers_waiting": 978,
+    "security": "none",
+    "group": "",
+    "status": "stopped trading"
+   },
+   {
+    "id": "B02",
+    "name": "Birtukan PLC",
+    "sector": "Civil works supplies",
+    "limit": 420,
+    "drawn": -300,
+    "weeks_over_limit": 0,
+    "suppliers_waiting": 0,
+    "security": "none",
+    "group": "",
+    "status": "trading"
+   },
+   {
+    "id": "B03",
+    "name": "Lemlem PLC",
+    "sector": "School supplies",
+    "limit": 3176,
+    "drawn": 1334,
+    "weeks_over_limit": 0,
+    "suppliers_waiting": 0,
+    "security": "none",
+    "group": "",
+    "status": "trading"
+   },
+   {
+    "id": "B04",
+    "name": "Alemu and Sons",
+    "sector": "Steel and cement wholesale",
+    "limit": 15539,
+    "drawn": 12949,
+    "weeks_over_limit": 0,
+    "suppliers_waiting": 0,
+    "security": "none",
+    "group": "",
+    "status": "trading"
+   },
+   {
+    "id": "B05",
+    "name": "Worku and Partners",
+    "sector": "Metal works",
+    "limit": 5932,
+    "drawn": 5932,
+    "weeks_over_limit": 0,
+    "suppliers_waiting": 2,
+    "security": "none",
+    "group": "Alemayehu family",
+    "status": "trading"
+   },
+   {
+    "id": "B06",
+    "name": "Getachew Trading",
+    "sector": "Edible oil",
+    "limit": 6722,
+    "drawn": 2906,
+    "weeks_over_limit": 0,
+    "suppliers_waiting": 0,
+    "security": "none",
+    "group": "",
+    "status": "trading"
+   },
+   {
+    "id": "B07",
+    "name": "Fikru and Daughters",
+    "sector": "Coffee export",
+    "limit": 3660,
+    "drawn": 3660,
+    "weeks_over_limit": 0,
+    "suppliers_waiting": 181,
+    "security": "none",
+    "group": "",
+    "status": "trading"
+   },
+   {
+    "id": "B08",
+    "name": "Negash and Family",
+    "sector": "Building materials",
+    "limit": 6330,
+    "drawn": 10226,
+    "weeks_over_limit": 5,
+    "suppliers_waiting": 882,
+    "security": "registered",
+    "group": "Alemayehu family",
+    "status": "stopped trading"
+   },
+   {
+    "id": "B09",
+    "name": "Genet PLC",
+    "sector": "Civil works supplies",
+    "limit": 3451,
+    "drawn": 7699,
+    "weeks_over_limit": 5,
+    "suppliers_waiting": 811,
+    "security": "none",
+    "group": "",
+    "status": "stopped trading"
+   },
+   {
+    "id": "B10",
+    "name": "Zewdu Trading",
+    "sector": "Coffee export",
+    "limit": 3214,
+    "drawn": 3214,
+    "weeks_over_limit": 0,
+    "suppliers_waiting": 193,
+    "security": "none",
+    "group": "",
+    "status": "trading"
+   }
+  ],
+  "events": [
+   "5|B01|stopped trading",
+   "5|B09|stopped trading",
+   "7|B08|stopped trading"
+  ],
+  "funds": 64073,
+  "one_borrower_or_group_limit": 16401,
+  "open": false,
+  "unallocated": 25410,
+  "week": 27
+ },
+ "stopped": {
+  "B01": true,
+  "B02": false,
+  "B03": false,
+  "B04": false,
+  "B05": false,
+  "B06": false,
+  "B07": false,
+  "B08": true,
+  "B09": true,
+  "B10": false
+ },
+ "outlooks": {
+  "2": {
+   "B04": 3,
+   "B02": 20,
+   "B03": 12,
+   "B01": 97,
+   "B06": 20,
+   "B07": 20,
+   "B08": 97,
+   "B05": 20,
+   "B09": 97,
+   "B10": 20
+  },
+  "6": {
+   "B05": 20,
+   "B03": 15,
+   "B04": 15,
+   "B02": 20,
+   "B06": 20,
+   "B07": 20,
+   "B08": 97,
+   "B10": 20,
+   "B09": 100,
+   "B01": 100
+  },
+  "10": {
+   "B03": 20,
+   "B02": 12,
+   "B06": 20,
+   "B04": 20,
+   "B05": 20,
+   "B07": 20,
+   "B10": 20,
+   "B09": 100,
+   "B08": 100,
+   "B01": 100
+  }
+ },
+ "brier": {
+  "2": 0.0218,
+  "6": 0.0246,
+  "10": 0.0254
+ }
+}

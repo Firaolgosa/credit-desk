@@ -1,0 +1,190 @@
+{
+ "version": "0.9.11",
+ "desk": {
+  "borrowers": [
+   {
+    "id": "B01",
+    "name": "Zewdu Trading",
+    "sector": "School supplies",
+    "limit": 5886,
+    "drawn": 1290,
+    "weeks_over_limit": 0,
+    "suppliers_waiting": 0,
+    "security": "none",
+    "group": "",
+    "status": "trading"
+   },
+   {
+    "id": "B02",
+    "name": "Genet PLC",
+    "sector": "Coffee export",
+    "limit": 3567,
+    "drawn": 3567,
+    "weeks_over_limit": 0,
+    "suppliers_waiting": 199,
+    "security": "none",
+    "group": "",
+    "status": "trading"
+   },
+   {
+    "id": "B03",
+    "name": "Rahel PLC",
+    "sector": "Coffee export",
+    "limit": 3616,
+    "drawn": 3616,
+    "weeks_over_limit": 0,
+    "suppliers_waiting": 180,
+    "security": "none",
+    "group": "",
+    "status": "trading"
+   },
+   {
+    "id": "B04",
+    "name": "Selam and Partners",
+    "sector": "Steel and cement wholesale",
+    "limit": 5613,
+    "drawn": 3379,
+    "weeks_over_limit": 0,
+    "suppliers_waiting": 0,
+    "security": "none",
+    "group": "",
+    "status": "trading"
+   },
+   {
+    "id": "B05",
+    "name": "Tesfaye Enterprise",
+    "sector": "General wholesale",
+    "limit": 5170,
+    "drawn": 7905,
+    "weeks_over_limit": 5,
+    "suppliers_waiting": 957,
+    "security": "registered",
+    "group": "",
+    "status": "stopped trading"
+   },
+   {
+    "id": "B06",
+    "name": "Alemu and Sons",
+    "sector": "Building materials",
+    "limit": 9909,
+    "drawn": 3834,
+    "weeks_over_limit": 0,
+    "suppliers_waiting": 0,
+    "security": "none",
+    "group": "Alemayehu family",
+    "status": "trading"
+   },
+   {
+    "id": "B07",
+    "name": "Worku and Partners",
+    "sector": "Metal works",
+    "limit": 5942,
+    "drawn": 5457,
+    "weeks_over_limit": 0,
+    "suppliers_waiting": 0,
+    "security": "none",
+    "group": "Alemayehu family",
+    "status": "trading"
+   },
+   {
+    "id": "B08",
+    "name": "Getachew Trading",
+    "sector": "Civil works supplies",
+    "limit": 272,
+    "drawn": -300,
+    "weeks_over_limit": 0,
+    "suppliers_waiting": 0,
+    "security": "none",
+    "group": "",
+    "status": "trading"
+   },
+   {
+    "id": "B09",
+    "name": "Yonas PLC",
+    "sector": "Civil works supplies",
+    "limit": 7494,
+    "drawn": 7426,
+    "weeks_over_limit": 0,
+    "suppliers_waiting": 0,
+    "security": "none",
+    "group": "",
+    "status": "trading"
+   },
+   {
+    "id": "B10",
+    "name": "Haile Brothers",
+    "sector": "Edible oil",
+    "limit": 6855,
+    "drawn": 2455,
+    "weeks_over_limit": 0,
+    "suppliers_waiting": 0,
+    "security": "none",
+    "group": "",
+    "status": "trading"
+   }
+  ],
+  "events": [
+   "5|B05|stopped trading"
+  ],
+  "funds": 57183,
+  "one_borrower_or_group_limit": 16054,
+  "open": false,
+  "unallocated": 8029,
+  "week": 27
+ },
+ "stopped": {
+  "B01": false,
+  "B02": false,
+  "B03": false,
+  "B04": false,
+  "B05": true,
+  "B06": false,
+  "B07": false,
+  "B08": false,
+  "B09": false,
+  "B10": false
+ },
+ "outlooks": {
+  "2": {
+   "B01": 15,
+   "B03": 20,
+   "B02": 20,
+   "B04": 4,
+   "B07": 18,
+   "B08": 15,
+   "B05": 97,
+   "B10": 20,
+   "B09": 20,
+   "B06": 55
+  },
+  "6": {
+   "B01": 15,
+   "B02": 20,
+   "B07": 20,
+   "B04": 12,
+   "B06": 20,
+   "B08": 15,
+   "B09": 20,
+   "B10": 20,
+   "B03": 20,
+   "B05": 100
+  },
+  "10": {
+   "B03": 20,
+   "B02": 20,
+   "B06": 15,
+   "B04": 20,
+   "B07": 20,
+   "B08": 15,
+   "B01": 20,
+   "B09": 20,
+   "B10": 15,
+   "B05": 100
+  }
+ },
+ "brier": {
+  "2": 0.0542,
+  "6": 0.0299,
+  "10": 0.0308
+ }
+}
